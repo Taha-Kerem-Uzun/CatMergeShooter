@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using CatMerge;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEditor.SceneManagement;
+public static class PhysicsPuzzleVerifier {
+ static Scene probeScene;
+ public class Trial {public bool won;public int score,combo,merges,bounces;public float progress;public string reason;public Vector2[] directions;}
+ public static Trial Simulate(LevelData level,PhysicsBalanceConfig config,PhysicsCat prefab,Sprite sprite,IEnumerable<Vector2> route){
+ if(!probeScene.IsValid()||!probeScene.isLoaded)probeScene=SceneManager.CreateScene("PhysicsProbe",new CreateSceneParameters(LocalPhysicsMode.Physics2D));var scene=probeScene;var go=new GameObject("Physics Probe");SceneManager.MoveGameObjectToScene(go,scene);var world=go.AddComponent<PhysicsCatWorld>();world.manualSimulation=true;world.config=config;world.catPrefab=prefab;world.fallbackSprite=sprite;var result=new Trial{directions=route.ToArray()};var progress=new GoalProgress();int pressure=0;var insertion=new PressureInsertion(world,level);try{world.Initialize(level);world.Merged+=m=>{result.score+=Mathf.RoundToInt(m.source.mergeScore*config.ComboMultiplier(m.combo));result.combo=Math.Max(result.combo,m.combo);result.merges++;progress.created[m.result.level]++;progress.cleared[m.source.level]+=m.count;progress.highestCombo=Math.Max(progress.highestCombo,m.combo);progress.score=result.score;};world.CrateCleared+=()=>progress.blockers++;
+ var bag=new WeightedCatBag(level.spawn,level.seed);int index=0;foreach(var direction in result.directions){if(index>=level.maximumShots){result.reason="Shots";break;}int cat=index<level.physicsPuzzle.openingCats.Length?level.physicsPuzzle.openingCats[index]:bag.Next();index++;world.BeginTurn();var projectile=world.Spawn(cat,level.layout.launcher);if(!projectile){result.reason="Full";break;}projectile.Launch(direction);float quiet=0;bool applied=false;for(float t=0;t<12;t+=config.fixedTimestep){world.Tick(config.fixedTimestep);insertion.Tick(config.fixedTimestep);scene.GetPhysicsScene2D().Simulate(config.fixedTimestep);quiet=!insertion.Active&&world.Settled()?quiet+config.fixedTimestep:0;if(t<config.minimumResolveTime||quiet<Mathf.Min(.12f,config.settledDuration)){world.ResetDangerConfirmation();continue;}world.PromoteProjectiles();if(!applied){applied=true;if(world.MergeCount==0&&level.pressureEnabled&&config.addRowOnMiss&&++pressure>=Math.Max(1,level.missesPerPressureEvent)){pressure=0;insertion.Begin();quiet=0;continue;}}if(world.Danger()){if(world.ConfirmDanger(config.fixedTimestep)){result.reason="Danger";break;}continue;}break;}result.bounces+=world.BounceCount;if(result.reason=="Danger")break;if(progress.Complete(level.objective)){result.won=true;break;}
+ world.EndTurn();}
+ result.progress=progress.Fraction(level.objective);if((level.levelNumber==1||level.levelNumber==6)&&result.directions.Length==1&&Mathf.Abs(result.directions[0].x)<.02f)Debug.Log("PHYSICS DIAGNOSTIC: "+string.Join(";",world.Cats.Where(c=>c.Node.Data.level<=3).Select(c=>c.Body.position+" v="+c.Body.linearVelocity.magnitude+" group="+world.Group(c).Count))+" score="+result.score);return result;
+ }finally{UnityEngine.Object.DestroyImmediate(go);}
+ }
+ public static PhysicsSolutionCertificate Solve(LevelData level,PhysicsBalanceConfig config,PhysicsCat prefab,Sprite sprite){var candidates=new List<Vector2>{level.physicsPuzzle.suggestedDirection,Vector2.up};foreach(var cat in level.physicsPuzzle.cats.Where(c=>c.position.y<3.5f)){candidates.Add((cat.position-level.layout.launcher).normalized);candidates.Add((new Vector2(2*(config.right-config.catDiameter*.5f)-cat.position.x,cat.position.y)-level.layout.launcher).normalized);candidates.Add((new Vector2(2*(config.left+config.catDiameter*.5f)-cat.position.x,cat.position.y)-level.layout.launcher).normalized);}for(int degree=-55;degree<=55;degree+=5)candidates.Add(new Vector2(Mathf.Sin(degree*Mathf.Deg2Rad),Mathf.Cos(degree*Mathf.Deg2Rad)));candidates=candidates.Where(c=>c.y>.2f).GroupBy(c=>Mathf.RoundToInt(Mathf.Atan2(c.x,c.y)*1000)).Select(g=>g.First()).ToList();
+ var prefix=new List<Vector2>();for(int shot=0;shot<Math.Min(12,level.maximumShots);shot++){Trial best=null;Vector2 bestDirection=Vector2.up;foreach(var direction in candidates){var route=new List<Vector2>(prefix){direction};var trial=Simulate(level,config,prefab,sprite,route);if(trial.won){if(!level.tutorial&&route.Count<=1){level.physicsPuzzle.oneShotCompletionRisk=true;return new PhysicsSolutionCertificate();}level.physicsPuzzle.parShots=route.Count;level.physicsPuzzle.parScore=trial.score;level.physicsPuzzle.parMerges=trial.merges;level.physicsPuzzle.parCombo=Math.Max(1,trial.combo);return new PhysicsSolutionCertificate{verified=true,fingerprint=PhysicsLevelValidator.Fingerprint(level,config),directions=route.ToArray(),shotsUsed=route.Count,score=trial.score,highestCombo=trial.combo};}if(best==null||trial.progress*10000+trial.score>best.progress*10000+best.score){best=trial;bestDirection=direction;}}prefix.Add(bestDirection);}
+ return new PhysicsSolutionCertificate();
+ }
+}
+
+
+

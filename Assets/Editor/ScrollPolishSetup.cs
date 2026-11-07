@@ -1,0 +1,15 @@
+using System;
+using System.IO;
+using System.Linq;
+using CatMerge;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.U2D.Sprites;
+public static class ScrollPolishSetup {
+ [Serializable]class Entries{public E[] sprites;}[Serializable]class E{public string name;public int x,y,w,h;}
+ public static void Run(){const string atlasPath="Assets/Art/UI/HDPolish/HDControls.png";var importer=(TextureImporter)AssetImporter.GetAtPath(atlasPath);Configure(importer,SpriteImportMode.Multiple);var factory=new SpriteDataProviderFactories();factory.Init();var provider=factory.GetSpriteEditorDataProviderFromObject(importer);provider.InitSpriteEditorDataProvider();provider.SetSpriteRects(JsonUtility.FromJson<Entries>(File.ReadAllText("ArtReports/HDControlsSlices.json")).sprites.Select(e=>new SpriteRect{name=e.name,rect=new Rect(e.x,e.y,e.w,e.h),pivot=new Vector2(.5f,.5f),alignment=SpriteAlignment.Center,spriteID=GUID.Generate()}).ToArray());provider.Apply();importer.SaveAndReimport();var modal=(TextureImporter)AssetImporter.GetAtPath("Assets/Art/UI/HDPolish/HDPauseCard.png");Configure(modal,SpriteImportMode.Single);
+  var hd=Resources.Load<CozyHDArt>("CozyHDArt");if(!hd){hd=ScriptableObject.CreateInstance<CozyHDArt>();AssetDatabase.CreateAsset(hd,"Assets/Resources/CozyHDArt.asset");}var sprites=AssetDatabase.LoadAllAssetsAtPath(atlasPath).OfType<Sprite>().ToArray();hd.title=sprites.First(s=>s.name=="Title");hd.play=sprites.First(s=>s.name=="Play");hd.modal=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/HDPolish/HDPauseCard.png");EditorUtility.SetDirty(hd);
+  var campaign=AssetDatabase.LoadAssetAtPath<CampaignData>("Assets/ScriptableObjects/Progression/Campaign.asset");var config=campaign.config.physics;config.catDiameter=.92f;config.currentPreviewDiameter=1.12f;var reactions=Resources.Load<CatReactionBalance>("CatReactionBalance");reactions.visualSizeMultiplier=1.065f;EditorUtility.SetDirty(reactions);config.missesPerPressureEvent=2;config.earlyPressureSpawnCount=3;config.midPressureSpawnCount=5;config.latePressureSpawnCount=6;EditorUtility.SetDirty(config);foreach(var l in campaign.levels){l.pressureEnabled=l.levelNumber!=1;l.pressureShotsThreshold=l.levelNumber==1?4:l.levelNumber<=5?3:2;l.physicsPuzzle.expectedPressureRows=l.physicsPuzzle.expectedMisses/l.pressureShotsThreshold;EditorUtility.SetDirty(l);}AssetDatabase.SaveAssets();File.WriteAllText("ProjectSettings/CozyArtImportState.json","{\"artIntegrationVersion\":2,\"pressurePolicyVersion\":2}");Debug.Log("SCROLL / HD / LARGER CATS / PRESSURE SETUP PASS");
+ }
+ static void Configure(TextureImporter im,SpriteImportMode mode){im.textureType=TextureImporterType.Sprite;im.spriteImportMode=mode;im.maxTextureSize=2048;im.mipmapEnabled=false;im.isReadable=false;im.alphaIsTransparency=true;im.textureCompression=TextureImporterCompression.Uncompressed;im.filterMode=FilterMode.Bilinear;var settings=new TextureImporterSettings();im.ReadTextureSettings(settings);settings.spriteMeshType=SpriteMeshType.FullRect;im.SetTextureSettings(settings);im.SaveAndReimport();}
+}

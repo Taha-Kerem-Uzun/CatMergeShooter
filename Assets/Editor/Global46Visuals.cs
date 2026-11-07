@@ -1,0 +1,47 @@
+using System;
+using System.Collections;
+using System.Reflection;
+using System.Linq;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using System.IO;
+using CatMerge;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+public static class Global46Visuals {
+ static string real;
+ public static void Run(){
+  var assembly=typeof(Editor).Assembly;var sizes=assembly.GetType("UnityEditor.GameViewSizes");var singleton=typeof(ScriptableSingleton<>).MakeGenericType(sizes);var instance=singleton.GetProperty("instance",BindingFlags.Public|BindingFlags.Static).GetValue(null);
+  var groupType=assembly.GetType("UnityEditor.GameViewSizeGroupType");var group=sizes.GetMethod("GetGroup").Invoke(instance,new[]{Enum.Parse(groupType,"Standalone")});
+  var sizeType=assembly.GetType("UnityEditor.GameViewSizeType");var gameSize=assembly.GetType("UnityEditor.GameViewSize");var constructor=gameSize.GetConstructor(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{sizeType,typeof(int),typeof(int),typeof(string)},null);var size=constructor.Invoke(new[]{Enum.Parse(sizeType,"FixedResolution"),(object)720,1280,"Cozy 720x1280"});
+  group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});int count=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null);var view=EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView"));view.GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(view,count-1);view.Focus();
+  SessionState.SetBool("LanguageHadPref",PlayerPrefs.HasKey("CatMerge.Language"));SessionState.SetString("LanguageOriginal",PlayerPrefs.GetString("CatMerge.Language","tr"));SessionState.SetBool("Global46Visuals",true);SessionState.SetBool("PhysicsTestsPassed",false);EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");EditorApplication.EnterPlaymode();
+ }
+ [InitializeOnLoadMethod]static void Watch(){EditorApplication.playModeStateChanged+=state=>{if(!SessionState.GetBool("Global46Visuals",false))return;if(state==PlayModeStateChange.EnteredPlayMode){PhysicsTestDriver.Run=Capture;new GameObject("Hub Visual Capture").AddComponent<PhysicsTestDriver>();}if(state==PlayModeStateChange.EnteredEditMode){SessionState.SetBool("Global46Visuals",false);if(SessionState.GetBool("LanguageHadPref",false))PlayerPrefs.SetString("CatMerge.Language",SessionState.GetString("LanguageOriginal","tr"));else PlayerPrefs.DeleteKey("CatMerge.Language");PlayerPrefs.Save();if(real!=null)CampaignProgress.UseStorage(real);EditorApplication.Exit(SessionState.GetBool("PhysicsTestsPassed",false)?0:1);}};}
+ static IEnumerator Snap(string name){float deadline=Time.realtimeSinceStartup+5;while(CozySceneTransition.Busy&&Time.realtimeSinceStartup<deadline)yield return null;for(int i=0;i<8;i++)yield return null;ScreenCapture.CaptureScreenshot(Path.GetFullPath("CozyHubReports/"+name+".png"));for(int i=0;i<8;i++)yield return null;}
+ static int checks;static bool errors;
+ static void Check(bool value,string message){if(!value)throw new Exception(message);checks++;Debug.Log("SCROLL POLISH PASS: "+message);}
+ static Text Find(string name)=>UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None).First(t=>t.name==name);
+ static IEnumerator Capture(){
+ Application.logMessageReceived+=(m,t,k)=>{if(k==LogType.Error||k==LogType.Exception)errors=true;};real=CampaignProgress.StorageRoot;string storage=Path.GetFullPath("CozyHubReports/Global46Save-"+DateTime.UtcNow.Ticks);Directory.CreateDirectory(storage);var source=Path.Combine(real,"progression.json");if(File.Exists(source))File.Copy(source,Path.Combine(storage,"progression.json"),true);CampaignProgress.UseStorage(storage);SceneManager.LoadScene("MainMenu");yield return null;yield return null;
+ var front=UnityEngine.Object.FindAnyObjectByType<CozyFrontEnd>();Check(front&&front.Initialized,"Front initialized");Check(CozyLocalization.Codes.Length==46&&CozyLocalization.Codes.Distinct().Count()==46,"46 distinct locales");
+ var table=JsonUtility.FromJson<CozyLocalization.Table>(Resources.Load<TextAsset>("Localization/CozyStrings").text);foreach(var entry in table.entries){Check(entry.values.Length==46&&entry.values.All(v=>!string.IsNullOrEmpty(v)),"46 translations "+entry.source);var expected=System.Text.RegularExpressions.Regex.Matches(entry.source,@"\{[0-9]+\}").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Value).OrderBy(v=>v).ToArray();foreach(var value in entry.values){var actual=System.Text.RegularExpressions.Regex.Matches(value,@"\{[0-9]+\}").Cast<System.Text.RegularExpressions.Match>().Select(m=>m.Value).OrderBy(v=>v).ToArray();Check(expected.SequenceEqual(actual),"Parameter integrity");}}
+ front.OpenSettings();front.OpenLanguageMenu();Check(front.LanguageScroll.vertical&&!front.LanguageScroll.horizontal,"Scrollable language picker");yield return Snap("Global46LanguageList");float before=front.LanguageScroll.content.anchoredPosition.y;var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,position=RectTransformUtility.WorldToScreenPoint(null,front.LanguageScroll.transform.position)};front.LanguageScroll.OnInitializePotentialDrag(pointer);front.LanguageScroll.OnBeginDrag(pointer);pointer.position+=Vector2.up*260;front.LanguageScroll.OnDrag(pointer);front.LanguageScroll.OnEndDrag(pointer);yield return null;Check(Mathf.Abs(front.LanguageScroll.content.anchoredPosition.y-before)>100,"Language list responds to touch drag");front.LanguageScroll.StopMovement();
+ foreach(string code in CozyLocalization.Codes){int index=Array.IndexOf(CozyLocalization.Codes,code);front.OpenSettings();front.OpenLanguageMenu();front.LanguageScroll.StopMovement();front.LanguageButtons[index].onClick.Invoke();yield return null;Check(CozyLocalization.Current==code&&PlayerPrefs.GetString("CatMerge.Language")==code,"Actual language button persists "+code);CozyLocalization.ReloadPreference();Check(CozyLocalization.Current==code,"Preference reload "+code);
+ Check(CozyLocalization.T("BÖLÜM 31")==table.entries.First(e=>e.source=="BÖLÜM {0}").values[index].Replace("{0}","31"),"Dynamic HUD "+code);var record=CozyLocalization.T("Bölüm 31     2,400\nHedef puan: 2,250");Check(code=="tr"||!record.Contains("Hedef puan"),"Multiline record uses specific translation "+code);
+ var font=CozyLocalization.FontFor(code);Check(font,"Bundled font "+code);string all=string.Concat(table.entries.Select(e=>e.values[index]))+CozyLocalization.Names[index];foreach(char c in all.Distinct())if(char.IsLetter(c))Check(font.HasCharacter(c),"Glyph "+code+" "+c);
+ front.LanguageScroll.content.anchoredPosition=new Vector2(0,Mathf.Clamp(index*64-150,0,front.LanguageScroll.content.rect.height-390));if(new[]{"ar","hi","bn","ko","ru","fr","th","he","ta","ur","si","my","am"}.Contains(code))yield return Snap("Global46Picker-"+code);
+ front.CloseSettings();front.ShowHub(1);yield return null;yield return null;Check(Find("Title Text").text==CozyLocalization.T("MAĞAZA"),"Shop changes "+code);if(new[]{"ar","hi","bn","ru","fr","th","he","ta","ur","si","my","am"}.Contains(code))yield return Snap("Global46Shop-"+code);
+ }
+ CozyLocalization.SetLanguage("en",false);front.ShowHub(0);yield return null;var levels=front.levels;var launcher=new GameObject("Queue audit").AddComponent<LauncherController>();
+ for(int level=0;level<levels.Count;level++){var data=levels.Get(level);launcher.Configure(data);launcher.ResetQueue();var expected=data.physicsPuzzle.openingCats;int white=0;for(int slot=0;slot<20;slot++){int actual=slot==0?launcher.Current.level:slot==1?launcher.Next.level:launcher.Pick().level;if(actual==1)white++;if(slot<expected.Length&&slot<Mathf.Max(6,data.physicsPuzzle.certificate.shotsUsed))Check(actual==expected[slot],"Certified queue prefix L"+(level+1));}if(!data.tutorial&&expected.Take(20).All(c=>c!=1))Check(white>=1&&(expected.Length<20||white<=2),"Rare white is reachable L"+(level+1));}
+ UnityEngine.Object.Destroy(launcher.gameObject);GameManager.SelectedLevel=30;SceneManager.LoadScene("Game");yield return null;yield return null;var game=UnityEngine.Object.FindAnyObjectByType<GameManager>();game.analytics.writeLocalLog=false;int advance=0;while(game.launcher.Current.level!=1&&advance++<20)game.launcher.Advance();game.physicsGame.RefreshHelperPreviews();Check(game.launcher.Current.level==1,"Level 31 actual launcher can shoot a white cat");yield return Snap("Global46WhiteCat31");
+ foreach(string code in new[]{"ar","hi","bn","th","he","ta","ur","si","my","am"}){CozyLocalization.SetLanguage(code,false);yield return null;game.GetComponent<CozyGameHUD>().PauseButton.onClick.Invoke();yield return null;Check(Find("Modal Title").text==CozyLocalization.T("MİNİK BİR MOLA"),"Pause translated "+code);var shaped=Find("Modal Title").GetComponent<CozyShapedText>();Check(!CozyLocalization.Complex(code)||(shaped&&shaped.UsingAdvanced),"Complex script uses shaping "+code);yield return Snap("Global46Pause-"+code);game.GetComponent<CozyGameHUD>().ResumeButton.onClick.Invoke();}
+ Check(!errors,"No runtime errors");File.WriteAllText("CozyHubReports/Global46.PASS.txt",checks+" checks PASS: 46 catalogs, placeholders, fonts, real language buttons, persisted reload, multiline records, scroll picker, 400 protected queue prefixes, rare whites, actual L31 preview, complex-script gameplay.");CampaignProgress.UseStorage(real);
+ }
+}
+
+
+

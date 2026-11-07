@@ -1,0 +1,388 @@
+fileFormatVersion: 2
+guid: 5cd085ea7ddb118498c96fc6532336ae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8708527478332417282
+    second: CozyIcons_0
+  - first:
+      213: -6666522860602217536
+    second: CozyIcons_1
+  - first:
+      213: -3552390710947833206
+    second: CozyIcons_2
+  - first:
+      213: -2521548408024318341
+    second: CozyIcons_3
+  - first:
+      213: -624292862016764225
+    second: CozyIcons_4
+  - first:
+      213: 8370230267736632596
+    second: CozyIcons_5
+  - first:
+      213: 5651211123360087660
+    second: CozyIcons_6
+  - first:
+      213: -7943662925610610994
+    second: CozyIcons_7
+  - first:
+      213: 1423132276667248107
+    second: CozyIcons_8
+  - first:
+      213: 3097763329737755677
+    second: CozyIcons_9
+  - first:
+      213: -4510626720280196413
+    second: CozyIcons_10
+  - first:
+      213: 4640894331688634071
+    second: CozyIcons_11
+  - first:
+      213: 7355428915595121541
+    second: CozyIcons_12
+  - first:
+      213: -6424797041275506712
+    second: CozyIcons_13
+  - first:
+      213: 1248876164101718578
+    second: CozyIcons_14
+  - first:
+      213: 7621163524914519444
+    second: CozyIcons_15
+  - first:
+      213: -2235172524287997397
+    second: CozyIcons_16
+  - first:
+      213: 2628512248261538747
+    second: CozyIcons_17
+  - first:
+      213: -2230362702456008382
+    second: CozyIcons_18
+  - first:
+      213: 8614370498954576819
+    second: CozyIcons_19
+  - first:
+      213: -2746108107055423441
+    second: CozyIcons_20
+  - first:
+      213: -7691892719349772523
+    second: CozyIcons_21
+  - first:
+      213: -2062555687036024360
+    second: CozyIcons_22
+  - first:
+      213: 8429420535141793074
+    second: CozyIcons_23
+  - first:
+      213: 7294688674872185373
+    second: CozyIcons_24
+  - first:
+      213: -4994068068478074191
+    second: CozyIcons_25
+  - first:
+      213: -5647286037724947310
+    second: CozyIcons_26
+  - first:
+      213: -535311586217327305
+    second: CozyIcons_27
+  - first:
+      213: 6597617214704208910
+    second: CozyIcons_28
+  - first:
+      213: -6583331409106714830
+    second: CozyIcons_29
+  - first:
+      213: 5954187856497491510
+    second: CozyIcons_30
+  - first:
+      213: -1848121119335347413
+    second: CozyIcons_31
+  - first:
+      213: -8972470730693582059
+    second: CozyIcons_32
+  - first:
+      213: 3730306235220706934
+    second: CozyIcons_33
+  - first:
+      213: -4095708174494522265
+    second: CozyIcons_34
+  - first:
+      213: 7139621591854182153
+    second: CozyIcons_35
+  - first:
+      213: -3846797181132567381
+    second: CozyIcons_36
+  - first:
+      213: 3512872576992366073
+    second: CozyIcons_37
+  - first:
+      213: -8953679405923437402
+    second: CozyIcons_38
+  - first:
+      213: -6252255428728373255
+    second: CozyIcons_39
+  - first:
+      213: -5316227763289716892
+    second: CozyIcons_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AimIcon
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 508
+        width: 625
+        height: 481
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5c0bb5e615cf8c499c4c3c3535d7700
+      internalID: -2010109041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SwapIcon
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 510
+        width: 516
+        height: 497
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2894b7430269494c94ac0d6f8c3d16b
+      internalID: -253698861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NavPaw
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 37
+        width: 488
+        height: 427
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb781150fa14a6b489e8d696a5933728
+      internalID: -465358765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gear
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 34
+        width: 470
+        height: 447
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74da0765cdce606499dc426b77c279a6
+      internalID: -1581461786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d7059890ee7099241a9bb59b0cad21d9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AimIcon: -2010109041
+      CozyIcons_0: -8708527478332417282
+      CozyIcons_1: -6666522860602217536
+      CozyIcons_10: -4510626720280196413
+      CozyIcons_11: 4640894331688634071
+      CozyIcons_12: 7355428915595121541
+      CozyIcons_13: -6424797041275506712
+      CozyIcons_14: 1248876164101718578
+      CozyIcons_15: 7621163524914519444
+      CozyIcons_16: -2235172524287997397
+      CozyIcons_17: 2628512248261538747
+      CozyIcons_18: -2230362702456008382
+      CozyIcons_19: 8614370498954576819
+      CozyIcons_2: -3552390710947833206
+      CozyIcons_20: -2746108107055423441
+      CozyIcons_21: -7691892719349772523
+      CozyIcons_22: -2062555687036024360
+      CozyIcons_23: 8429420535141793074
+      CozyIcons_24: 7294688674872185373
+      CozyIcons_25: -4994068068478074191
+      CozyIcons_26: -5647286037724947310
+      CozyIcons_27: -535311586217327305
+      CozyIcons_28: 6597617214704208910
+      CozyIcons_29: -6583331409106714830
+      CozyIcons_3: -2521548408024318341
+      CozyIcons_30: 5954187856497491510
+      CozyIcons_31: -1848121119335347413
+      CozyIcons_32: -8972470730693582059
+      CozyIcons_33: 3730306235220706934
+      CozyIcons_34: -4095708174494522265
+      CozyIcons_35: 7139621591854182153
+      CozyIcons_36: -3846797181132567381
+      CozyIcons_37: 3512872576992366073
+      CozyIcons_38: -8953679405923437402
+      CozyIcons_39: -6252255428728373255
+      CozyIcons_4: -624292862016764225
+      CozyIcons_40: -5316227763289716892
+      CozyIcons_5: 8370230267736632596
+      CozyIcons_6: 5651211123360087660
+      CozyIcons_7: -7943662925610610994
+      CozyIcons_8: 1423132276667248107
+      CozyIcons_9: 3097763329737755677
+      Gear: -1581461786
+      NavPaw: -465358765
+      SwapIcon: -253698861
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

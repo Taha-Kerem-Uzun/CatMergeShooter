@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter07
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 7
+  chapterName: Ice Cats
+  firstLevel: 61
+  lastLevel: 70
+  teachingFocus: Ice cats / Introduction
+  levels:
+  - {fileID: 11400000, guid: 46d8f6bec78bf4f43ad824b5af09d854, type: 2}
+  - {fileID: 11400000, guid: 4b33b870dc79e2f468cba493c438c3d1, type: 2}
+  - {fileID: 11400000, guid: d3b88d6760d845141b990d39e93fdc3b, type: 2}
+  - {fileID: 11400000, guid: d0ae9a2df1fcfc644a6af9f23193db11, type: 2}
+  - {fileID: 11400000, guid: c6418af0d9348a147a418535f5faa64f, type: 2}
+  - {fileID: 11400000, guid: 1442028217e64614883e5b5926d3e511, type: 2}
+  - {fileID: 11400000, guid: 911188ff0f7e6674da2ed18e79435a07, type: 2}
+  - {fileID: 11400000, guid: e425766aaf35312449417a9c0d32057b, type: 2}
+  - {fileID: 11400000, guid: f07a39a9a8b62e346b1548304cd7ea05, type: 2}
+  - {fileID: 11400000, guid: 41b600993a5d41e4387ca59bfef72d69, type: 2}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter05
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 5
+  chapterName: Locked Cats
+  firstLevel: 41
+  lastLevel: 50
+  teachingFocus: Locked cats / Introduction
+  levels:
+  - {fileID: 11400000, guid: 25d937aef5c414f4fae4c8a20bc259b6, type: 2}
+  - {fileID: 11400000, guid: d712ad21d03d609488df04c5044881d9, type: 2}
+  - {fileID: 11400000, guid: 3ef765643dd113841b4675556c8572e1, type: 2}
+  - {fileID: 11400000, guid: 81c1b5a1d3c5f434c8586586597279a0, type: 2}
+  - {fileID: 11400000, guid: e21abb93a93a55546b810571f475cdfc, type: 2}
+  - {fileID: 11400000, guid: 60bf6beda96898c429cc5bd1d437d43e, type: 2}
+  - {fileID: 11400000, guid: 6e81b7459564d4641b7a1ad426a0a8d5, type: 2}
+  - {fileID: 11400000, guid: 44a2de414ff3a0b41924e9c3879ea156, type: 2}
+  - {fileID: 11400000, guid: ab9536645bbf2ac42956eb418b53c246, type: 2}
+  - {fileID: 11400000, guid: cc08246064177564b9c1e7d0cc21e43d, type: 2}

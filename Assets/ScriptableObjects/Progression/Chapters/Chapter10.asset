@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter10
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 10
+  chapterName: Mixed Mechanics
+  firstLevel: 91
+  lastLevel: 100
+  teachingFocus: Mixed mechanics
+  levels:
+  - {fileID: 11400000, guid: df991600bad33a54b9b25f1e0708d9b8, type: 2}
+  - {fileID: 11400000, guid: 2df4c468d94b5c6429a3bd9766e23fc2, type: 2}
+  - {fileID: 11400000, guid: 56fc0a5479b45404f84c135a6586761c, type: 2}
+  - {fileID: 11400000, guid: c007846072bd0e048a8e7abf61b0ded9, type: 2}
+  - {fileID: 11400000, guid: 0562706bce0cdb0468988fa991b2dc89, type: 2}
+  - {fileID: 11400000, guid: db6ffcd9d43cb4949bfc0df938f8c275, type: 2}
+  - {fileID: 11400000, guid: a22ee6670eba3a648a279063e0437b29, type: 2}
+  - {fileID: 11400000, guid: 425357777a1b9444ab40c9adecab9adf, type: 2}
+  - {fileID: 11400000, guid: cc556ff68fb87b54e8a3db823482bc3f, type: 2}
+  - {fileID: 11400000, guid: 1423ecba48280084893eb291514143b2, type: 2}

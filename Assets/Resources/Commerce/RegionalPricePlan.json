@@ -1,0 +1,205 @@
+{
+  "productIds": [
+    "catmerge.mini_paw",
+    "catmerge.cozy_pack",
+    "catmerge.big_paw",
+    "catmerge.cosmetic.bubble_strawberry",
+    "catmerge.cosmetic.bubble_moon",
+    "catmerge.cosmetic.figure_teacup",
+    "catmerge.cosmetic.figure_cloud",
+    "catmerge.cosmetic.background_blossom",
+    "catmerge.cosmetic.background_moon"
+  ],
+  "markets": [
+    {
+      "countries": [
+        "TR"
+      ],
+      "currency": "TRY",
+      "culture": "tr-TR",
+      "minorDigits": 2,
+      "amounts": [
+        4999,
+        12999,
+        24999,
+        4999,
+        6999,
+        5999,
+        7999,
+        9999,
+        12999
+      ]
+    },
+    {
+      "countries": [
+        "US"
+      ],
+      "currency": "USD",
+      "culture": "en-US",
+      "minorDigits": 2,
+      "amounts": [
+        499,
+        1299,
+        2499,
+        499,
+        699,
+        599,
+        799,
+        999,
+        1299
+      ]
+    },
+    {
+      "countries": [
+        "DE",
+        "FR",
+        "ES",
+        "IT",
+        "PT",
+        "NL",
+        "BE",
+        "AT",
+        "FI",
+        "GR",
+        "IE",
+        "EE",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "CY",
+        "SK",
+        "SI",
+        "HR"
+      ],
+      "currency": "EUR",
+      "culture": "de-DE",
+      "minorDigits": 2,
+      "amounts": [
+        499,
+        1299,
+        2499,
+        499,
+        699,
+        599,
+        799,
+        999,
+        1299
+      ]
+    },
+    {
+      "countries": [
+        "GB"
+      ],
+      "currency": "GBP",
+      "culture": "en-GB",
+      "minorDigits": 2,
+      "amounts": [
+        399,
+        999,
+        1999,
+        399,
+        599,
+        499,
+        699,
+        799,
+        999
+      ]
+    },
+    {
+      "countries": [
+        "JP"
+      ],
+      "currency": "JPY",
+      "culture": "ja-JP",
+      "minorDigits": 0,
+      "amounts": [
+        700,
+        1800,
+        3500,
+        700,
+        1000,
+        850,
+        1100,
+        1400,
+        1800
+      ]
+    },
+    {
+      "countries": [
+        "CN"
+      ],
+      "currency": "CNY",
+      "culture": "zh-CN",
+      "minorDigits": 2,
+      "amounts": [
+        3000,
+        8800,
+        16800,
+        3000,
+        4500,
+        3800,
+        5000,
+        6800,
+        8800
+      ]
+    },
+    {
+      "countries": [
+        "KR"
+      ],
+      "currency": "KRW",
+      "culture": "ko-KR",
+      "minorDigits": 0,
+      "amounts": [
+        6500,
+        17000,
+        33000,
+        6500,
+        9000,
+        8000,
+        11000,
+        13000,
+        17000
+      ]
+    },
+    {
+      "countries": [
+        "CA"
+      ],
+      "currency": "CAD",
+      "culture": "en-CA",
+      "minorDigits": 2,
+      "amounts": [
+        699,
+        1799,
+        3499,
+        699,
+        999,
+        849,
+        1099,
+        1399,
+        1799
+      ]
+    },
+    {
+      "countries": [
+        "AU"
+      ],
+      "currency": "AUD",
+      "culture": "en-AU",
+      "minorDigits": 2,
+      "amounts": [
+        799,
+        1999,
+        3999,
+        799,
+        1099,
+        949,
+        1299,
+        1599,
+        1999
+      ]
+    }
+  ]
+}

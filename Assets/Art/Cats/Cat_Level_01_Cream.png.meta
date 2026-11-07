@@ -1,0 +1,1250 @@
+fileFormatVersion: 2
+guid: 6ac2e4640f91d6d4694e49e22bff7ae2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3953809341315197428
+    second: Cat_Level_01_Cream_0
+  - first:
+      213: -477983063726143469
+    second: Cat_Level_01_Cream_1
+  - first:
+      213: 4804277885856441280
+    second: Cat_Level_01_Cream_2
+  - first:
+      213: 7174944611570776464
+    second: Cat_Level_01_Cream_3
+  - first:
+      213: -974053008237662099
+    second: Cat_Level_01_Cream_4
+  - first:
+      213: -1198548239018939360
+    second: Cat_Level_01_Cream_5
+  - first:
+      213: -8616274910135455431
+    second: Cat_Level_01_Cream_6
+  - first:
+      213: 1175817452299030312
+    second: Cat_Level_01_Cream_7
+  - first:
+      213: -4347217594531363735
+    second: Cat_Level_01_Cream_8
+  - first:
+      213: -3958978489313365529
+    second: Cat_Level_01_Cream_9
+  - first:
+      213: -7072014626321468336
+    second: Cat_Level_01_Cream_10
+  - first:
+      213: -5504371710553915881
+    second: Cat_Level_01_Cream_11
+  - first:
+      213: -8578150799829579042
+    second: Cat_Level_01_Cream_12
+  - first:
+      213: 1958421328352649679
+    second: Cat_Level_01_Cream_13
+  - first:
+      213: 9076694028644260452
+    second: Cat_Level_01_Cream_14
+  - first:
+      213: 8610147954323263444
+    second: Cat_Level_01_Cream_15
+  - first:
+      213: 1106350609080699707
+    second: Cat_Level_01_Cream_16
+  - first:
+      213: 1556055218461381717
+    second: Cat_Level_01_Cream_17
+  - first:
+      213: 2243824626772519819
+    second: Cat_Level_01_Cream_18
+  - first:
+      213: -8515435888918763507
+    second: Cat_Level_01_Cream_19
+  - first:
+      213: 3386477036173361226
+    second: Cat_Level_01_Cream_20
+  - first:
+      213: -4121027622056765163
+    second: Cat_Level_01_Cream_21
+  - first:
+      213: -6348363981247895487
+    second: Cat_Level_01_Cream_22
+  - first:
+      213: -6445426717995173111
+    second: Cat_Level_01_Cream_23
+  - first:
+      213: 2117044598956387244
+    second: Cat_Level_01_Cream_24
+  - first:
+      213: 6320916284714589666
+    second: Cat_Level_01_Cream_25
+  - first:
+      213: -165117594435823232
+    second: Cat_Level_01_Cream_26
+  - first:
+      213: 6136292474758058893
+    second: Cat_Level_01_Cream_27
+  - first:
+      213: -3980414131269659023
+    second: Cat_Level_01_Cream_28
+  - first:
+      213: 6555531700195437669
+    second: Cat_Level_01_Cream_29
+  - first:
+      213: -6935941213390824478
+    second: Cat_Level_01_Cream_30
+  - first:
+      213: 6292781200705152404
+    second: Cat_Level_01_Cream_31
+  - first:
+      213: 623049932931355624
+    second: Cat_Level_01_Cream_32
+  - first:
+      213: 7446338244705447570
+    second: Cat_Level_01_Cream_33
+  - first:
+      213: 7407465976746967398
+    second: Cat_Level_01_Cream_34
+  - first:
+      213: -1036342839013730933
+    second: Cat_Level_01_Cream_35
+  - first:
+      213: -5334851117220095102
+    second: Cat_Level_01_Cream_36
+  - first:
+      213: -4214596542927042518
+    second: Cat_Level_01_Cream_37
+  - first:
+      213: -8434101609128703578
+    second: Cat_Level_01_Cream_38
+  - first:
+      213: -5596614265893938535
+    second: Cat_Level_01_Cream_39
+  - first:
+      213: -1189513191444328029
+    second: Cat_Level_01_Cream_40
+  - first:
+      213: -7719100428169326260
+    second: Cat_Level_01_Cream_41
+  - first:
+      213: 933552407236620085
+    second: Cat_Level_01_Cream_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1241
+        height: 1246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f9a6b2d5a0ced630800000000000000
+      internalID: 3953809341315197428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1148
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31843fd9fecdd59f0800000000000000
+      internalID: -477983063726143469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_2
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1179
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3ecb478493ca240800000000000000
+      internalID: 4804277885856441280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_3
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1138
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09977c71c16829360800000000000000
+      internalID: 7174944611570776464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_4
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 1146
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60f79323f77b72f0800000000000000
+      internalID: -974053008237662099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_5
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1152
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c2b1f0ab6ed5fe0800000000000000
+      internalID: -1198548239018939360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_6
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 1148
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931f346ce97dc6880800000000000000
+      internalID: -8616274910135455431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_7
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 1148
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f0dfc3eb7515010800000000000000
+      internalID: 1175817452299030312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_8
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1140
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96441ac51a49ba3c0800000000000000
+      internalID: -4347217594531363735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1043
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1701f1a02ee09c0800000000000000
+      internalID: -3958978489313365529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_10
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 1031
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 054fdbf9a282bdd90800000000000000
+      internalID: -7072014626321468336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 949
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e79b8b71b8c93b0800000000000000
+      internalID: -5504371710553915881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_12
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 851
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edacc6aeb4944f880800000000000000
+      internalID: -8578150799829579042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_13
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 787
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1220d62d5bd2b10800000000000000
+      internalID: 1958421328352649679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_14
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 778
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a1040f025e6fd70800000000000000
+      internalID: 9076694028644260452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_15
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 771
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df8ef822f36d7770800000000000000
+      internalID: 8610147954323263444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_16
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 656
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bca4b640c8a5f00800000000000000
+      internalID: 1106350609080699707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_17
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 682
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55498431af7389510800000000000000
+      internalID: 1556055218461381717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_18
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 521
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bac091c9aa32f10800000000000000
+      internalID: 2243824626772519819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_19
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 515
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d08626dfc2813d980800000000000000
+      internalID: -8515435888918763507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_20
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 507
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40812d0cee2ffe20800000000000000
+      internalID: 3386477036173361226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_21
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 391
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519dbbd363b2fc6c0800000000000000
+      internalID: -4121027622056765163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_22
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 361
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 148a5d8189416e7a0800000000000000
+      internalID: -6348363981247895487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_23
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 318
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bf510ac8e3d86a0800000000000000
+      internalID: -6445426717995173111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_24
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 272
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab647e98d0416d10800000000000000
+      internalID: 2117044598956387244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_25
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 271
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed156d0fd768b750800000000000000
+      internalID: 6320916284714589666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_26
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 131
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0895c753c6265bdf0800000000000000
+      internalID: -165117594435823232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_27
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 111
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d835bdb8e7d782550800000000000000
+      internalID: 6136292474758058893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_28
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 79
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1761abecf6ab2c8c0800000000000000
+      internalID: -3980414131269659023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_29
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 69
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c26ff395de9fa50800000000000000
+      internalID: 6555531700195437669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_30
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 73
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb19d0f6369ebf90800000000000000
+      internalID: -6935941213390824478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_31
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 61
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49569455923745750800000000000000
+      internalID: 6292781200705152404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_32
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 69
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e354b9ec9485a800800000000000000
+      internalID: 623049932931355624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_33
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 51
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ee2116e25b65760800000000000000
+      internalID: 7446338244705447570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_34
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 54
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6618bc53f0b9cc660800000000000000
+      internalID: 7407465976746967398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_35
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 53
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85111fbdab2e91f0800000000000000
+      internalID: -1036342839013730933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_36
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 53
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b10849c2dc6f5b0800000000000000
+      internalID: -5334851117220095102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_37
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 47
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a288e3b26ceb285c0800000000000000
+      internalID: -4214596542927042518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_38
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 49
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a94554b54d04fa80800000000000000
+      internalID: -8434101609128703578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_39
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 29
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a12803af4d452b0800000000000000
+      internalID: -5596614265893938535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_40
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 44
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1d1500e000e7fe0800000000000000
+      internalID: -1189513191444328029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_41
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 30
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41d661ee0f30e490800000000000000
+      internalID: -7719100428169326260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_01_Cream_42
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 17
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53fac8cd7f4a4fc00800000000000000
+      internalID: 933552407236620085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cat_Level_01_Cream_0: 3953809341315197428
+      Cat_Level_01_Cream_1: -477983063726143469
+      Cat_Level_01_Cream_10: -7072014626321468336
+      Cat_Level_01_Cream_11: -5504371710553915881
+      Cat_Level_01_Cream_12: -8578150799829579042
+      Cat_Level_01_Cream_13: 1958421328352649679
+      Cat_Level_01_Cream_14: 9076694028644260452
+      Cat_Level_01_Cream_15: 8610147954323263444
+      Cat_Level_01_Cream_16: 1106350609080699707
+      Cat_Level_01_Cream_17: 1556055218461381717
+      Cat_Level_01_Cream_18: 2243824626772519819
+      Cat_Level_01_Cream_19: -8515435888918763507
+      Cat_Level_01_Cream_2: 4804277885856441280
+      Cat_Level_01_Cream_20: 3386477036173361226
+      Cat_Level_01_Cream_21: -4121027622056765163
+      Cat_Level_01_Cream_22: -6348363981247895487
+      Cat_Level_01_Cream_23: -6445426717995173111
+      Cat_Level_01_Cream_24: 2117044598956387244
+      Cat_Level_01_Cream_25: 6320916284714589666
+      Cat_Level_01_Cream_26: -165117594435823232
+      Cat_Level_01_Cream_27: 6136292474758058893
+      Cat_Level_01_Cream_28: -3980414131269659023
+      Cat_Level_01_Cream_29: 6555531700195437669
+      Cat_Level_01_Cream_3: 7174944611570776464
+      Cat_Level_01_Cream_30: -6935941213390824478
+      Cat_Level_01_Cream_31: 6292781200705152404
+      Cat_Level_01_Cream_32: 623049932931355624
+      Cat_Level_01_Cream_33: 7446338244705447570
+      Cat_Level_01_Cream_34: 7407465976746967398
+      Cat_Level_01_Cream_35: -1036342839013730933
+      Cat_Level_01_Cream_36: -5334851117220095102
+      Cat_Level_01_Cream_37: -4214596542927042518
+      Cat_Level_01_Cream_38: -8434101609128703578
+      Cat_Level_01_Cream_39: -5596614265893938535
+      Cat_Level_01_Cream_4: -974053008237662099
+      Cat_Level_01_Cream_40: -1189513191444328029
+      Cat_Level_01_Cream_41: -7719100428169326260
+      Cat_Level_01_Cream_42: 933552407236620085
+      Cat_Level_01_Cream_5: -1198548239018939360
+      Cat_Level_01_Cream_6: -8616274910135455431
+      Cat_Level_01_Cream_7: 1175817452299030312
+      Cat_Level_01_Cream_8: -4347217594531363735
+      Cat_Level_01_Cream_9: -3958978489313365529
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

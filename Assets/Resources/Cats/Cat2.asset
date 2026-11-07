@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c63b7321a8e76c4f95d5a69379b9646, type: 3}
+  m_Name: Cat2
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.CatData
+  bodyRadiusNormalized: 0.44
+  bodyCenterNormalized: {x: 0.5, y: 0.44}
+  colliderToVisualBodyRatio: 0.9
+  idleSprite: {fileID: 21300000, guid: 3eba9e5402f3ff14f81223fc2a45fe16, type: 3}
+  surprisedSprite: {fileID: 788630029, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+  squishSprite: {fileID: -927461628, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+  dizzySprite: {fileID: -951746944, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+  happySprite: {fileID: 1284154420, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+  comboSprite: {fileID: -2058452152, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+  reactionFits:
+  - sprite: {fileID: -2058452152, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+    bodyCenter: {x: 0.48169014, y: 0.4696614}
+    bodyRadius: 0.41425353
+  - sprite: {fileID: -951746944, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+    bodyCenter: {x: 0.49293786, y: 0.4628668}
+    bodyRadius: 0.4069209
+  - sprite: {fileID: -927461628, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+    bodyCenter: {x: 0.55070424, y: 0.4524831}
+    bodyRadius: 0.3815493
+  - sprite: {fileID: 788630029, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+    bodyCenter: {x: 0.52112675, y: 0.4677201}
+    bodyRadius: 0.411831
+  - sprite: {fileID: 1284154420, guid: 98e8cdb1d656c674bb3c25862be4d3e9, type: 3}
+    bodyCenter: {x: 0.49014086, y: 0.47674945}
+    bodyRadius: 0.411831
+  level: 2
+  catName: Cat Level 2
+  sprite: {fileID: 21300000, guid: 3eba9e5402f3ff14f81223fc2a45fe16, type: 3}
+  placeholderColor: {r: 1, g: 0.7, b: 0.4, a: 1}
+  mergeScore: 250
+  nextLevelCat: {fileID: 11400000, guid: 30c7576d77f00674a99c6a4c55b46221, type: 2}

@@ -1,0 +1,12 @@
+using System;
+using System.IO;
+using System.Linq;
+using CatMerge;
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+public static class MenuPolishAudit {
+ public static void Run(){MenuReactionSetup.ValidateSources();CompleteArtIntegration.Validate();PrototypeSetup.Validate();foreach(var data in Resources.LoadAll<CatData>("Cats")){foreach(CatReaction reaction in Enum.GetValues(typeof(CatReaction)))if(!data.Reaction(reaction))throw new Exception("Reaction missing L"+data.level+" "+reaction);var import=(TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(data.Idle));if(import.spriteImportMode!=SpriteImportMode.Single||import.mipmapEnabled||import.isReadable||import.maxTextureSize!=1024||import.filterMode!=FilterMode.Bilinear||!import.alphaIsTransparency)throw new Exception("Idle import settings L"+data.level);if(data.colliderToVisualBodyRatio<.85f||data.colliderToVisualBodyRatio>.92f)throw new Exception("Body fit L"+data.level);}
+ var art=AssetDatabase.LoadAssetAtPath<CozyMenuArt>("Assets/Resources/CozyMenuArt.asset");if(art.exteriorMeshes.Length!=13||art.exteriorMeshes.Any(m=>!m||!m.sprite||m.normalizedVertices.Length<5||m.triangles.Any(i=>i<0||i>=m.normalizedVertices.Length)))throw new Exception("Exterior mesh missing or invalid");foreach(string scene in new[]{"Boot","MainMenu","LevelSelect","Game"}){var loaded=EditorSceneManager.OpenScene("Assets/Scenes/"+scene+".unity");foreach(var root in loaded.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true))if(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)>0)throw new Exception("Missing script "+t.name);if(scene=="MainMenu"||scene=="LevelSelect"){var frontend=UnityEngine.Object.FindAnyObjectByType<CozyFrontEnd>();if(!frontend||!frontend.art||!frontend.levels)throw new Exception("Front end refs "+scene);}}
+ var campaign=AssetDatabase.LoadAssetAtPath<CampaignData>("Assets/ScriptableObjects/Progression/Campaign.asset");foreach(var level in campaign.levels){var errors=PhysicsLevelValidator.Validate(level,true,campaign.config.physics);if(errors.Count>0)throw new Exception("L"+level.levelNumber+": "+string.Join(";",errors));}EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");Directory.CreateDirectory("MenuPolishReports");File.WriteAllText("MenuPolishReports/Integrity.PASS.txt","14 source/copy hashes; six idle/reaction mappings; 13 exterior meshes; 4 scenes; prefabs; 400 certificates; no missing scripts/references: PASS");Debug.Log("MENU POLISH INTEGRITY PASS");}
+}

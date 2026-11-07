@@ -1,0 +1,411 @@
+fileFormatVersion: 2
+guid: 3eb13448f85c73c429c6b9f189564700
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7419700809660865753
+    second: GameplayAtlas_0
+  - first:
+      213: 618569648040691739
+    second: GameplayAtlas_1
+  - first:
+      213: 5872554563081450730
+    second: GameplayAtlas_2
+  - first:
+      213: -3007167853732151035
+    second: GameplayAtlas_3
+  - first:
+      213: -8747852445162096345
+    second: GameplayAtlas_4
+  - first:
+      213: -7840467416553441570
+    second: GameplayAtlas_5
+  - first:
+      213: -7699828727727209648
+    second: GameplayAtlas_6
+  - first:
+      213: 1146454067990499046
+    second: GameplayAtlas_7
+  - first:
+      213: -6615319468527039810
+    second: GameplayAtlas_8
+  - first:
+      213: 3709941073481097003
+    second: GameplayAtlas_9
+  - first:
+      213: 6831773001441379333
+    second: GameplayAtlas_10
+  - first:
+      213: -6457969138399829681
+    second: GameplayAtlas_11
+  - first:
+      213: 7449406651730685680
+    second: GameplayAtlas_12
+  - first:
+      213: 3727509514156701256
+    second: GameplayAtlas_13
+  - first:
+      213: -5473028989233282849
+    second: GameplayAtlas_14
+  - first:
+      213: -8526374280097368208
+    second: GameplayAtlas_15
+  - first:
+      213: 3766873736835720781
+    second: GameplayAtlas_16
+  - first:
+      213: -2102911037814988319
+    second: GameplayAtlas_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Counter
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 741
+        width: 450
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cf05196dd1427646a80eb77fd0a2e36
+      internalID: 689462594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Goal
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 739
+        width: 545
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 160, y: 30, z: 45, w: 30}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941fc7d999d94394ea94b0f63757585d
+      internalID: -278948497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pause
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 709
+        width: 261
+        height: 248
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03ae2ad9110dbf740a2a88c4e598f66c
+      internalID: 432714177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LaunchNest
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 383
+        width: 520
+        height: 327
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f3636e03fff0146b2b49584471fd50
+      internalID: 1913289120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextNest
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 389
+        width: 395
+        height: 271
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c5f146f7fd7f64bbb3e215259c867f
+      internalID: -1404284735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PressureStrip
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 466
+        width: 467
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb499f7b06e746245bebb22985af8314
+      internalID: 1548835817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HelperTray
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 92
+        width: 650
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f3812c22c8341140a5e0e86399c47d3
+      internalID: -873485927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sparkle
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 99
+        width: 197
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4c425dce5df72348b3a12086f2f405f
+      internalID: 2011250819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Modal
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 66
+        width: 502
+        height: 330
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c551d6e16eb92944caf8210879fffb83
+      internalID: -31358474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 10b82a628e96a4846a23b5f192453331
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Counter: 689462594
+      GameplayAtlas_0: -7419700809660865753
+      GameplayAtlas_1: 618569648040691739
+      GameplayAtlas_10: 6831773001441379333
+      GameplayAtlas_11: -6457969138399829681
+      GameplayAtlas_12: 7449406651730685680
+      GameplayAtlas_13: 3727509514156701256
+      GameplayAtlas_14: -5473028989233282849
+      GameplayAtlas_15: -8526374280097368208
+      GameplayAtlas_16: 3766873736835720781
+      GameplayAtlas_17: -2102911037814988319
+      GameplayAtlas_2: 5872554563081450730
+      GameplayAtlas_3: -3007167853732151035
+      GameplayAtlas_4: -8747852445162096345
+      GameplayAtlas_5: -7840467416553441570
+      GameplayAtlas_6: -7699828727727209648
+      GameplayAtlas_7: 1146454067990499046
+      GameplayAtlas_8: -6615319468527039810
+      GameplayAtlas_9: 3709941073481097003
+      Goal: -278948497
+      HelperTray: -873485927
+      LaunchNest: 1913289120
+      Modal: -31358474
+      NextNest: -1404284735
+      Pause: 432714177
+      PressureStrip: 1548835817
+      Sparkle: 2011250819
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

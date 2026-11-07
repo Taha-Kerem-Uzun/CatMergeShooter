@@ -1,0 +1,990 @@
+fileFormatVersion: 2
+guid: d45cd27a27db78441ad5e1481901ccbc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6336641752897469477
+    second: Cat_Level_05_HeartPink_0
+  - first:
+      213: 357873930562090070
+    second: Cat_Level_05_HeartPink_1
+  - first:
+      213: 7509904924724092442
+    second: Cat_Level_05_HeartPink_2
+  - first:
+      213: 3372882573233082715
+    second: Cat_Level_05_HeartPink_3
+  - first:
+      213: -4031104948714372624
+    second: Cat_Level_05_HeartPink_4
+  - first:
+      213: -192318901142472250
+    second: Cat_Level_05_HeartPink_5
+  - first:
+      213: -7959880735711177672
+    second: Cat_Level_05_HeartPink_6
+  - first:
+      213: -6233791514875633445
+    second: Cat_Level_05_HeartPink_7
+  - first:
+      213: 8013104388564262471
+    second: Cat_Level_05_HeartPink_8
+  - first:
+      213: -9203319369239815357
+    second: Cat_Level_05_HeartPink_9
+  - first:
+      213: 5936061196789955112
+    second: Cat_Level_05_HeartPink_10
+  - first:
+      213: -3638600349661470495
+    second: Cat_Level_05_HeartPink_11
+  - first:
+      213: 2140517860820978897
+    second: Cat_Level_05_HeartPink_12
+  - first:
+      213: -7015280554769974485
+    second: Cat_Level_05_HeartPink_13
+  - first:
+      213: -4079956837828350008
+    second: Cat_Level_05_HeartPink_14
+  - first:
+      213: -6053500266584777200
+    second: Cat_Level_05_HeartPink_15
+  - first:
+      213: -2738370980591949669
+    second: Cat_Level_05_HeartPink_16
+  - first:
+      213: -6171275673715770903
+    second: Cat_Level_05_HeartPink_17
+  - first:
+      213: -6844385053348836260
+    second: Cat_Level_05_HeartPink_18
+  - first:
+      213: 3485715854828717588
+    second: Cat_Level_05_HeartPink_19
+  - first:
+      213: 5040973512414113515
+    second: Cat_Level_05_HeartPink_20
+  - first:
+      213: 3520829232175386997
+    second: Cat_Level_05_HeartPink_21
+  - first:
+      213: -6192796380834727593
+    second: Cat_Level_05_HeartPink_22
+  - first:
+      213: -9138171100507091889
+    second: Cat_Level_05_HeartPink_23
+  - first:
+      213: 632534412859177787
+    second: Cat_Level_05_HeartPink_24
+  - first:
+      213: 5979512468607332772
+    second: Cat_Level_05_HeartPink_25
+  - first:
+      213: -100784511539737878
+    second: Cat_Level_05_HeartPink_26
+  - first:
+      213: 5131761554305516298
+    second: Cat_Level_05_HeartPink_27
+  - first:
+      213: -3146889893003807264
+    second: Cat_Level_05_HeartPink_28
+  - first:
+      213: -8667359378887868624
+    second: Cat_Level_05_HeartPink_29
+  - first:
+      213: -8255889678570339198
+    second: Cat_Level_05_HeartPink_30
+  - first:
+      213: 5522953247409160704
+    second: Cat_Level_05_HeartPink_31
+  - first:
+      213: 2705634613113972792
+    second: Cat_Level_05_HeartPink_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_0
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 1221
+        width: 27
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd343a116e9bf08a0800000000000000
+      internalID: -6336641752897469477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_1
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1203
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654b689917c67f400800000000000000
+      internalID: 357873930562090070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_2
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 1191
+        width: 59
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ed2276dba883860800000000000000
+      internalID: 7509904924724092442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_3
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1098
+        width: 31
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b51d9ae74d2eece20800000000000000
+      internalID: 3372882573233082715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_4
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1205
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f18f872863ae08c0800000000000000
+      internalID: -4031104948714372624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_5
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1138
+        width: 31
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c93fc57afeb45df0800000000000000
+      internalID: -192318901142472250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_6
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1164
+        width: 43
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834d575e4a2d88190800000000000000
+      internalID: -7959880735711177672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_7
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1100
+        width: 11
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd06eff25af1d79a0800000000000000
+      internalID: -6233791514875633445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_8
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 1132
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e1f747cf3443f60800000000000000
+      internalID: 8013104388564262471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_9
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 1173
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b1df18bcd374080800000000000000
+      internalID: -9203319369239815357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_10
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1140
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a35a73530216250800000000000000
+      internalID: 5936061196789955112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_11
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 1150
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0e0d69248118dc0800000000000000
+      internalID: -3638600349661470495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc0d9947a5a4bd10800000000000000
+      internalID: 2140517860820978897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_13
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1128
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2bfa350187b4ae90800000000000000
+      internalID: -7015280554769974485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_14
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 1107
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfa05e5fd41167c0800000000000000
+      internalID: -4079956837828350008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_15
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1094
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01e5b729495adfba0800000000000000
+      internalID: -6053500266584777200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_16
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 1108
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9824960a1a5ff9d0800000000000000
+      internalID: -2738370980591949669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_17
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 867
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e97929b8793b5aa0800000000000000
+      internalID: -6171275673715770903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_18
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 787
+        width: 26
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c462d9e0cd301a0800000000000000
+      internalID: -6844385053348836260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_19
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 833
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41643031a10cf5030800000000000000
+      internalID: 3485715854828717588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_20
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 787
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beea89983b225f540800000000000000
+      internalID: 5040973512414113515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_21
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 785
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57110a2588f7cd030800000000000000
+      internalID: 3520829232175386997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_22
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 754
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7597502a084ce0aa0800000000000000
+      internalID: -6192796380834727593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_23
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 763
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cc889dcc1be2180800000000000000
+      internalID: -9138171100507091889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 705
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b7eaa72b637c800800000000000000
+      internalID: 632534412859177787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_25
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 674
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1fb5dc8ee7bf250800000000000000
+      internalID: 5979512468607332772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_26
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 461
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aea00de4501f99ef0800000000000000
+      internalID: -100784511539737878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 408
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a030364c1fda73740800000000000000
+      internalID: 5131761554305516298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_28
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 361
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e5bd34b0500454d0800000000000000
+      internalID: -3146889893003807264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_29
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 311
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ffcb8019a57b780800000000000000
+      internalID: -8667359378887868624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_30
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 82
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284400434103d6d80800000000000000
+      internalID: -8255889678570339198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_31
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 91
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002c9e677b875ac40800000000000000
+      internalID: 5522953247409160704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_05_HeartPink_32
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 89
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838e8a678585c8520800000000000000
+      internalID: 2705634613113972792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cat_Level_05_HeartPink_0: -6336641752897469477
+      Cat_Level_05_HeartPink_1: 357873930562090070
+      Cat_Level_05_HeartPink_10: 5936061196789955112
+      Cat_Level_05_HeartPink_11: -3638600349661470495
+      Cat_Level_05_HeartPink_12: 2140517860820978897
+      Cat_Level_05_HeartPink_13: -7015280554769974485
+      Cat_Level_05_HeartPink_14: -4079956837828350008
+      Cat_Level_05_HeartPink_15: -6053500266584777200
+      Cat_Level_05_HeartPink_16: -2738370980591949669
+      Cat_Level_05_HeartPink_17: -6171275673715770903
+      Cat_Level_05_HeartPink_18: -6844385053348836260
+      Cat_Level_05_HeartPink_19: 3485715854828717588
+      Cat_Level_05_HeartPink_2: 7509904924724092442
+      Cat_Level_05_HeartPink_20: 5040973512414113515
+      Cat_Level_05_HeartPink_21: 3520829232175386997
+      Cat_Level_05_HeartPink_22: -6192796380834727593
+      Cat_Level_05_HeartPink_23: -9138171100507091889
+      Cat_Level_05_HeartPink_24: 632534412859177787
+      Cat_Level_05_HeartPink_25: 5979512468607332772
+      Cat_Level_05_HeartPink_26: -100784511539737878
+      Cat_Level_05_HeartPink_27: 5131761554305516298
+      Cat_Level_05_HeartPink_28: -3146889893003807264
+      Cat_Level_05_HeartPink_29: -8667359378887868624
+      Cat_Level_05_HeartPink_3: 3372882573233082715
+      Cat_Level_05_HeartPink_30: -8255889678570339198
+      Cat_Level_05_HeartPink_31: 5522953247409160704
+      Cat_Level_05_HeartPink_32: 2705634613113972792
+      Cat_Level_05_HeartPink_4: -4031104948714372624
+      Cat_Level_05_HeartPink_5: -192318901142472250
+      Cat_Level_05_HeartPink_6: -7959880735711177672
+      Cat_Level_05_HeartPink_7: -6233791514875633445
+      Cat_Level_05_HeartPink_8: 8013104388564262471
+      Cat_Level_05_HeartPink_9: -9203319369239815357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

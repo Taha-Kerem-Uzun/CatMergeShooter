@@ -1,0 +1,338 @@
+fileFormatVersion: 2
+guid: d96e7bef0176b014ca6cd8d9d3c24186
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6281702738352995799
+    second: HDControls_0
+  - first:
+      213: -7890393962838257261
+    second: HDControls_1
+  - first:
+      213: 4122290563045686184
+    second: HDControls_2
+  - first:
+      213: 9026607082466108667
+    second: HDControls_3
+  - first:
+      213: 1780984127985278841
+    second: HDControls_4
+  - first:
+      213: -5104202201492205293
+    second: HDControls_5
+  - first:
+      213: 8190599566877118078
+    second: HDControls_6
+  - first:
+      213: -2908663277693791314
+    second: HDControls_7
+  - first:
+      213: -7843127748739527777
+    second: HDControls_8
+  - first:
+      213: -3978667575370323106
+    second: HDControls_9
+  - first:
+      213: -5632074053727715425
+    second: HDControls_10
+  - first:
+      213: 4291834194131171240
+    second: HDControls_11
+  - first:
+      213: -5759037228348738300
+    second: HDControls_12
+  - first:
+      213: 501039776313734413
+    second: HDControls_13
+  - first:
+      213: -1168582494423599326
+    second: HDControls_14
+  - first:
+      213: -8969653967815120415
+    second: HDControls_15
+  - first:
+      213: 3637999497812474888
+    second: HDControls_16
+  - first:
+      213: -6125159586883434013
+    second: HDControls_17
+  - first:
+      213: 4337858940622729236
+    second: HDControls_18
+  - first:
+      213: 1749316033411092801
+    second: HDControls_19
+  - first:
+      213: -4678715666243047946
+    second: HDControls_20
+  - first:
+      213: -2091719198248227964
+    second: HDControls_21
+  - first:
+      213: -1830030947026623156
+    second: HDControls_22
+  - first:
+      213: 5773565054782021232
+    second: HDControls_23
+  - first:
+      213: -8614710077093676130
+    second: HDControls_24
+  - first:
+      213: 1143562326218250377
+    second: HDControls_25
+  - first:
+      213: -7497651855179366412
+    second: HDControls_26
+  - first:
+      213: -55442219634889504
+    second: HDControls_27
+  - first:
+      213: 8174458134879710978
+    second: HDControls_28
+  - first:
+      213: 1823447027210682591
+    second: HDControls_29
+  - first:
+      213: 7746231825584910582
+    second: HDControls_30
+  - first:
+      213: -8301731803401410489
+    second: HDControls_31
+  - first:
+      213: 3403379025720295427
+    second: HDControls_32
+  - first:
+      213: -1169354760977541832
+    second: HDControls_33
+  - first:
+      213: 1346260025304834865
+    second: HDControls_34
+  - first:
+      213: 491177293546372541
+    second: HDControls_35
+  - first:
+      213: -4292561195501457842
+    second: HDControls_36
+  - first:
+      213: 2735374722822563006
+    second: HDControls_37
+  - first:
+      213: -3999890937664386268
+    second: HDControls_38
+  - first:
+      213: 5757833251329011003
+    second: HDControls_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Title
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 533
+        width: 1502
+        height: 368
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afcad5bdcc5a2894a9086e194a43c04e
+      internalID: -1784220262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Play
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 97
+        width: 1401
+        height: 355
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ad62aa61e085b74d9a7b8800d726414
+      internalID: -1092601348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8b10732269ed49646b88e358a332031c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HDControls_0: 6281702738352995799
+      HDControls_1: -7890393962838257261
+      HDControls_10: -5632074053727715425
+      HDControls_11: 4291834194131171240
+      HDControls_12: -5759037228348738300
+      HDControls_13: 501039776313734413
+      HDControls_14: -1168582494423599326
+      HDControls_15: -8969653967815120415
+      HDControls_16: 3637999497812474888
+      HDControls_17: -6125159586883434013
+      HDControls_18: 4337858940622729236
+      HDControls_19: 1749316033411092801
+      HDControls_2: 4122290563045686184
+      HDControls_20: -4678715666243047946
+      HDControls_21: -2091719198248227964
+      HDControls_22: -1830030947026623156
+      HDControls_23: 5773565054782021232
+      HDControls_24: -8614710077093676130
+      HDControls_25: 1143562326218250377
+      HDControls_26: -7497651855179366412
+      HDControls_27: -55442219634889504
+      HDControls_28: 8174458134879710978
+      HDControls_29: 1823447027210682591
+      HDControls_3: 9026607082466108667
+      HDControls_30: 7746231825584910582
+      HDControls_31: -8301731803401410489
+      HDControls_32: 3403379025720295427
+      HDControls_33: -1169354760977541832
+      HDControls_34: 1346260025304834865
+      HDControls_35: 491177293546372541
+      HDControls_36: -4292561195501457842
+      HDControls_37: 2735374722822563006
+      HDControls_38: -3999890937664386268
+      HDControls_39: 5757833251329011003
+      HDControls_4: 1780984127985278841
+      HDControls_5: -5104202201492205293
+      HDControls_6: 8190599566877118078
+      HDControls_7: -2908663277693791314
+      HDControls_8: -7843127748739527777
+      HDControls_9: -3978667575370323106
+      Play: -1092601348
+      Title: -1784220262
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

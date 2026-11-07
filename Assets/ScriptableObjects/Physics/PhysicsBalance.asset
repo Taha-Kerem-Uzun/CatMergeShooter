@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db2917a5b51bbb4b8369568cdd53baa, type: 3}
+  m_Name: PhysicsBalance
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.PhysicsBalanceConfig
+  fixedTimestep: 0.01
+  catDiameter: 0.92
+  launchSpeed: 22
+  gravityScale: 0
+  linearDamping: 6
+  flightDamping: 0.015
+  angularDamping: 12
+  maxVelocity: 24
+  catBounce: 0.02
+  wallBounce: 0.82
+  friction: 0.25
+  masses:
+  - 1
+  - 1.1
+  - 1.22
+  - 1.36
+  - 1.52
+  - 1.7
+  freezeRotation: 1
+  mergeRule: 0
+  mergeContactDuration: 0.2
+  maxMergeVelocity: 0.85
+  contactSkin: 0.045
+  mergeAnimationDuration: 0.14
+  inheritedVelocity: 0.18
+  attractionRange: 0.22
+  attractionStrength: 25
+  settledVelocityThreshold: 0.16
+  settledDuration: 0.18
+  settledFraction: 0.95
+  minimumResolveTime: 0.3
+  boostDampingAfter: 1.1
+  settlingDamping: 14
+  flightTimeout: 1.6
+  maximumResolveTime: 4
+  settlingBrake: 8
+  left: -4.75
+  right: 4.75
+  top: 7.1
+  dangerLine: -4.6
+  maximumCats: 40
+  pressureDisplacement: 0.75
+  addRowOnMiss: 1
+  missesPerPressureEvent: 2
+  earlyPressureSpawnCount: 3
+  midPressureSpawnCount: 5
+  latePressureSpawnCount: 6
+  gameplayCameraOffsetY: 0.6
+  currentPreviewDiameter: 1.12
+  nextPreviewRatio: 0.7
+  pressureDropDistance: 0.69
+  pressureDropDuration: 0.32
+  confettiComboThreshold: 3
+  postBouncePreviewDiameters: 1.1
+  aimMainOpacity: 0.65
+  aimBounceOpacity: 0.3
+  pressureWarningDuration: 0.45
+  pressureInsertDuration: 0.8
+  pressurePushSpeed: 1.1
+  projectileBottomExitY: -7.3
+  dangerConfirmDuration: 0.5
+  comboTextPrefab: {fileID: 1167729590025315187, guid: ade0478e2a6e4924f95a78124fee168b, type: 3}
+  mergeSparklePrefab: {fileID: 4550302866228427191, guid: 0e6062ea15b406d43b2bc50f70fc6f5f, type: 3}
+  comboFireworkPrefab: {fileID: 3934535271166586853, guid: fac747278aec7c743acb971be6d6ff23, type: 3}
+  bigComboBurstPrefab: {fileID: 6430088001521099829, guid: 46eb2e39920d0df47b57a93d432823a7, type: 3}
+  comboScoreMultipliers:
+  - 1
+  - 1.5
+  - 2
+  - 2.5
+  - 3
+  comboVfxThreshold: 2
+  fireworkComboThreshold: 4
+  comboShakeStrength: 0.025
+  comboShakeDuration: 0.14
+  comboLabels:
+  - COMBO
+  - GREAT COMBO
+  - AMAZING
+  - BIG COMBO
+  minimumActionsByLevelRange: 0100000003000000050000000600000006000000i

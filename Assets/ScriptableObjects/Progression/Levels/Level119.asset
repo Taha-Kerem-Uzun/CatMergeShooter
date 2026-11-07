@@ -1,0 +1,448 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
+  m_Name: Level119(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
+  levelNumber: 119
+  maximumShots: 15
+  targetScore: 1500
+  targetCatLevel: 5
+  targetCatAmount: 2
+  goalType: 0
+  initialBoard:
+  - column: 6
+    row: 0
+    level: 1
+  - column: 1
+    row: 1
+    level: 1
+  - column: 2
+    row: 1
+    level: 2
+  - column: 3
+    row: 1
+    level: 2
+  - column: 4
+    row: 1
+    level: 3
+  - column: 5
+    row: 1
+    level: 3
+  - column: 6
+    row: 1
+    level: 1
+  - column: 7
+    row: 1
+    level: 1
+  - column: 0
+    row: 2
+    level: 2
+  - column: 1
+    row: 2
+    level: 2
+  - column: 2
+    row: 2
+    level: 3
+  - column: 3
+    row: 2
+    level: 3
+  - column: 4
+    row: 2
+    level: 1
+  - column: 5
+    row: 2
+    level: 1
+  - column: 6
+    row: 2
+    level: 2
+  - column: 7
+    row: 2
+    level: 2
+  - column: 8
+    row: 2
+    level: 3
+  - column: 0
+    row: 3
+    level: 2
+  - column: 1
+    row: 3
+    level: 2
+  - column: 2
+    row: 3
+    level: 3
+  - column: 3
+    row: 3
+    level: 3
+  - column: 5
+    row: 3
+    level: 1
+  - column: 6
+    row: 3
+    level: 2
+  - column: 7
+    row: 3
+    level: 2
+  - column: 8
+    row: 3
+    level: 3
+  - column: 0
+    row: 4
+    level: 3
+  - column: 1
+    row: 4
+    level: 3
+  - column: 2
+    row: 4
+    level: 1
+  - column: 6
+    row: 4
+    level: 3
+  - column: 7
+    row: 4
+    level: 3
+  - column: 8
+    row: 4
+    level: 1
+  - column: 0
+    row: 5
+    level: 3
+  - column: 1
+    row: 5
+    level: 3
+  - column: 7
+    row: 5
+    level: 3
+  - column: 8
+    row: 5
+    level: 1
+  - column: 0
+    row: 6
+    level: 1
+  - column: 2
+    row: 6
+    level: 2
+  - column: 3
+    row: 6
+    level: 2
+  - column: 5
+    row: 6
+    level: 2
+  - column: 6
+    row: 6
+    level: 2
+  useProgression: 1
+  manualOverride: 0
+  seed: 192862
+  chapterNumber: 12
+  lesson: 'Soft milestone: set up a double combo'
+  relief: 0
+  satisfying: 0
+  milestone: 0
+  introduction: 0
+  objective:
+    type: 6
+    catLevel: 2
+    amount: 1
+    children:
+    - type: 0
+      catLevel: 3
+      amount: 3
+    - type: 0
+      catLevel: 5
+      amount: 2
+  spawn:
+    profileName: Early
+    weights:
+    - 30
+    - 26
+    - 24
+    - 20
+    - 0
+    - 0
+    bagSize: 20
+    pityAfter: 4
+    usefulMaxLevel: 4
+  layout:
+    shape: 3
+    columns: 9
+    rows: 12
+    spacing: 1
+    top: 6.3
+    dangerLine: -4.6
+    launcher: {x: 0, y: -6.2}
+    mask:
+    - {x: 6, y: 0}
+    - {x: 1, y: 1}
+    - {x: 2, y: 1}
+    - {x: 3, y: 1}
+    - {x: 4, y: 1}
+    - {x: 5, y: 1}
+    - {x: 6, y: 1}
+    - {x: 7, y: 1}
+    - {x: 0, y: 2}
+    - {x: 1, y: 2}
+    - {x: 2, y: 2}
+    - {x: 3, y: 2}
+    - {x: 4, y: 2}
+    - {x: 5, y: 2}
+    - {x: 6, y: 2}
+    - {x: 7, y: 2}
+    - {x: 8, y: 2}
+    - {x: 0, y: 3}
+    - {x: 1, y: 3}
+    - {x: 2, y: 3}
+    - {x: 3, y: 3}
+    - {x: 5, y: 3}
+    - {x: 6, y: 3}
+    - {x: 7, y: 3}
+    - {x: 8, y: 3}
+    - {x: 0, y: 4}
+    - {x: 1, y: 4}
+    - {x: 2, y: 4}
+    - {x: 6, y: 4}
+    - {x: 7, y: 4}
+    - {x: 8, y: 4}
+    - {x: 0, y: 5}
+    - {x: 1, y: 5}
+    - {x: 7, y: 5}
+    - {x: 8, y: 5}
+    - {x: 0, y: 6}
+    - {x: 2, y: 6}
+    - {x: 3, y: 6}
+    - {x: 5, y: 6}
+    - {x: 6, y: 6}
+    modifiers:
+    - column: 0
+      row: 6
+      hits: 1
+      kind: 1
+    - column: 0
+      row: 5
+      hits: 1
+      kind: 1
+    - column: 8
+      row: 5
+      hits: 1
+      kind: 1
+  balance:
+    primitiveGoalValue: 18
+    initialPrimitiveValue: 188
+    initialBoardCredit: 9
+    requiredPrimitiveValue: 9
+    expectedShotValue: 2.4
+    theoreticalShots: 3.75
+    efficiency: 1.5636364
+    safetyMargin: 1.18
+    blockerPenalty: 4.5
+    complexityPenalty: 1.05
+    safetyBuffer: 3
+    targetDifficulty: 40.146286
+    difficultyScore: 40.608692
+    boardDensity: 0.37037036
+    targetFirstAttemptWinRate: {x: 0.7, y: 0.85}
+    recommendedShots: 18
+    adjustmentIterations: 0
+    warnings:
+    - Difficulty is a design estimate, not a measured first-attempt win rate.
+  stars:
+    twoStarsRemaining: 0.2
+    threeStarsRemaining: 0.35
+    threeStarsScore: 0
+  pressureEnabled: 1
+  pressureThreshold: 6
+  solution:
+    version: 1
+    verified: 0
+    contentHash: 2E72545C6838A1D57D5121B7ED34996C65156725D563A57A898A59D860609CA3
+    shots:
+    - direction: {x: -0.6156615, y: 0.7880108}
+      catLevel: 2
+    - direction: {x: -0.7193398, y: 0.6946584}
+      catLevel: 1
+    score: 3350
+    highestCombo: 3
+  overridePressurePattern: 0
+  pressurePattern: 0
+  tutorial: 0
+  pressureShotsThreshold: 2
+  usePhysics: 1
+  physicsPuzzle:
+    template: 9
+    cats:
+    - position: {x: -3.160906, y: 3.00425}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -3.160906, y: 3.94425}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -1.5118284, y: 3.5606365}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: -1.5118284, y: 4.5006366}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 0.026779646, y: 4.0185213}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 0.026779646, y: 4.9585214}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 1.5130308, y: 3.5259366}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 1.5130308, y: 4.4659367}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 3.1510086, y: 3.0317476}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 3.1510086, y: 3.9717476}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 5.95}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: 5.95}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -2.374, y: 5.95}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: -1.4259999, y: 5.95}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -0.47799993, y: 5.95}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: 0.4700001, y: 5.95}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: 1.4180001, y: 5.95}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 2.3660002, y: 5.95}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 5.95}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 5.95}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 4.99}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: 4.99}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: -2.374, y: 4.99}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 2.3660002, y: 4.99}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 4.99}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 4.99}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 4.0299997}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 4.0299997}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 3.07}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 3.07}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 2.11}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 2.11}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 1.1499999}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 1.1499999}
+      level: 3
+      blocker: 0
+      hits: 0
+    obstacles: []
+    openingCats: 0200000004000000020000000400000002000000i
+    suggestedDirection: {x: -0.32479903, y: 0.9457831}
+    minimumMeaningfulActions: 2
+    estimatedMinimumActions: 5
+    expectedMisses: 0
+    expectedPressureRows: 0
+    startingBoardMergePotential: 5
+    oneShotCompletionRisk: 0
+    comboPotential: 2
+    estimatedDurationSeconds: 70
+    parShots: 5
+    parScore: 2875
+    parCombo: 2
+    parMerges: 5
+    physicsPrecisionRequirement: 0.1
+    pushComplexity: 0
+    bankShotRequirement: 0
+    chainSetupComplexity: 0
+    certificate:
+      version: 1
+      verified: 1
+      fingerprint: 96FE3265EF2A70B7DA37E61FD4E293238681F915B541C346564B91855AA7E02F
+      directions:
+      - {x: -0.32479903, y: 0.9457831}
+      - {x: -0.15306513, y: 0.98821604}
+      - {x: 0.0026206877, y: 0.99999654}
+      - {x: 0.15371764, y: 0.9881148}
+      - {x: 0.32302493, y: 0.94639045}
+      shotsUsed: 5
+      score: 2875
+      highestCombo: 2

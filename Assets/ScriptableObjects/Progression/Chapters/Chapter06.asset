@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter06
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 6
+  chapterName: Crates
+  firstLevel: 51
+  lastLevel: 60
+  teachingFocus: Crates / Introduction
+  levels:
+  - {fileID: 11400000, guid: 466773ec4d1fdd2418e492ed6edb1e99, type: 2}
+  - {fileID: 11400000, guid: 159188641dcbbc74eb7c284838d7e163, type: 2}
+  - {fileID: 11400000, guid: 93bbc57f1fcebd649b03f5263a922d2f, type: 2}
+  - {fileID: 11400000, guid: 7a90e21e2388b69458e347ec19516b65, type: 2}
+  - {fileID: 11400000, guid: f9946840ba9a2bd48abf4f44d674b6e5, type: 2}
+  - {fileID: 11400000, guid: 3884537d62bc50144801c58695b563e1, type: 2}
+  - {fileID: 11400000, guid: b7eaef6ce66dfe349883102049a97f3f, type: 2}
+  - {fileID: 11400000, guid: 08a9a598dc32b9645a5307967e50497e, type: 2}
+  - {fileID: 11400000, guid: 49567b2482c931343a987fbc60fa938e, type: 2}
+  - {fileID: 11400000, guid: 6222e4bdd49caf64697a19759655ae83, type: 2}

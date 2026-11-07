@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter01
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 1
+  chapterName: Basic Merge
+  firstLevel: 1
+  lastLevel: 10
+  teachingFocus: Basic merge + next cat
+  levels:
+  - {fileID: 11400000, guid: 7bfbb747b4e686b4191cff6286da2311, type: 2}
+  - {fileID: 11400000, guid: e9cfacaf288c66a4ca11fbab32580004, type: 2}
+  - {fileID: 11400000, guid: fc99c45f9ed111e4fa3bcef7e4d0bf7b, type: 2}
+  - {fileID: 11400000, guid: bce82c1b576649f459ccc752db3aee8d, type: 2}
+  - {fileID: 11400000, guid: 3d7d3c477aef5a04c852d96346a894e2, type: 2}
+  - {fileID: 11400000, guid: ba9daf629d12a9c4a9d56eb7622be58f, type: 2}
+  - {fileID: 11400000, guid: d6c5dcbcc4a244b4d88343239546f22f, type: 2}
+  - {fileID: 11400000, guid: d4cdcfe191af0fb44aa0cf06f2564b26, type: 2}
+  - {fileID: 11400000, guid: 369a5a33cbb722847942e0a65e86b19f, type: 2}
+  - {fileID: 11400000, guid: 82fa32ea1bd380740b4ef461f499a28c, type: 2}

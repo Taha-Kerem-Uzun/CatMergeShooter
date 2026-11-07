@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88428570c954d4429d10f81d86f4aca, type: 3}
+  m_Name: CozyMenuArt
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.CozyMenuArt
+  exteriorMeshes:
+  - {fileID: 11400000, guid: 3fff6a7bb60d50247a0a685752615945, type: 2}
+  - {fileID: 11400000, guid: 43a13057f16b01849b33551a9ea450c4, type: 2}
+  - {fileID: 11400000, guid: 350de3b8cea14844b8c0df557becd340, type: 2}
+  - {fileID: 11400000, guid: e43056da0e4a27c41baef55e47f1e91a, type: 2}
+  - {fileID: 11400000, guid: 92628371882090d45a87d99f3ce6d0b5, type: 2}
+  - {fileID: 11400000, guid: 4f752e5fad89c5640815574e5019e2d8, type: 2}
+  - {fileID: 11400000, guid: 19b782204c4c18a43a04b6a11a8a5435, type: 2}
+  - {fileID: 11400000, guid: c81bd773f4ae6c64db939d39a06bc314, type: 2}
+  - {fileID: 11400000, guid: a333888a76055b546923b1401166ebcc, type: 2}
+  - {fileID: 11400000, guid: 4c3284b423f320a47a025a7abc81d69e, type: 2}
+  - {fileID: 11400000, guid: 9860da524d35b194490b972409b3735e, type: 2}
+  - {fileID: 11400000, guid: be1e09b479e04bb43bb4ac65533ba9d0, type: 2}
+  - {fileID: 11400000, guid: 4cf18b319348983429fa0945ab56c75a, type: 2}
+  background: {fileID: 21300000, guid: de00d2b47c339ee4ba312199e3a87d83, type: 2}
+  mascots: {fileID: 21300000, guid: 04ac772b26f5da14faae5fa46c5be0d3, type: 2}
+  logo: {fileID: 21300000, guid: 87e18d218ac3d514ebc6e287fbf88b36, type: 2}
+  play: {fileID: 21300000, guid: 3e55624eba0e4814d8cc93ee9cd481f2, type: 2}
+  levels: {fileID: 21300000, guid: 2b4cad8705277534aa3aa553223ac747, type: 2}
+  settings: {fileID: 21300000, guid: 4638173a73ba3bd47b59e2043be1e2cf, type: 2}
+  trophy: {fileID: 21300000, guid: 39585998bb17c524094c746d2cb58af6, type: 2}
+  coin: {fileID: 21300000, guid: 61061c3e9af60c14b9f8bf62ffb95711, type: 2}
+  settingsIcon: {fileID: 21300000, guid: a4a6f02fbaef5194ea91b5098f2ef964, type: 2}
+  home: {fileID: 21300000, guid: 71a4ca528a2da054a820c610ccc351ee, type: 2}
+  soundOn: {fileID: 21300000, guid: d4004e765c95bc348a689ae4a12b02ef, type: 2}
+  soundOff: {fileID: 21300000, guid: 3bce7cc4da16bcd4880bf0e929f35a90, type: 2}
+  heart: {fileID: 21300000, guid: 5c8d864e132f9a849bc5544a282b9bd8, type: 2}
+  paw: {fileID: 21300000, guid: 2e0e9b78a2c453f4fa1de61cb2a74ce0, type: 2}
+  ink: {r: 0.34, g: 0.17, b: 0.25, a: 1}
+  panel: {r: 1, g: 0.9, b: 0.94, a: 0.96}

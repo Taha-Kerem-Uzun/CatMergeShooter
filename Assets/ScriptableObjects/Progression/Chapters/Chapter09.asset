@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter09
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 9
+  chapterName: Chain Planning
+  firstLevel: 81
+  lastLevel: 90
+  teachingFocus: Chain planning / Introduction
+  levels:
+  - {fileID: 11400000, guid: 77ec875cd313a754f9b4bbdb0d7aba44, type: 2}
+  - {fileID: 11400000, guid: 5d6f7f4a1e9413745ac81efdba92f2e6, type: 2}
+  - {fileID: 11400000, guid: 6ea8eaf91c12ae3489454cba4809cde6, type: 2}
+  - {fileID: 11400000, guid: 95d5ad2ce188cf344aac0ebc13402169, type: 2}
+  - {fileID: 11400000, guid: 5b80e922b0a13634db01fde7e247de0e, type: 2}
+  - {fileID: 11400000, guid: cc30a7764d347b14facd322056d31492, type: 2}
+  - {fileID: 11400000, guid: a9024681b98767b4d848bbdbbdbdd23c, type: 2}
+  - {fileID: 11400000, guid: 303758ecc3375364b9885f1ba1c41068, type: 2}
+  - {fileID: 11400000, guid: 6a185171930c6a847a5ee5334ba3f10a, type: 2}
+  - {fileID: 11400000, guid: 2090092b4200d8d4db902ffb9af66034, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c02fc3b3f1a4546ad6453a88fef057, type: 3}
+  m_Name: CozyPlayArt
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.CozyPlayArt
+  background: {fileID: 21300000, guid: 4283c3936a0ef5f45b31aeb5b161f95e, type: 3}
+  sprites:
+  - {fileID: 689462594, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: 1548835817, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: -873485927, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: -1404284735, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: 1913289120, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: 2011250819, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: -278948497, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: -31358474, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}
+  - {fileID: 432714177, guid: 3eb13448f85c73c429c6b9f189564700, type: 3}

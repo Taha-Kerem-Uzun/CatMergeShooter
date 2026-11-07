@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19e1ee98f36e5a43831bec97b7c2713, type: 3}
+  m_Name: Chapter19
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.ChapterData
+  chapterNumber: 19
+  chapterName: Mixed Routes 10
+  firstLevel: 181
+  lastLevel: 190
+  teachingFocus: Mixed mechanics
+  levels:
+  - {fileID: 11400000, guid: a4996d9490b359f498b4b4ccc477621c, type: 2}
+  - {fileID: 11400000, guid: e9e76ef73974bcc4b9f9a4935df964b2, type: 2}
+  - {fileID: 11400000, guid: 74fc51932911c694091162d341904a61, type: 2}
+  - {fileID: 11400000, guid: cbd14579e1b52d045ac0dfb86b620d46, type: 2}
+  - {fileID: 11400000, guid: d56bc92230067da40b873698756353cf, type: 2}
+  - {fileID: 11400000, guid: e30164fa85015d343add47fb63a293e9, type: 2}
+  - {fileID: 11400000, guid: f16dc46c222f87b48841c15695b34dcf, type: 2}
+  - {fileID: 11400000, guid: 35548bfe3c19e3843b8c297e8ccfc0f4, type: 2}
+  - {fileID: 11400000, guid: ff460ebcfd859784191b7f45257cf89a, type: 2}
+  - {fileID: 11400000, guid: 81222a12fcebc794fa9c69726487409a, type: 2}

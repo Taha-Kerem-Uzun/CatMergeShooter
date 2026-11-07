@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c63b7321a8e76c4f95d5a69379b9646, type: 3}
+  m_Name: Cat3
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.CatData
+  bodyRadiusNormalized: 0.41
+  bodyCenterNormalized: {x: 0.495, y: 0.43}
+  colliderToVisualBodyRatio: 0.9
+  idleSprite: {fileID: 21300000, guid: 4d0dea4cc5a364040aa04c6afd7e54f8, type: 3}
+  surprisedSprite: {fileID: -1194099266, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+  squishSprite: {fileID: -847195928, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+  dizzySprite: {fileID: 1724350704, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+  happySprite: {fileID: 1428899393, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+  comboSprite: {fileID: 374705888, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+  reactionFits:
+  - sprite: {fileID: -847195928, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.5677966, y: 0.44138515}
+    bodyRadius: 0.37169492
+  - sprite: {fileID: 1724350704, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.5101351, y: 0.45641893}
+    bodyRadius: 0.39222974
+  - sprite: {fileID: 1428899393, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.4679054, y: 0.46658784}
+    bodyRadius: 0.40239865
+  - sprite: {fileID: 374705888, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.47804055, y: 0.4685473}
+    bodyRadius: 0.41111487
+  - sprite: {fileID: 1969377955, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.45762712, y: 0.45641893}
+    bodyRadius: 0.39355934
+  - sprite: {fileID: -1194099266, guid: 6acf736cf9b7f2148a721a5a4fe27b76, type: 3}
+    bodyCenter: {x: 0.527027, y: 0.4641892}
+    bodyRadius: 0.40675676
+  level: 3
+  catName: Cat Level 3
+  sprite: {fileID: 21300000, guid: 4d0dea4cc5a364040aa04c6afd7e54f8, type: 3}
+  placeholderColor: {r: 0.76, g: 0.58, b: 1, a: 1}
+  mergeScore: 500
+  nextLevelCat: {fileID: 11400000, guid: e9f1b0ff4d3bf58418d8015f00e42bb6, type: 2}

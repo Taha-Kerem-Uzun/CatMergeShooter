@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2049d1e0cf76e5649bd8e90ae4cd482a, type: 3}
+  m_Name: VictoryPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::CatMerge.VictoryPresentationConfig
+  levelCompleteBanner: {fileID: 21300000, guid: 8b1edb49cb0a18c499ff864dc7951687, type: 2}
+  greatBanner: {fileID: 21300000, guid: d83a1613bb3dc7347a28eb17844a1d92, type: 2}
+  perfectBanner: {fileID: 21300000, guid: e62f9d83e33f8874c873e5c65c237487, type: 2}
+  coinIcon: {fileID: 21300000, guid: 61061c3e9af60c14b9f8bf62ffb95711, type: 2}
+  resultPanel: {fileID: 21300000, guid: e6c71f7de49342e4cb8811039256b2d9, type: 2}
+  resultBackground: {fileID: 21300000, guid: 95de7d3c1d5424748af1e667463892ca, type: 2}
+  nextButton: {fileID: 21300000, guid: 625f9d31d12e79047bb7834e0c32972a, type: 2}
+  homeButton: {fileID: 21300000, guid: 71a4ca528a2da054a820c610ccc351ee, type: 2}
+  retryButton: {fileID: 21300000, guid: 85c03117d4ae7144c8b31adedc714188, type: 2}
+  pauseButton: {fileID: 21300000, guid: c8b0c9a369ab39a4ebdf964d9d5976d2, type: 2}
+  settingsButton: {fileID: 21300000, guid: a4a6f02fbaef5194ea91b5098f2ef964, type: 2}
+  trophyEmpty: {fileID: 21300000, guid: 39585998bb17c524094c746d2cb58af6, type: 2}
+  trophyFilled: {fileID: 21300000, guid: 39585998bb17c524094c746d2cb58af6, type: 2}
+  cardColor: {r: 1, g: 0.97, b: 0.96, a: 1}
+  accentColor: {r: 0.51, g: 0.23, b: 0.35, a: 1}
+  primaryColor: {r: 0.95, g: 0.61, b: 0.73, a: 1}
+  delay: 0.2
+  panelDuration: 0.3
+  trophyInterval: 0.22
+  sequenceDuration: 1.65
+  transitionDuration: 0.18
