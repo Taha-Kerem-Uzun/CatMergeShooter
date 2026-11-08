@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level299(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level299(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 299
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 6
   targetCatAmount: 3
@@ -319,7 +319,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 9
@@ -460,6 +460,22 @@ MonoBehaviour:
       level: 3
       blocker: 0
       hits: 0
+    - position: {x: 3.3140001, y: 0.18999994}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: -0.77000004}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: -0.77000004}
+      level: 3
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 030000000500000003000000050000000300000005000000i
     suggestedDirection: {x: -0.35475937, y: 0.9349576}
@@ -472,9 +488,9 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 9000
+    parScore: 10500
     parCombo: 3
-    parMerges: 6
+    parMerges: 7
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
     bankShotRequirement: 0
@@ -482,7 +498,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 454E99D30C548F31A45A2CF0F70EC7A6570A5957C44EDE7C170B6523B7833460
+      fingerprint: B7AD5AD3043624A0E1796C6111EE1A199F5143981C2E79A2A8DD213C431C7107
       directions:
       - {x: -0.35475937, y: 0.9349576}
       - {x: -0.18538672, y: 0.9826656}
@@ -491,5 +507,5 @@ MonoBehaviour:
       - {x: 0.21550356, y: 0.9765031}
       - {x: 0.29156798, y: 0.95655006}
       shotsUsed: 6
-      score: 9000
+      score: 10500
       highestCombo: 3

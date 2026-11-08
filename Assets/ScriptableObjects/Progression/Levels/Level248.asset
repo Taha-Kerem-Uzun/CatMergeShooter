@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level248(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level248(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 248
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 6
   targetCatAmount: 3
@@ -335,7 +335,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 8
@@ -472,6 +472,26 @@ MonoBehaviour:
       level: 4
       blocker: 0
       hits: 0
+    - position: {x: -4.27, y: 1.1499999}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 1.1499999}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 0.18999994}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 0.18999994}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 5
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 050000000100000005000000010000000500000001000000i
     suggestedDirection: {x: -0.36515883, y: 0.9309453}
@@ -484,9 +504,9 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 7300
+    parScore: 7675
     parCombo: 2
-    parMerges: 6
+    parMerges: 7
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
     bankShotRequirement: 0
@@ -494,7 +514,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 5A8C4B92E8B5D74D3C2FEBC1D3E3CDFEAA322B792AA08485D34506B93B1E4899
+      fingerprint: BE2F0BADD3D77401AA22B56E47167BFB2511C6554B50909A1564C4371DC3EA25
       directions:
       - {x: -0.36515883, y: 0.9309453}
       - {x: -0.20895502, y: 0.9779253}
@@ -503,5 +523,5 @@ MonoBehaviour:
       - {x: 0.19461586, y: 0.98087955}
       - {x: 0.28796175, y: 0.95764196}
       shotsUsed: 6
-      score: 7300
+      score: 7675
       highestCombo: 2

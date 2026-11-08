@@ -15,7 +15,7 @@ public sealed class CozyCashPriceButton:MonoBehaviour {
  public void Refresh(){if(!button||string.IsNullOrEmpty(ProductId))return;Quote=CozyStorePrices.Get(ProductId);button.interactable=Quote.CanPurchase&&!(busy?.Invoke()??false);
   string label=Quote.source==CozyPriceSource.Unavailable?CozyLocalization.T(Quote.label):Quote.label;
   if(lastPrice!=label||lastLanguage!=CozyLocalization.Current){lastPrice=label;lastLanguage=CozyLocalization.Current;var localized=caption.GetComponent<CozyLocalizedText>();if(localized){localized.SetNative(CozyLocalization.Current);localized.SetSource(label);}else caption.text=label;}
-  if(hint)hint.SetLocalized(Quote.source==CozyPriceSource.Preview?"Örnek fiyatlar • Satın alma henüz açık değil":Quote.source==CozyPriceSource.Unavailable?"Mağazada yok":"Mağaza fiyatı • Altınla alma da açık");
+  if(hint)hint.SetLocalized(Quote.source==CozyPriceSource.Preview?"Örnek fiyatlar • Satın alma henüz açık değil":Quote.source==CozyPriceSource.Unavailable?"Mağazada yok":"Mağaza fiyatı • Onay Google Play'de.");
  }
 }
 }

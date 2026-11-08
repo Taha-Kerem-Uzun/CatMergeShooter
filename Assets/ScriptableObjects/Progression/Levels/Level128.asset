@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level128(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level128(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 128
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 6
   targetCatAmount: 3
@@ -296,7 +296,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 8
@@ -433,6 +433,26 @@ MonoBehaviour:
       level: 4
       blocker: 0
       hits: 0
+    - position: {x: -4.27, y: 1.1499999}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 1.1499999}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 0.18999994}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 0.18999994}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 5
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 050000000100000005000000010000000500000001000000i
     suggestedDirection: {x: -0.36058208, y: 0.9327275}
@@ -445,9 +465,9 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 7300
+    parScore: 7550
     parCombo: 2
-    parMerges: 6
+    parMerges: 7
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
     bankShotRequirement: 0
@@ -455,7 +475,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 5C2BD239A89265D63F214C519F86B9AC0722D095171D91F8CD01EA8C88E70EFE
+      fingerprint: FFE1D3E99640547C1B528660CDCBB24E5CD20D84D058818641E30390F488E402
       directions:
       - {x: -0.36058208, y: 0.9327275}
       - {x: -0.22425932, y: 0.97452945}
@@ -464,5 +484,5 @@ MonoBehaviour:
       - {x: 0.18636061, y: 0.9824814}
       - {x: 0.28833586, y: 0.95752937}
       shotsUsed: 6
-      score: 7300
+      score: 7550
       highestCombo: 2

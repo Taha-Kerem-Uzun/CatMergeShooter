@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level209(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level209(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 209
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 5
   targetCatAmount: 9
@@ -297,7 +297,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 9
@@ -438,6 +438,22 @@ MonoBehaviour:
       level: 3
       blocker: 0
       hits: 0
+    - position: {x: -4.27, y: 0.18999994}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: -0.77000004}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: -0.77000004}
+      level: 3
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 030000000500000003000000050000000300000005000000i
     suggestedDirection: {x: -0.3390663, y: 0.9407625}
@@ -450,9 +466,9 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 9750
+    parScore: 9850
     parCombo: 4
-    parMerges: 6
+    parMerges: 7
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
     bankShotRequirement: 0
@@ -460,7 +476,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 3E09D8F93A73F4C1E726070D8254597754DA9CF393FE07310382D551E88537A0
+      fingerprint: F4BA5365B2AC70F427DAAA5BD3F027514FAE8856AC806107076BB2F68F816D57
       directions:
       - {x: -0.3390663, y: 0.9407625}
       - {x: -0.20113742, y: 0.97956306}
@@ -469,5 +485,5 @@ MonoBehaviour:
       - {x: 0.19351672, y: 0.981097}
       - {x: 0.3476174, y: 0.9376365}
       shotsUsed: 6
-      score: 9750
+      score: 9850
       highestCombo: 4

@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level269(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level269(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 269
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 5
   targetCatAmount: 9
@@ -325,7 +325,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 9
@@ -466,6 +466,22 @@ MonoBehaviour:
       level: 1
       blocker: 0
       hits: 0
+    - position: {x: -4.27, y: -0.77000004}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: -0.77000004}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: -0.77000004}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: -0.77000004}
+      level: 4
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 030000000500000003000000050000000300000005000000i
     suggestedDirection: {x: -0.2953857, y: 0.95537806}
@@ -478,8 +494,8 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 7750
-    parCombo: 2
+    parScore: 7500
+    parCombo: 1
     parMerges: 6
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
@@ -488,7 +504,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 247E12311D0D278845EB0BD7B1C40FD6B0EC5713B703D5E9A34DEE9FF1AE118D
+      fingerprint: 76C42B2E873BC1E5F9A2D5F295BDF430E0E240D33432426EB57ECCF8F450DC1B
       directions:
       - {x: -0.2953857, y: 0.95537806}
       - {x: -0.19738038, y: 0.98032695}
@@ -497,5 +513,5 @@ MonoBehaviour:
       - {x: 0.17595454, y: 0.98439825}
       - {x: 0.32664293, y: 0.9451479}
       shotsUsed: 6
-      score: 7750
-      highestCombo: 2
+      score: 7500
+      highestCombo: 1

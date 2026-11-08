@@ -11,7 +11,7 @@ public partial class CozyFrontEnd:MonoBehaviour {
  safe=CozyUI.Rect(canvas.transform,"Safe Area");CozyUI.Stretch(safe);design=CozyUI.Rect(safe,"Design 720x1280");design.anchorMin=design.anchorMax=new Vector2(.5f,.5f);design.sizeDelta=new Vector2(720,1280);
  TopHUD();bool menu=SceneManager.GetActiveScene().name=="MainMenu";
  page=Mathf.Clamp((CampaignProgress.State.highestUnlocked-1)/6,0,(levels.Count-1)/6);BuildHub();
- BuildSettings();if(!Object.FindAnyObjectByType<EventSystem>())new GameObject("UI EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));Initialized=true;Fit();}
+ BuildSettings();BuildCatHome();if(!Object.FindAnyObjectByType<EventSystem>())new GameObject("UI EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));Initialized=true;Fit();}
  void TopHUD(){var root=CozyUI.Rect(design,"Top HUD");CozyUI.Stretch(root);Paint(root,"Trophy Counter","Tab",new Rect(45,25,290,64));Paint(root,"Coin Counter","Tab",new Rect(385,25,290,64));CozyUI.Image(root,"Trophy Icon",HubSprite("Trophy",art.trophy),new Rect(65,31,65,52));trophyLabel=CozyUI.Text(root,"Total Trophies","",new Rect(135,26,180,62),30,true);CozyUI.Image(root,"Coin Icon",HubSprite("Coins",art.coin),new Rect(405,30,60,54));coinLabel=CozyUI.Text(root,"Coins","",new Rect(470,26,180,62),30,true);}
  public void Play(){GameManager.SelectedLevel=Mathf.Clamp(CampaignProgress.State.highestUnlocked-1,0,levels.Count-1);CozySceneTransition.Load("Game");}
  public CozyScrollPath PathView {get;private set;}public void ResetLevelButtons(int count){LevelButtons=new Button[count];}public void ClearLevelButtons(){System.Array.Clear(LevelButtons,0,LevelButtons.Length);}public void SetLevelButton(int index,Button button){if(index>=0&&index<LevelButtons.Length)LevelButtons[index]=button;}
@@ -30,7 +30,7 @@ public partial class CozyFrontEnd:MonoBehaviour {
  CozyUI.Button(settingsRoot,"Home",art.home,new Rect(150,915,80,65),()=>{if(SceneManager.GetActiveScene().name=="MainMenu"){CloseSettings();ShowHub(0);}else CozySceneTransition.Load("MainMenu");});
 
  CloseSettingsButton=PaintedButton(settingsRoot,"KAPAT","Play",new Rect(300,915,285,65),CloseSettings);
- BuildLanguageChoices();RefreshSettings();settingsRoot.gameObject.SetActive(false);
+ BuildLanguageChoices();PaintedButton(settingsRoot,"GİZLİLİK SEÇENEKLERİ","Tab",new Rect(190,1000,350,40),()=>CozyAds.Live.Privacy()).GetComponentInChildren<Text>().fontSize=17;RefreshSettings();settingsRoot.gameObject.SetActive(false);
  }
  public Button[] LanguageButtons{get;private set;}=new Button[CozyLocalization.Codes.Length];public ScrollRect LanguageScroll{get;private set;}public Button LanguageMenuButton{get;private set;}RectTransform languageRoot;Text selectedLanguage;
  void BuildLanguageChoices(){CozyUI.Text(settingsRoot,"Language Title","DİL",new Rect(135,710,450,38),26,true);LanguageMenuButton=PaintedButton(settingsRoot,"","Tab",new Rect(125,775,470,90),OpenLanguageMenu);selectedLanguage=CozyUI.Text(LanguageMenuButton.transform,"Selected Language","",new Rect(15,0,440,90),29,true);

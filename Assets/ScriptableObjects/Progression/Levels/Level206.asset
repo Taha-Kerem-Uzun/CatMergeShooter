@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level206(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level206(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 206
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 6
   targetCatAmount: 3
@@ -309,7 +309,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 6
@@ -438,6 +438,34 @@ MonoBehaviour:
       level: 2
       blocker: 0
       hits: 0
+    - position: {x: 4.262, y: 1.1499999}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 0.18999994}
+      level: 5
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: 0.18999994}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 0.18999994}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: -0.77000004}
+      level: 3
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: -0.77000004}
+      level: 5
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 040000000500000004000000050000000400000005000000i
     suggestedDirection: {x: -0.2964799, y: 0.9550391}
@@ -460,7 +488,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 22F109349299AF87C3DBF4F5BEEA3022E4EA30DDC62F2ACF0BA2AE6DFE336183
+      fingerprint: E1341FA00A54361B4B12C5E5BDC0C201CED24DABBB0BAE16663224CD49C4FE20
       directions:
       - {x: -0.2964799, y: 0.9550391}
       - {x: -0.2096339, y: 0.9777799}

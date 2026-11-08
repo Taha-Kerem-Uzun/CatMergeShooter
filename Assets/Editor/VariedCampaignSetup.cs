@@ -39,8 +39,8 @@ public static class VariedCampaignSetup {
    for(int attempt=0;attempt<12&&!accepted;attempt++){
     var directions=Arrange(level,attempt);
     var trial=PhysicsPuzzleVerifier.Simulate(level,campaign.config.physics,prefab,sprite,directions);
-    if(!trial.won)continue;
-    if(level.physicsPuzzle.cats.Length<26)continue;
+    if(!trial.won||trial.merges<5)continue;
+    if(level.physicsPuzzle.cats.Length<36)continue;
     var p=level.physicsPuzzle;
     p.parShots=directions.Length;p.parMerges=trial.merges;p.parScore=trial.score;p.parCombo=trial.combo;
     p.estimatedMinimumActions=directions.Length;p.minimumMeaningfulActions=Math.Min(2,directions.Length);
@@ -61,11 +61,11 @@ public static class VariedCampaignSetup {
   File.WriteAllLines("VarietyReports/Levels.tsv",report);
   AssetDatabase.SaveAssets();
  }
- static Vector2[] Arrange(LevelData level,int attempt){
+ public static Vector2[] Arrange(LevelData level,int attempt){
   int n=level.levelNumber;
   var random=new System.Random(level.seed+attempt*1709);
   int shape=(n+attempt)%8;
-  int lanes=n==1?2:(n<=30?2:n<=120?3:4)+(n+attempt)%3;
+  int lanes=6;
   int maxSource=n<8?2:n<30?3:n<121?4:5;
   var cats=new List<PhysicsCatSpawn>();
   var targets=new List<Vector2>();
@@ -102,8 +102,8 @@ public static class VariedCampaignSetup {
   if(n%3==0)Array.Reverse(order);
   if(n%3==1)order=order.OrderBy(i=>Mathf.Abs(targets[i].x)).ToArray();
   var route=order.Select(i=>(targets[i]-level.layout.launcher).normalized).ToArray();
-  for(int row=0;row<8;row++)for(int column=0;column<10;column++){
-   if(cats.Count>=30+n%5)break;
+  for(int row=0;row<10;row++)for(int column=0;column<10;column++){
+   if(cats.Count>=36+n%3)break;
    float x=-4.27f+column*.948f,y=5.95f-row*.96f;
    var point=new Vector2(x,y);
    if(cats.Any(c=>Vector2.Distance(c.position,point)<.94f))continue;
@@ -128,10 +128,10 @@ public static class VariedCampaignSetup {
   }
   level.objective=goals.Length==1?goals[0].AsGoal():new LevelGoal{type=GoalType.MultiGoal,children=goals};
   level.targetCatLevel=goals.Max(g=>g.catLevel);level.targetCatAmount=goals.Where(g=>g.catLevel==level.targetCatLevel).Sum(g=>g.amount);
-  level.maximumShots=lanes+10;
+  level.maximumShots=lanes+(n<20?3:2);
   level.spawn=new LevelSpawnProfile{weights=new float[]{30,26,maxSource>=3?24:0,maxSource>=4?20:0,maxSource>=5?12:0,0},bagSize=20,pityAfter=4,usefulMaxLevel=maxSource};
   level.tutorial=n==1;level.usePhysics=level.useProgression=true;
-  level.pressureEnabled=n>1;level.missesPerPressureEvent=n<6?3:2;
+  level.pressureEnabled=n>1;level.missesPerPressureEvent=n<6?2:1;
   level.physicsPuzzle=new PhysicsPuzzleData{
    template=(PhysicsPuzzleTemplate)(n%10),cats=cats.ToArray(),openingCats=order.Select(i=>sources[i]).ToArray(),
    suggestedDirection=route[0],minimumMeaningfulActions=2,estimatedMinimumActions=lanes,
@@ -141,3 +141,4 @@ public static class VariedCampaignSetup {
   return route;
  }
 }
+

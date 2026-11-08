@@ -1,0 +1,730 @@
+fileFormatVersion: 2
+guid: c9c25607beb24fa4a8a9501cab9bf685
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9144277716582454324
+    second: Cat_Level_07_Sakura_0
+  - first:
+      213: 2289775777081470258
+    second: Cat_Level_07_Sakura_1
+  - first:
+      213: 5477622137663194283
+    second: Cat_Level_07_Sakura_2
+  - first:
+      213: -7711161695539696359
+    second: Cat_Level_07_Sakura_3
+  - first:
+      213: 2581831201317852600
+    second: Cat_Level_07_Sakura_4
+  - first:
+      213: 4849617053961637105
+    second: Cat_Level_07_Sakura_5
+  - first:
+      213: 4770650248670322393
+    second: Cat_Level_07_Sakura_6
+  - first:
+      213: -2312819271207087416
+    second: Cat_Level_07_Sakura_7
+  - first:
+      213: -1792732130814934168
+    second: Cat_Level_07_Sakura_8
+  - first:
+      213: -577056918195893745
+    second: Cat_Level_07_Sakura_9
+  - first:
+      213: 6083499238887478225
+    second: Cat_Level_07_Sakura_10
+  - first:
+      213: -2918499548131662276
+    second: Cat_Level_07_Sakura_11
+  - first:
+      213: 3605283907269209497
+    second: Cat_Level_07_Sakura_12
+  - first:
+      213: 2821665829431758692
+    second: Cat_Level_07_Sakura_13
+  - first:
+      213: -5112955450761380159
+    second: Cat_Level_07_Sakura_14
+  - first:
+      213: 7181656120231134882
+    second: Cat_Level_07_Sakura_15
+  - first:
+      213: 5248979218391216788
+    second: Cat_Level_07_Sakura_16
+  - first:
+      213: 7140578446122365280
+    second: Cat_Level_07_Sakura_17
+  - first:
+      213: -276550691238057318
+    second: Cat_Level_07_Sakura_18
+  - first:
+      213: -2559012989009506199
+    second: Cat_Level_07_Sakura_19
+  - first:
+      213: -4181571406921290740
+    second: Cat_Level_07_Sakura_20
+  - first:
+      213: 5508821748607622426
+    second: Cat_Level_07_Sakura_21
+  - first:
+      213: 568786803417031523
+    second: Cat_Level_07_Sakura_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_0
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 1047
+        width: 131
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434da60822007ee70800000000000000
+      internalID: 9144277716582454324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_1
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 1156
+        width: 48
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d2c3000fae6cf10800000000000000
+      internalID: 2289775777081470258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_2
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 1068
+        width: 68
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba40b31005c640c40800000000000000
+      internalID: 5477622137663194283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_3
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 1122
+        width: 114
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91de1cb1b437cf490800000000000000
+      internalID: -7711161695539696359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_4
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 1054
+        width: 148
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b512986cc184d320800000000000000
+      internalID: 2581831201317852600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_5
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1104
+        width: 45
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc4f06240d4d4340800000000000000
+      internalID: 4849617053961637105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_6
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 1116
+        width: 51
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de9f9b0021c43240800000000000000
+      internalID: 4770650248670322393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_7
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 1084
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2160e602737efd0800000000000000
+      internalID: -2312819271207087416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_8
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 1058
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863c85510afee17e0800000000000000
+      internalID: -1792732130814934168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_9
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 1165
+        height: 1073
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a80cf4ac1edf7f0800000000000000
+      internalID: -577056918195893745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_10
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 359
+        width: 47
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d35f35735eec6450800000000000000
+      internalID: 6083499238887478225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_11
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 292
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c366974bf186f77d0800000000000000
+      internalID: -2918499548131662276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_12
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 311
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99da63fac9a880230800000000000000
+      internalID: 3605283907269209497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_13
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 190
+        width: 40
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46f432e3f12982720800000000000000
+      internalID: 2821665829431758692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_14
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 180
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce78fc6b122b09b0800000000000000
+      internalID: -5112955450761380159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_15
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 75
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a60369f03e5aa360800000000000000
+      internalID: 7181656120231134882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_16
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 69
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492bd91f9ce18d840800000000000000
+      internalID: 5248979218391216788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_17
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 59
+        width: 42
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0613feba34e681360800000000000000
+      internalID: 7140578446122365280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_18
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 45
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9aed5e8c9e792cf0800000000000000
+      internalID: -276550691238057318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_19
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 47
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9605a76ae3f8c7cd0800000000000000
+      internalID: -2559012989009506199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_20
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 23
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ca687d5f218f5c0800000000000000
+      internalID: -4181571406921290740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_21
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 9
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d14b08134437c40800000000000000
+      internalID: 5508821748607622426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cat_Level_07_Sakura_22
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 15
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3632a9a859cb4e700800000000000000
+      internalID: 568786803417031523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cat_Level_07_Sakura_0: 9144277716582454324
+      Cat_Level_07_Sakura_1: 2289775777081470258
+      Cat_Level_07_Sakura_10: 6083499238887478225
+      Cat_Level_07_Sakura_11: -2918499548131662276
+      Cat_Level_07_Sakura_12: 3605283907269209497
+      Cat_Level_07_Sakura_13: 2821665829431758692
+      Cat_Level_07_Sakura_14: -5112955450761380159
+      Cat_Level_07_Sakura_15: 7181656120231134882
+      Cat_Level_07_Sakura_16: 5248979218391216788
+      Cat_Level_07_Sakura_17: 7140578446122365280
+      Cat_Level_07_Sakura_18: -276550691238057318
+      Cat_Level_07_Sakura_19: -2559012989009506199
+      Cat_Level_07_Sakura_2: 5477622137663194283
+      Cat_Level_07_Sakura_20: -4181571406921290740
+      Cat_Level_07_Sakura_21: 5508821748607622426
+      Cat_Level_07_Sakura_22: 568786803417031523
+      Cat_Level_07_Sakura_3: -7711161695539696359
+      Cat_Level_07_Sakura_4: 2581831201317852600
+      Cat_Level_07_Sakura_5: 4849617053961637105
+      Cat_Level_07_Sakura_6: 4770650248670322393
+      Cat_Level_07_Sakura_7: -2312819271207087416
+      Cat_Level_07_Sakura_8: -1792732130814934168
+      Cat_Level_07_Sakura_9: -577056918195893745
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

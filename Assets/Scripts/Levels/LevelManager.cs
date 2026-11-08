@@ -4,10 +4,21 @@ namespace CatMerge {
 public class LevelManager:MonoBehaviour {
  public LevelData[] levels;public CampaignData campaign;public bool unlockAllForDebug;public int Created {get;private set;}public LevelData Current {get;private set;}public GoalProgress Progress {get;private set;}=new GoalProgress();
  public LevelGoal Objective {get;private set;}
+ LevelData baseLevel,runtimeLevel;int baseIndex,scoreBase,parScore,parMerges,parShots,parCombo;
+ public int StageIndex {get;private set;}
+ public int StageCount=>baseLevel&&baseLevel.usePhysics?(baseLevel.levelNumber<20?2:3):1;
+ public int StageShotBudget=>StageCount*6+6;
+ public int ObjectiveScore(int score)=>Mathf.Max(0,score-scoreBase);
+ public void BeginStages(){if(!Current.usePhysics)return;baseLevel=Current;StageIndex=0;scoreBase=0;parScore=parMerges=parShots=parCombo=0;SetStage(baseLevel);}
+ void SetStage(LevelData source){if(runtimeLevel)Destroy(runtimeLevel);runtimeLevel=Instantiate(source);Current=runtimeLevel;Current.levelNumber=baseLevel.levelNumber;Current.maximumShots=StageShotBudget;Current.tutorial=baseLevel.tutorial;Current.pressureEnabled=baseLevel.pressureEnabled;Current.missesPerPressureEvent=baseLevel.missesPerPressureEvent;Current.milestone=baseLevel.milestone;Objective=source.objective;Progress=new GoalProgress();Created=0;var p=source.physicsPuzzle;parScore+=p.parScore;parMerges+=p.parMerges;parShots+=p.parShots;parCombo=Mathf.Max(parCombo,p.parCombo);}
+ public bool AdvanceStage(int score){if(StageIndex+1>=StageCount)return false;StageIndex++;scoreBase=score;int index=baseIndex+StageIndex*7;if(index>=Count)index=Mathf.Max(0,baseIndex-StageIndex*7);SetStage(Get(index));return true;}
+ public void PrepareReward(){if(!runtimeLevel)return;Current.physicsPuzzle=JsonUtility.FromJson<PhysicsPuzzleData>(JsonUtility.ToJson(Current.physicsPuzzle));Current.physicsPuzzle.parScore=parScore;Current.physicsPuzzle.parMerges=parMerges;Current.physicsPuzzle.parShots=parShots;Current.physicsPuzzle.parCombo=parCombo;}
+ void OnDestroy(){if(runtimeLevel)Destroy(runtimeLevel);}
+
  public int Count=>campaign?campaign.levels.Length:levels.Length;
  public LevelData Get(int index)=>campaign?campaign.levels[index]:levels[index];
  public bool Unlocked(int index)=>!campaign||unlockAllForDebug||CampaignProgress.Unlocked(index+1);
- public void Load(int index){if(Count<1)throw new System.InvalidOperationException("Campaign has no levels");index=Mathf.Clamp(index,0,Count-1);if(!Unlocked(index))index=CampaignProgress.State.highestUnlocked-1;GameManager.SelectedLevel=index;Current=Get(index);Objective=Current.usePhysics&&Current.useProgression?CampaignMission(Current):Current.objective;
+ public void Load(int index){if(Count<1)throw new System.InvalidOperationException("Campaign has no levels");index=Mathf.Clamp(index,0,Count-1);if(!Unlocked(index))index=CampaignProgress.State.highestUnlocked-1;GameManager.SelectedLevel=index;baseIndex=index;baseLevel=Get(index);StageIndex=0;scoreBase=0;Current=baseLevel;Objective=Current.usePhysics&&Current.useProgression?CampaignMission(Current):Current.objective;
  Created=0;Progress=new GoalProgress();}
  static LevelGoal CampaignMission(LevelData level){
   var goal=level.objective;
@@ -20,6 +31,7 @@ public class LevelManager:MonoBehaviour {
   int score=Mathf.Max(1,puzzle.parScore);
   int merges=Mathf.Max(1,puzzle.parMerges);
   int combo=puzzle.certificate?.highestCombo??puzzle.parCombo;
+  if(puzzle.parShots>=6)return goal;
   var extra=new GoalCondition{type=GoalType.ReachScore,amount=score};
 
   if(level.levelNumber==1){
@@ -49,7 +61,8 @@ public class LevelManager:MonoBehaviour {
   return new LevelGoal{type=GoalType.MultiGoal,children=tasks.ToArray()};
  }
  public void Record(CatData cat){if(cat.level==Current.targetCatLevel)Created++;Progress.created[cat.level]++;}
- public bool Complete(int score){Progress.score=score;return Current.useProgression?Progress.Complete(Objective):Current.goalType==LevelGoalType.Score?score>=Current.targetScore:Created>=Current.targetCatAmount;}
+ public bool Complete(int score){Progress.score=ObjectiveScore(score);return Current.useProgression?Progress.Complete(Objective):Current.goalType==LevelGoalType.Score?score>=Current.targetScore:Created>=Current.targetCatAmount;}
 }
 }
+
 

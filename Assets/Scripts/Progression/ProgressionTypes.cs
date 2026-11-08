@@ -5,12 +5,12 @@ namespace CatMerge {
 public enum GoalType { CreateCat, CreateMultipleCats, ReachScore, ClearSpecificCats, ComboGoal, ClearBlockers, MultiGoal, MergeCount }
 [Serializable] public class GoalCondition {public GoalType type;public int catLevel=2,amount=1;public LevelGoal AsGoal()=>new LevelGoal{type=type,catLevel=catLevel,amount=amount};public string Description=>AsGoal().Description;public int HighestCat()=>catLevel;}
 [Serializable] public class LevelGoal {
- public GoalType type=GoalType.CreateCat;[Range(1,6)]public int catLevel=2;[Min(1)]public int amount=1;public GoalCondition[] children=Array.Empty<GoalCondition>();
+ public GoalType type=GoalType.CreateCat;[Range(1,8)]public int catLevel=2;[Min(1)]public int amount=1;public GoalCondition[] children=Array.Empty<GoalCondition>();
  public string Description {get {switch(type){case GoalType.ReachScore:return "Score "+amount;case GoalType.ComboGoal:return "Combo x"+amount;case GoalType.MergeCount:return "Merge "+amount+" groups";case GoalType.ClearBlockers:return "Clear "+amount+" blockers";case GoalType.ClearSpecificCats:return "Merge away "+amount+" L"+catLevel;case GoalType.MultiGoal:return string.Join(" + ",Array.ConvertAll(children,g=>g.Description));default:return "Create "+amount+" x L"+catLevel;}}}
  public int HighestCat(){int v=catLevel;if(type==GoalType.MultiGoal){v=1;foreach(var g in children)v=Math.Max(v,g.HighestCat());}return v;}
 }
 [Serializable] public class GoalProgress {
- public int score,highestCombo,blockers,totalMerges;public int[] created=new int[7],cleared=new int[7];
+ public int score,highestCombo,blockers,totalMerges;public int[] created=new int[9],cleared=new int[9];
  public GoalProgress Clone()=>new GoalProgress{score=score,highestCombo=highestCombo,blockers=blockers,totalMerges=totalMerges,created=(int[])created.Clone(),cleared=(int[])cleared.Clone()};
  public bool Complete(GoalCondition g)=>Complete(g.AsGoal());
  public bool Complete(LevelGoal g){switch(g.type){case GoalType.MergeCount:return totalMerges>=g.amount;case GoalType.ReachScore:return score>=g.amount;case GoalType.ComboGoal:return highestCombo>=g.amount;case GoalType.ClearBlockers:return blockers>=g.amount;case GoalType.ClearSpecificCats:return cleared[g.catLevel]>=g.amount;case GoalType.MultiGoal:foreach(var child in g.children)if(!Complete(child))return false;return g.children.Length>0;default:return created[g.catLevel]>=g.amount;}}

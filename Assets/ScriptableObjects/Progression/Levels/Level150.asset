@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level150(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level150(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 150
-  maximumShots: 14
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 3
-  targetCatAmount: 2
+  targetCatAmount: 3
   goalType: 0
   initialBoard:
   - column: 5
@@ -173,10 +173,10 @@ MonoBehaviour:
     children:
     - type: 0
       catLevel: 3
-      amount: 2
+      amount: 3
     - type: 2
       catLevel: 2
-      amount: 700
+      amount: 1050
   spawn:
     profileName: Early
     weights:
@@ -283,7 +283,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 0
@@ -296,27 +296,43 @@ MonoBehaviour:
       level: 1
       blocker: 0
       hits: 0
-    - position: {x: -1.0721934, y: 3.8634648}
+    - position: {x: -1.9255267, y: 3.8634648}
       level: 2
       blocker: 0
       hits: 0
-    - position: {x: -1.3121934, y: 4.7734647}
+    - position: {x: -2.1655266, y: 4.7734647}
       level: 2
       blocker: 0
       hits: 0
-    - position: {x: 0.995601, y: 4.0917535}
+    - position: {x: -0.7110658, y: 4.0917535}
       level: 1
       blocker: 0
       hits: 0
-    - position: {x: 1.235601, y: 5.0017533}
+    - position: {x: -0.47106582, y: 5.0017533}
       level: 1
       blocker: 0
       hits: 0
-    - position: {x: 3.1708531, y: 3.8270795}
+    - position: {x: 0.61085325, y: 3.8270795}
       level: 2
       blocker: 0
       hits: 0
-    - position: {x: 2.9308531, y: 4.7370796}
+    - position: {x: 0.37085325, y: 4.7370796}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 1.9863566, y: 3.514677}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 2.2263565, y: 4.424677}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 3.1904259, y: 3.0516772}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 2.9504259, y: 3.9616773}
       level: 2
       blocker: 0
       hits: 0
@@ -364,6 +380,10 @@ MonoBehaviour:
       level: 4
       blocker: 0
       hits: 0
+    - position: {x: 3.3140001, y: 4.99}
+      level: 5
+      blocker: 0
+      hits: 0
     - position: {x: 4.262, y: 4.99}
       level: 2
       blocker: 0
@@ -401,28 +421,32 @@ MonoBehaviour:
       blocker: 0
       hits: 0
     - position: {x: -4.27, y: 0.18999994}
-      level: 4
+      level: 8
       blocker: 0
       hits: 0
     - position: {x: -3.322, y: 0.18999994}
-      level: 1
+      level: 7
       blocker: 0
       hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 2
+      blocker: 2
+      hits: 2
     obstacles: []
-    openingCats: 02000000010000000200000001000000i
-    suggestedDirection: {x: 0.3015124, y: 0.95346224}
+    openingCats: 020000000100000002000000010000000200000001000000i
+    suggestedDirection: {x: 0.32600826, y: 0.9453669}
     minimumMeaningfulActions: 2
-    estimatedMinimumActions: 4
+    estimatedMinimumActions: 6
     expectedMisses: 0
     expectedPressureRows: 0
-    startingBoardMergePotential: 4
+    startingBoardMergePotential: 6
     oneShotCompletionRisk: 0
     comboPotential: 2
-    estimatedDurationSeconds: 63
-    parShots: 4
-    parScore: 700
+    estimatedDurationSeconds: 77
+    parShots: 6
+    parScore: 1050
     parCombo: 1
-    parMerges: 4
+    parMerges: 6
     physicsPrecisionRequirement: 0.1
     pushComplexity: 0
     bankShotRequirement: 0
@@ -430,12 +454,14 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 7F5B55A614A6CE7F10D959081784234CC986A961DA536C23D0A46CE3A9FA6F3F
+      fingerprint: 9832A20F17EB21509723B32C2CB4442F3ABE33082EC189319BDD27DD677A8858
       directions:
-      - {x: 0.3015124, y: 0.95346224}
-      - {x: 0.09628824, y: 0.99535346}
-      - {x: -0.10594355, y: 0.9943721}
+      - {x: 0.32600826, y: 0.9453669}
+      - {x: 0.20032495, y: 0.97972953}
+      - {x: 0.060807627, y: 0.9981496}
+      - {x: -0.06892651, y: 0.9976217}
+      - {x: -0.18792918, y: 0.98218256}
       - {x: -0.30281597, y: 0.953049}
-      shotsUsed: 4
-      score: 700
+      shotsUsed: 6
+      score: 1050
       highestCombo: 1

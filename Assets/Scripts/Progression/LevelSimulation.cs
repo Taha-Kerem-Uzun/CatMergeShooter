@@ -8,7 +8,7 @@ public static class ProgressionRules {
  public static Vector2Int Center(GridManager grid,List<Vector2Int> cells){Vector2 center=Vector2.zero;foreach(var c in cells)center+=grid.Position(c);center/=cells.Count;float best=float.MaxValue;var result=cells[0];foreach(var c in cells){float d=(grid.Position(c)-center).sqrMagnitude;if(d<best){best=d;result=c;}}return result;}
  public static List<Vector2Int> Damage(Dictionary<Vector2Int,BoardModifier> modifiers,IEnumerable<Vector2Int> targets){var crates=new List<Vector2Int>();foreach(var c in targets.Distinct()){if(!modifiers.TryGetValue(c,out var mod))continue;mod.hits--;if(mod.hits>0)modifiers[c]=mod;else{modifiers.Remove(c);if(mod.kind==BlockerKind.Crate)crates.Add(c);}}return crates;}
  public static int Pressure(int pressure,int combo)=>combo>1?0:combo==1?Math.Max(0,pressure-2):pressure+1;
- public static int Score(int level)=>new[]{0,100,250,500,1000,2000,4000}[level];
+ public static int Score(int level)=>new[]{0,100,250,500,1000,2000,4000,6500,10000}[level];
  public static int RowCat(int seed,int row,int column){uint x=(uint)(seed+row*7919+column*104729);x^=x<<13;x^=x>>17;x^=x<<5;return (int)(x%3)+1;}
 }
 public sealed class LevelSimulation {
@@ -20,7 +20,7 @@ public sealed class LevelSimulation {
  public bool Step(LevelData level,GridManager grid,int cat,Vector2 direction){if(failed||shots>=level.maximumShots)return false;if(!Landing(grid,level.layout.launcher,direction,out var cell,out var contact))return false;
  shots++;path.Add(new SolutionShot{direction=direction,catLevel=cat});if(contact.HasValue){foreach(var removed in ProgressionRules.Damage(modifiers,new[]{contact.Value})){nodes.Remove(removed);progress.blockers++;}}
  nodes.Add(cell,cat);int combo=0;
- while(nodes.TryGetValue(cell,out int current)&&current<6){var group=ProgressionRules.Group(grid,nodes,modifiers,cell);if(group.Count<3)break;cell=ProgressionRules.Center(grid,group);combo++;merges++;progress.cleared[current]+=group.Count;progress.created[current+1]++;progress.score+=ProgressionRules.Score(current)*combo;progress.highestCombo=Math.Max(progress.highestCombo,combo);
+ while(nodes.TryGetValue(cell,out int current)&&current<8){var group=ProgressionRules.Group(grid,nodes,modifiers,cell);if(group.Count<3)break;cell=ProgressionRules.Center(grid,group);combo++;merges++;progress.cleared[current]+=group.Count;progress.created[current+1]++;progress.score+=ProgressionRules.Score(current)*combo;progress.highestCombo=Math.Max(progress.highestCombo,combo);
  var around=group.SelectMany(c=>grid.Neighbors(c)).Where(c=>!group.Contains(c)).ToArray();foreach(var removed in ProgressionRules.Damage(modifiers,around)){nodes.Remove(removed);progress.blockers++;}foreach(var c in group)nodes.Remove(c);nodes[cell]=current+1;
  }
  if(progress.Complete(level.objective))return true;

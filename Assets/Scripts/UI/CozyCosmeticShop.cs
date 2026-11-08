@@ -5,7 +5,7 @@ public partial class CozyFrontEnd {
  bool cosmeticShop;CozyCosmeticKind cosmeticCategory;RectTransform cosmeticModal;
  public void ShowCollection(CozyCosmeticKind kind){cosmeticShop=true;cosmeticCategory=kind;ShowHub(1);}
  void ShopCategories(){
-  var a=PaintedButton(hub,"Yardımcılar","Tab",new Rect(45,211,300,52),()=>{cosmeticShop=false;ShowHub(1);});
+  var a=PaintedButton(hub,"PAKETLER","Tab",new Rect(45,211,300,52),()=>{cosmeticShop=false;ShowHub(1);});
   var b=PaintedButton(hub,"Tatlı koleksiyon","Tab",new Rect(375,211,300,52),()=>{cosmeticShop=true;ShowHub(1);});
   a.GetComponent<Image>().color=!cosmeticShop?new Color(1,.84f,.86f):Color.white;b.GetComponent<Image>().color=cosmeticShop?new Color(1,.84f,.86f):Color.white;
  }

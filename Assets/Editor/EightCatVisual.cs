@@ -1,0 +1,19 @@
+using System;
+using System.Collections;
+using System.Reflection;
+using System.IO;
+using CatMerge;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+public static class EightCatVisual {
+ public static void Run(){
+  var a=typeof(Editor).Assembly;var type=a.GetType("UnityEditor.GameViewSizes");var instance=typeof(ScriptableSingleton<>).MakeGenericType(type).GetProperty("instance",BindingFlags.Public|BindingFlags.Static).GetValue(null);var group=type.GetMethod("GetGroup").Invoke(instance,new[]{Enum.Parse(a.GetType("UnityEditor.GameViewSizeGroupType"),"Standalone")});var st=a.GetType("UnityEditor.GameViewSizeType");var ctor=a.GetType("UnityEditor.GameViewSize").GetConstructor(BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance,null,new[]{st,typeof(int),typeof(int),typeof(string)},null);group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{ctor.Invoke(new[]{Enum.Parse(st,"FixedResolution"),(object)720,1280,"Cat Home QA"})});var view=EditorWindow.GetWindow(a.GetType("UnityEditor.GameView"));view.GetType().GetProperty("selectedSizeIndex",BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance).SetValue(view,(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1);view.Focus();
+  SessionState.SetString("EightCatOldLanguage",CozyLocalization.Current);SessionState.SetBool("EightCatVisual",true);SessionState.SetBool("PhysicsTestsPassed",false);UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");EditorApplication.EnterPlaymode();
+ }
+ [InitializeOnLoadMethod]static void Watch(){EditorApplication.playModeStateChanged+=s=>{if(!SessionState.GetBool("EightCatVisual",false))return;if(s==PlayModeStateChange.EnteredPlayMode){PhysicsTestDriver.Run=Capture;new GameObject("Home Art QA").AddComponent<PhysicsTestDriver>();}if(s==PlayModeStateChange.EnteredEditMode){SessionState.SetBool("EightCatVisual",false);CozyLocalization.SetLanguage(SessionState.GetString("EightCatOldLanguage","tr"));EditorApplication.Exit(SessionState.GetBool("PhysicsTestsPassed",false)?0:1);}};}
+ static IEnumerator Snap(string name){for(int i=0;i<14;i++)yield return null;ScreenCapture.CaptureScreenshot(Path.GetFullPath("HomeArtReports/"+name+".png"));for(int i=0;i<8;i++)yield return null;}
+ static IEnumerator Capture(){Application.runInBackground=true;Directory.CreateDirectory("HomeArtReports");CampaignProgress.UseStorage(Path.GetFullPath("HomeArtReports/EightSave-"+DateTime.UtcNow.Ticks));CampaignProgress.State.highestUnlocked=400;CampaignProgress.State.discoveredCats=255;CampaignProgress.State.roomFurniture=7;CampaignProgress.State.roomCat=7;CozyLocalization.SetLanguage("en",false);SceneManager.LoadScene("MainMenu");yield return null;yield return null;var menu=UnityEngine.Object.FindAnyObjectByType<CozyFrontEnd>();menu.OpenCatHome(false);yield return Snap("EightAlbumTop");var scroll=GameObject.Find("Album Viewport").GetComponent<UnityEngine.UI.ScrollRect>();scroll.verticalNormalizedPosition=0;yield return Snap("EightAlbumNewCats");menu.OpenCatHome(true);yield return Snap("RoomSakura");var choose=GameObject.Find("Room Cat 8").GetComponent<UnityEngine.UI.Button>();choose.onClick.Invoke();yield return Snap("RoomLuna");if(CampaignProgress.State.roomCat!=8)throw new Exception("Room cat selection failed");CozyLocalization.SetLanguage("ja",false);menu.OpenCatHome(true);yield return Snap("RoomJapanese");
+ var campaign=AssetDatabase.LoadAssetAtPath<CampaignData>("Assets/ScriptableObjects/Progression/Campaign.asset");int index=Array.FindIndex(campaign.levels,l=>Array.Exists(l.physicsPuzzle.cats,c=>c.level>=7));if(index<0)throw new Exception("New species missing from campaign");GameManager.SelectedLevel=index;SceneManager.LoadScene("Game");yield return null;yield return null;yield return Snap("EightCatGameplay");Debug.Log("EIGHT CAT VISUAL PASS: scroll album, two room pets, saved selection, English and Japanese UI, gameplay.");
+ }
+}

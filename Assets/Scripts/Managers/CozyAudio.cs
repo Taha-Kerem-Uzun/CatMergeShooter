@@ -40,13 +40,14 @@ public sealed class CozyAudio : MonoBehaviour {
  void BindButtons(){foreach(var b in FindObjectsByType<Button>(FindObjectsInactive.Include,FindObjectsSortMode.None))if(!b.GetComponent<CozyButtonSound>())b.gameObject.AddComponent<CozyButtonSound>();}
  void Update(){
   var state=CampaignProgress.State;MusicSource.mute=!state.musicEnabled||!focused;
-  MusicSource.volume=Mathf.MoveTowards(MusicSource.volume,state.musicEnabled?.78f:0,Time.unscaledDeltaTime*.5f);
+  MusicSource.volume=Mathf.MoveTowards(MusicSource.volume,state.musicEnabled?.55f:0,Time.unscaledDeltaTime*.5f);
   foreach(var voice in voices)voice.mute=!state.soundEnabled||!focused;
   if(Time.unscaledTime>=nextButtons){nextButtons=Time.unscaledTime+2f;BindButtons();}
  }
  void OnApplicationFocus(bool value){focused=value;if(!value){foreach(var v in voices)if(v)v.Stop();if(MusicSource)MusicSource.mute=true;}}
  void OnApplicationPause(bool value){OnApplicationFocus(!value);}
  void OnDestroy(){SceneManager.sceneLoaded-=SceneLoaded;if(live==this)live=null;}
+ public void Pet(){if(!CampaignProgress.State.soundEnabled||!focused||Time.unscaledTime<nextMeow)return;nextMeow=Time.unscaledTime+.8f;Emit(6,meows[meowIndex++%meows.Length],.38f);MeowCount++;}
  public bool Play(SoundEvent type){
   int i=(int)type;if(i<0||i>=clips.Length||!CampaignProgress.State.soundEnabled||!focused||!clips[i])return false;
   float now=Time.unscaledTime;if(now<nextAllowed[i])return false;

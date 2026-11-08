@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d4e2be238bf47546b422bddd7c8d4b0, type: 3}
-  m_Name: Level182(Clone)(Clone)(Clone)(Clone)(Clone)
+  m_Name: Level182(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)(Clone)
   m_EditorClassIdentifier: Assembly-CSharp::CatMerge.LevelData
   levelNumber: 182
-  maximumShots: 16
+  maximumShots: 8
   targetScore: 1500
   targetCatLevel: 4
   targetCatAmount: 3
@@ -295,7 +295,7 @@ MonoBehaviour:
   overridePressurePattern: 0
   pressurePattern: 0
   tutorial: 0
-  pressureShotsThreshold: 2
+  pressureShotsThreshold: 1
   usePhysics: 1
   physicsPuzzle:
     template: 2
@@ -428,6 +428,30 @@ MonoBehaviour:
       level: 3
       blocker: 0
       hits: 0
+    - position: {x: 4.262, y: 1.1499999}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: 0.18999994}
+      level: 1
+      blocker: 0
+      hits: 0
+    - position: {x: 3.3140001, y: 0.18999994}
+      level: 2
+      blocker: 0
+      hits: 0
+    - position: {x: 4.262, y: 0.18999994}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: -4.27, y: -0.77000004}
+      level: 4
+      blocker: 0
+      hits: 0
+    - position: {x: -3.322, y: -0.77000004}
+      level: 1
+      blocker: 0
+      hits: 0
     obstacles: []
     openingCats: 020000000300000002000000030000000200000003000000i
     suggestedDirection: {x: -0.3317914, y: 0.94335276}
@@ -440,7 +464,7 @@ MonoBehaviour:
     comboPotential: 2
     estimatedDurationSeconds: 77
     parShots: 6
-    parScore: 3750
+    parScore: 3625
     parCombo: 4
     parMerges: 6
     physicsPrecisionRequirement: 0.1
@@ -450,7 +474,7 @@ MonoBehaviour:
     certificate:
       version: 1
       verified: 1
-      fingerprint: 9013CF307D557E65DBB66D1DC40CC15DDE87A891670734FB70DE70C80593401D
+      fingerprint: 8D9F5941A991B705C761201933ECB5EF97E9589D5B99F54B1B325A712BD7D8CE
       directions:
       - {x: -0.3317914, y: 0.94335276}
       - {x: -0.18821192, y: 0.9821284}
@@ -459,5 +483,5 @@ MonoBehaviour:
       - {x: 0.18456887, y: 0.9828196}
       - {x: 0.31704092, y: 0.9484119}
       shotsUsed: 6
-      score: 3750
+      score: 3625
       highestCombo: 4

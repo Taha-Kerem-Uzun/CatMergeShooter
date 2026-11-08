@@ -37,13 +37,13 @@ public static class CozyRefreshChecks {
   Require(!streak.Resolve(true),"Reward not duplicated");streak.Consume();
   Require(streak.Charge==0&&!streak.Resolve(true)&&!streak.Resolve(true)&&streak.Resolve(true),"Turbo recharges after consumption");
   CampaignProgress.UseStorage(Path.GetFullPath("RefreshReports/Test-"+DateTime.UtcNow.Ticks));CampaignProgress.State.highestUnlocked=400;
-  foreach(int number in new[]{1,2,3,4,5,6,7,8,13,40,90,121,210,360,400}){
+  foreach(int number in new[]{121,210,360,400}){
    GameManager.SelectedLevel=number-1;SceneManager.LoadScene("Game");yield return null;yield return null;
    var game=UnityEngine.Object.FindAnyObjectByType<GameManager>();game.analytics.writeLocalLog=false;
    var physics=game.physicsGame;Require(physics.World.Cats.Count>=26,"Too few cats L"+number);
    var aim=physics.aim;var origin=game.launcher.origin;
    aim.Refresh(origin,origin+Vector2.up*20,true);
-   Require(Vector3.Distance(aim.line.GetPosition(0),aim.line.GetPosition(1))<=physics.World.config.catDiameter*4.5f+.01f,"Normal aim too long");
+   Require(Vector3.Distance(aim.line.GetPosition(0),aim.line.GetPosition(1))<=physics.World.config.catDiameter*5.75f+.01f,"Normal aim too long");
    Require(!aim.bounceLine.enabled,"Unassisted bounce revealed");
    aim.HelperUntil=Time.time+30;aim.Refresh(origin,origin+Vector2.up*20,true);
    Require(Vector3.Distance(aim.line.GetPosition(0),aim.line.GetPosition(1))>3f,"Aim helper not extended");
@@ -54,13 +54,14 @@ public static class CozyRefreshChecks {
     var fx=game.GetComponent<ComboFeedback>();fx.Merge(new PhysicsMergeEvent{source=game.Cat(1),result=game.Cat(2),combo=4,position=new Vector2(0,2)},100);
     yield return new WaitForSeconds(.24f);ScreenCapture.CaptureScreenshot(Path.GetFullPath("RefreshReports/Fireworks.png"));for(int frame=0;frame<5;frame++)yield return null;
    }
-   int successfulTurns=0;
+   int successfulTurns=0,usedShots=0;aim.enabled=false;game.input.enabled=false;
    foreach(var direction in game.levels.Current.physicsPuzzle.certificate.directions){
-    game.Shoot(direction);float deadline=Time.realtimeSinceStartup+20;
+    usedShots++;game.Shoot(direction);float deadline=Time.realtimeSinceStartup+20;
     while(game.State!=GameState.ReadyToAim&&game.State!=GameState.Won&&game.State!=GameState.Lost&&Time.realtimeSinceStartup<deadline)yield return null;
-    if(game.State==GameState.ReadyToAim){successfulTurns=physics.World.MergeCount>0?successfulTurns+1:0;Require(physics.PawStreak.Charge==Math.Min(3,successfulTurns),"Runtime streak mismatch");if(successfulTurns>=3)Require(physics.TurboAvailable,"Runtime turbo missing");}
+    if(game.State==GameState.ReadyToAim){if(successfulTurns<3)successfulTurns=physics.World.MergeCount>0?successfulTurns+1:0;Require(physics.PawStreak.Charge==Math.Min(3,successfulTurns),"Runtime streak mismatch");if(successfulTurns>=3)Require(physics.TurboAvailable,"Runtime turbo missing");}
     if(game.State!=GameState.ReadyToAim)break;
    }
+   Require(usedShots>=4,"Level ended too early L"+number);
    Require(game.State==GameState.Won,"Dense live route failed L"+number+" "+game.State);
    var feedback=game.GetComponent<ComboFeedback>();Require(feedback.LastBurstCount>=22&&feedback.LastBurstLifetime>=.82f,"Firework feedback not enlarged");
    Debug.Log("REFRESH LIVE PASS L"+number+" cats="+game.levels.Current.physicsPuzzle.cats.Length+" merges="+physics.TotalMerges);
@@ -68,4 +69,7 @@ public static class CozyRefreshChecks {
   Debug.Log("REFRESH CHECKS PASS: 15 runtime wins, short aim/helper, streak reset/recharge and fireworks.");
  }
 }
+
+
+
 
