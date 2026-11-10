@@ -32,6 +32,10 @@ public static class CozyAdRules {
  public static bool Interstitial(bool noAds,bool busy,int completions,float age,float sinceAd,float sinceReward)=>!noAds&&!busy&&completions>=3&&age>=120&&sinceAd>=180&&sinceReward>=90;
  public static bool Grant(string token,int coins){var state=CampaignProgress.State;if(string.IsNullOrEmpty(token)||Array.IndexOf(state.rewardedReceipts??Array.Empty<string>(),token)>=0)return false;string before=JsonUtility.ToJson(state);var tokens=new List<string>(state.rewardedReceipts??Array.Empty<string>());tokens.Add(token);if(tokens.Count>256)tokens.RemoveAt(0);state.rewardedReceipts=tokens.ToArray();state.coins+=Mathf.Max(0,coins);if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}
  public static bool CanDaily=>CampaignProgress.State.rewardDay!=DateTime.UtcNow.ToString("yyyy-MM-dd");
- public static bool GrantDaily(){if(!CanDaily)return false;var state=CampaignProgress.State;string before=JsonUtility.ToJson(state);state.rewardDay=DateTime.UtcNow.ToString("yyyy-MM-dd");state.coins+=100;if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}
+ // Seven-day return streak (retention lever). Missing a UTC day restarts at day 1; day 7 adds a helper and loops.
+ public static readonly int[] DailyCoins={100,120,150,180,220,260,400};
+ public static int NextDailyDay{get{var s=CampaignProgress.State;string yesterday=DateTime.UtcNow.AddDays(-1).ToString("yyyy-MM-dd");int streak=s.rewardDay==yesterday?s.dailyStreak:0;return streak%DailyCoins.Length+1;}}
+ public static int NextDailyCoins=>DailyCoins[NextDailyDay-1];
+ public static bool GrantDaily(){if(!CanDaily)return false;var state=CampaignProgress.State;string before=JsonUtility.ToJson(state);int day=NextDailyDay;state.dailyStreak=day;state.rewardDay=DateTime.UtcNow.ToString("yyyy-MM-dd");state.coins+=DailyCoins[day-1];if(day==DailyCoins.Length)state.extraShots++;if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}
 }
 }

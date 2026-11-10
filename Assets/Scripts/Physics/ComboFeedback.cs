@@ -14,12 +14,12 @@ public class ComboFeedback:MonoBehaviour {
  }
  float impactAfter,wallAfter;
  public void Shot(Vector2 origin){Accent(origin,28,.8f,2.4f,.21f,0);}
- public void Contact(Vector2 point,float force){if(force<3||Time.time<impactAfter)return;impactAfter=Time.time+.16f;Accent(point,30,.9f,3.2f,.23f,1);}
+ public void Contact(Vector2 point,float force){if(force<3||Time.time<impactAfter)return;impactAfter=Time.time+.16f;Accent(point,12,.65f,2.4f,.18f,1);}
  public void Bank(){if(Time.time<wallAfter)return;wallAfter=Time.time+.2f;var game=GetComponent<GameManager>();if(!game||!game.physicsGame.World)return;foreach(var cat in game.physicsGame.World.Cats)if(cat.airborne){Accent(cat.Body.position,34,1f,3.8f,.25f,2);break;}}
  public void Charged(Vector2 origin){Accent(origin,72,1.6f,4f,.32f,3);sides?.Play(2);}
  void Accent(Vector2 point,int count,float life,float speed,float size,int theme){
   // Cosmetic cues never interrupt a merge firework that is already alive.
-  ParticleSystem chosen=null;foreach(var ps in pool)if(!ps.IsAlive()){chosen=ps;break;}if(!chosen)return;
+  ParticleSystem chosen=null;foreach(var ps in pool)if(!ps.IsAlive()){chosen=ps;break;}if(!chosen)return;count=Mathf.Min(count,Mathf.Max(0,CozyEffectBudget.ParticleLimit-ActiveParticleCount));if(count==0)return;
   chosen.transform.position=point;chosen.Play();
   for(int i=0;i<count;i++){float angle=i*Mathf.PI*2/count;var dir=new Vector3(Mathf.Cos(angle),Mathf.Sin(angle),0);chosen.Emit(new ParticleSystem.EmitParams{position=(Vector3)point+dir*.12f,velocity=dir*speed*(.5f+(i%3)*.2f),startLifetime=life,startSize=size,startColor=Palette[(i+theme)%Palette.Length]},1);}
  }
@@ -41,7 +41,7 @@ public class ComboFeedback:MonoBehaviour {
   cat.TurboTrail=trail;
  }
  public void TurboImpact(Vector2 point){Burst(5,point,2.7f);radiance.Play(point,5);}
- void Burst(int combo,Vector2 position,float turboScale=0f){if(pool.Count==0)return;ParticleSystem chosen=null;for(int i=0;i<pool.Count;i++){int at=(cursor+i)%pool.Count;if(!pool[at].IsAlive()){chosen=pool[at];cursor=(at+1)%pool.Count;break;}}if(!chosen){chosen=pool[cursor];cursor=(cursor+1)%pool.Count;chosen.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);}int tier=Mathf.Clamp(combo,1,5);int count=tier==1?40:tier==2?60:tier==3?80:tier==4?96:112;float life=tier==1?1.05f:tier==2?1.4f:tier==3?1.7f:tier==4?1.9f:2.1f;float speed=tier==1?2.2f:tier==2?3.2f:tier==3?4f:tier==4?4.7f:5.3f;float size=tier==1?.22f:tier==2?.29f:.36f;if(turboScale>0f){speed*=turboScale;size*=1.65f;}
+ void Burst(int combo,Vector2 position,float turboScale=0f){if(pool.Count==0)return;ParticleSystem chosen=null;for(int i=0;i<pool.Count;i++){int at=(cursor+i)%pool.Count;if(!pool[at].IsAlive()){chosen=pool[at];cursor=(at+1)%pool.Count;break;}}if(!chosen){chosen=pool[cursor];cursor=(cursor+1)%pool.Count;chosen.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);}int tier=Mathf.Clamp(combo,1,5);int count=tier==1?40:tier==2?60:tier==3?80:tier==4?96:112;count=Mathf.Min(count,Mathf.Max(0,CozyEffectBudget.ParticleLimit-ActiveParticleCount));if(count==0)return;float life=tier==1?1.05f:tier==2?1.4f:tier==3?1.7f:tier==4?1.9f:2.1f;float speed=tier==1?2.2f:tier==2?3.2f:tier==3?4f:tier==4?4.7f:5.3f;float size=tier==1?.22f:tier==2?.29f:.36f;if(turboScale>0f){speed*=turboScale;size*=1.65f;}
   int style=burstStyle++%5;chosen.transform.position=position;chosen.Play();float offset=(float)cosmeticRandom.NextDouble()*Mathf.PI*2;
   for(int i=0;i<count;i++){float angle=offset+i*Mathf.PI*2/count+((float)cosmeticRandom.NextDouble()-.5f)*.12f;float velocity=speed*(i%3==0?.42f:.82f+.18f*(float)cosmeticRandom.NextDouble());Vector2 direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
   Vector2 start=direction*.38f,drift=direction*velocity;
@@ -53,7 +53,7 @@ public class ComboFeedback:MonoBehaviour {
   if(turboScale>0f)return;
   LastBurstCount=count;LastCombo=combo;LastBurstLifetime=life;LastBurstPosition=position;
  }
- public void Merge(PhysicsMergeEvent merge,int points){if(text)text.Show(merge,points,config,view);Burst(merge.combo,merge.position);if(merge.combo>=3)radiance.Play(merge.position,merge.combo);if(merge.combo>=2){echoAt=Time.time+.17f;echoPoint=merge.position;echoTier=merge.combo;}sides?.PlayAt(merge.combo,merge.position);if(merge.combo>=2){Accent(merge.position+Vector2.left*.6f,24,1.35f,2.6f,.2f,2);Accent(merge.position+Vector2.right*.6f,24,1.35f,2.6f,.2f,3);}if(merge.combo>=config.confettiComboThreshold)shakeAge=config.comboShakeDuration*.65f;}
+ public void Merge(PhysicsMergeEvent merge,int points){if(text)text.Show(merge,points,config,view);Burst(merge.combo,merge.position);if(merge.combo>=3)radiance.Play(merge.position,merge.combo);if(merge.combo>=2){echoAt=Time.time+.17f;echoPoint=merge.position;echoTier=merge.combo;}if(merge.combo>=2)sides?.PlayAt(merge.combo,merge.position);if(merge.combo>=2){Accent(merge.position+Vector2.left*.6f,24,1.35f,2.6f,.2f,2);Accent(merge.position+Vector2.right*.6f,24,1.35f,2.6f,.2f,3);}if(merge.combo>=config.confettiComboThreshold)shakeAge=config.comboShakeDuration*.65f;}
  void LateUpdate(){if(echoAt>=0&&Time.time>=echoAt){echoAt=-1;float spread=.8f+Mathf.Min(echoTier,5)*.17f;Accent(echoPoint+Vector2.left*spread,20,1.1f,2.8f,.22f,2);Accent(echoPoint+Vector2.right*spread,20,1.1f,2.8f,.22f,3);}if(!view)return;if(shakeAge>0){shakeAge-=Time.deltaTime;float strength=config.comboShakeStrength*.5f*Mathf.Clamp01(shakeAge/config.comboShakeDuration);view.transform.position=cameraOrigin+new Vector3(Mathf.Sin(Time.time*61)*strength,Mathf.Cos(Time.time*47)*strength,0);}else view.transform.position=cameraOrigin;}
 }
 }

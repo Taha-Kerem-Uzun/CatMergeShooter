@@ -44,6 +44,20 @@ namespace CatMerge {
    else{game.launcher.SwapQueue();game.physicsGame.RefreshHelperPreviews();}
    return true;
   }
+  // Soft-currency sink: earned coins can buy one helper of any kind when the bag is empty.
+  // Keeps coins meaningful after every cosmetic is owned and gives paid coin bundles a purpose.
+  public static int CoinPrice(CozyHelper kind)=>kind==CozyHelper.ExtraShots?150:kind==CozyHelper.Aim?90:60;
+  public static bool CanBuyWithCoins(CozyHelper kind)=>Count(kind)<1&&CampaignProgress.State.coins>=CoinPrice(kind);
+  public static bool BuyAndUse(GameManager game,CozyHelper kind){
+   if(Count(kind)>0)return Use(game,kind);
+   if(!game||!game.physicsGame||!game.physicsGame.Initialized||game.State!=GameState.ReadyToAim||CozySceneTransition.Busy)return false;
+   if(kind==CozyHelper.Aim&&game.physicsGame.aim.HelperUntil>Time.time)return false;
+   var s=CampaignProgress.State;int price=CoinPrice(kind);if(s.coins<price)return false;
+   s.coins-=price;Grant(kind,1);
+   if(Use(game,kind))return true;
+   s.coins+=price;Grant(kind,-1);CampaignProgress.Save();return false;
+  }
+  static void Grant(CozyHelper kind,int amount){var s=CampaignProgress.State;if(kind==CozyHelper.ExtraShots)s.extraShots+=amount;else if(kind==CozyHelper.Aim)s.aimHelpers+=amount;else s.rerolls+=amount;}
  }
 }
 

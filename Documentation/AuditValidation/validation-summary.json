@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-08",
+  "unity": "6000.6.5f1",
+  "checkpoint": "d716a432054f6745dc1ec957f5ef3a409ba09198",
+  "main_checks": 147,
+  "isolated_physics_routes_won": 400,
+  "full_multistage_runs": [
+    {
+      "level": 1,
+      "shots": 10,
+      "won": true
+    },
+    {
+      "level": 13,
+      "shots": 11,
+      "won": true
+    },
+    {
+      "level": 40,
+      "shots": 18,
+      "won": true
+    },
+    {
+      "level": 129,
+      "shots": 16,
+      "won": true
+    },
+    {
+      "level": 221,
+      "shots": 15,
+      "won": true
+    },
+    {
+      "level": 400,
+      "shots": 16,
+      "won": true
+    }
+  ],
+  "focused_polish_checks": 49,
+  "commerce_regression_checks": 19,
+  "physical_device_tested": false,
+  "live_payments_enabled": false,
+  "production_ad_ids_configured": false,
+  "human_retention_study": false,
+  "professional_japanese_review": false,
+  "android_build": "succeeded",
+  "android_apk_bytes": 144461273,
+  "android_apk_sha256": "78AB36F12D8E30D2C75060795123A6915728292EC4EDAA3511DF292E9F927B3D",
+  "android_signing": "Android Debug; apksigner verification passed",
+  "android_build_warnings": 46
+}

@@ -22,7 +22,7 @@ public class CozyComboSides:MonoBehaviour {
   Vector2 center=local+new Vector2(360,-640);center.x=Mathf.Clamp(center.x,85,635);center.y=Mathf.Clamp(center.y,-1000,-260);
   int tier=Mathf.Clamp(combo,1,5);LastCombo=combo;LastCount=22+tier*10;LastSize=32+tier*6;LastLifetime=1.4f+tier*.15f;
   for(int i=0;i<LastCount;i++){
-   var p=pieces[cursor++%Capacity];float a=i*Mathf.PI*2/LastCount;
+   var p=pieces[cursor++%Mathf.Min(Capacity,CozyEffectBudget.OverlayLimit)];float a=i*Mathf.PI*2/LastCount;
    p.motion=family;p.age=-i*.012f;p.life=LastLifetime*Range(.85f,1.1f);p.phase=a;p.size=LastSize*Range(.55f,1.15f);p.spin=Range(-110,110);p.color=Colors[(i+family)%Colors.Length];
    p.start=center;p.target=new Vector2(360,-55);p.velocity=new Vector2(Mathf.Cos(a),Mathf.Sin(a))*Range(95,230);
    if(family==0){p.image.sprite=sparkle;p.velocity=new Vector2(Range(-80,80),Range(60,150));}

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 namespace CatMerge {
 public class CozyBrushHUD:MonoBehaviour {
  public GameManager game;Canvas canvas;Button button;Text label;
- void Start(){canvas=CozyUI.Canvas(transform,"Single Use Brush",151);button=CozyUI.Button(canvas.transform,"Brush",CozyPlayArt.Live.Get("HelperTray"),new Rect(490,990,195,55),()=>{if(game.State==GameState.ReadyToAim&&!game.physicsGame.BrushUsed)game.physicsGame.BrushArmed=!game.physicsGame.BrushArmed;});CozyUI.Image(button.transform,"Brush Icon",CozyHomeArt.Get("Brush"),new Rect(5,5,42,45));label=CozyUI.Text(button.transform,"Brush Label","FIRÇA ×1",new Rect(48,0,144,55),19,true);}
+ void Start(){canvas=CozyUI.Canvas(transform,"Single Use Brush",151);var design=CozySafeDesign.Create(canvas);button=CozyUI.Button(design,"Brush",CozyPlayArt.Live.Get("HelperTray"),new Rect(490,990,195,55),()=>{if(game.State==GameState.ReadyToAim&&!game.physicsGame.BrushUsed)game.physicsGame.BrushArmed=!game.physicsGame.BrushArmed;});CozyUI.Image(button.transform,"Brush Icon",CozyHomeArt.Get("Brush"),new Rect(5,5,42,45));label=CozyUI.Text(button.transform,"Brush Label","FIRÇA ×1",new Rect(48,0,144,55),19,true);}
  void Update(){if(!canvas)return;canvas.enabled=game&&game.State==GameState.ReadyToAim;button.interactable=!game.physicsGame.BrushUsed;label.SetLocalized(game.physicsGame.BrushUsed?"FIRÇA ✓":game.physicsGame.BrushArmed?"KEDİYE DOKUN":"FIRÇA ×1");}
  void OnDestroy(){if(canvas)Destroy(canvas.gameObject);}
 }

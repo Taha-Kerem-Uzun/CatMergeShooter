@@ -6,15 +6,15 @@ namespace CatMerge {
 public sealed class CozyAudio : MonoBehaviour {
  static CozyAudio live;
  public static CozyAudio Live {get {if(!live){var go=new GameObject("Cozy Audio");live=go.AddComponent<CozyAudio>();}return live;}}
- public AudioSource MusicSource {get;private set;}
+ [field:SerializeField] public AudioSource MusicSource {get;private set;}
  public int PlayedCount {get;private set;}
  public int MeowCount {get;private set;}
  public SoundEvent LastEvent {get;private set;}
  public int VoiceCount=>voices.Length;
- readonly AudioSource[] voices=new AudioSource[7];
+ [SerializeField] AudioSource[] voices=new AudioSource[7];
  readonly float[] nextAllowed=new float[12];
- readonly AudioClip[] clips=new AudioClip[12];
- readonly AudioClip[] meows=new AudioClip[3];
+ [SerializeField] AudioClip[] clips=new AudioClip[12];
+ [SerializeField] AudioClip[] meows=new AudioClip[3];
  float nextMeow,nextButtons;int meowIndex;bool focused=true;
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Reset(){live=null;}
  [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Boot(){_ = Live;}
@@ -31,7 +31,7 @@ public sealed class CozyAudio : MonoBehaviour {
  public void Reward(bool trophy,int step){
   if(!CampaignProgress.State.soundEnabled||!focused)return;
   var voice=voices[trophy?5:6];
-  var clip=Resources.Load<AudioClip>("CozyAudio/"+(trophy?"Combo3":"Button"));
+  var clip=clips[trophy?(int)SoundEvent.Combo3:(int)SoundEvent.Button];
   if(!clip)return;
   voice.pitch=trophy?(.9f+Mathf.Min(step,2)*.09f):(1f+Mathf.Min(step,8)*.035f);
   voice.PlayOneShot(clip,trophy?.42f:.3f);
@@ -42,7 +42,7 @@ public sealed class CozyAudio : MonoBehaviour {
   var state=CampaignProgress.State;MusicSource.mute=!state.musicEnabled||!focused;
   MusicSource.volume=Mathf.MoveTowards(MusicSource.volume,state.musicEnabled?.55f:0,Time.unscaledDeltaTime*.5f);
   foreach(var voice in voices)voice.mute=!state.soundEnabled||!focused;
-  if(Time.unscaledTime>=nextButtons){nextButtons=Time.unscaledTime+2f;BindButtons();}
+
  }
  void OnApplicationFocus(bool value){focused=value;if(!value){foreach(var v in voices)if(v)v.Stop();if(MusicSource)MusicSource.mute=true;}}
  void OnApplicationPause(bool value){OnApplicationFocus(!value);}

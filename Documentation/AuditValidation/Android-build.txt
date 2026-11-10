@@ -1,0 +1,8 @@
+Result: Succeeded
+Target: Android
+Output: C:/Users/tahak/Documents/Codex/2026-10-31/files-pasted-by-the-user-sen/outputs/AuditValidation\Android\CatMergeShooter-Test.apk
+Bytes: 788878764
+Errors: 0
+Warnings: 46
+Duration: 00:08:23.0834057
+Android test package; no live payments.

@@ -18,7 +18,10 @@ public class CozyAds:MonoBehaviour {
  void Finish(){if(!Busy)return;Busy=false;Time.timeScale=pauseScale;var callback=afterAd;afterAd=null;callback?.Invoke();}
  public bool ShowReward(Action grant,Action closed=null){if(!RewardReady)return false;var ad=rewarded;rewarded=null;bool rewardedOnce=false;Begin(()=>{ad.Destroy();LoadReward();closed?.Invoke();});ad.OnAdFullScreenContentClosed+=Finish;ad.OnAdFullScreenContentFailed+=error=>Finish();try{ad.Show(reward=>{if(rewardedOnce)return;rewardedOnce=true;lastReward=Time.realtimeSinceStartup;grant?.Invoke();});return true;}catch(Exception){Finish();return false;}}
  public void RecordCompletion(){completed++;}
- public void BetweenLevels(Action proceed){float now=Time.realtimeSinceStartup;if(!CozyAdRules.Interstitial(CampaignProgress.State.noAds,Busy,completed,now,now-lastAd,now-lastReward)||interstitial==null||!interstitial.CanShowAd()){proceed();return;}var ad=interstitial;interstitial=null;Begin(()=>{ad.Destroy();LoadInterstitial();proceed();});ad.OnAdFullScreenContentOpened+=()=>{lastAd=Time.realtimeSinceStartup;completed=0;};ad.OnAdFullScreenContentClosed+=Finish;ad.OnAdFullScreenContentFailed+=error=>Finish();try{ad.Show();}catch(Exception){Finish();}}
+ // Early-funnel protection: no interstitials until the player has unlocked this level.
+ // D1 retention in casual puzzle games is far more valuable than the first few ad impressions.
+ public const int FirstInterstitialLevel=12;
+ public void BetweenLevels(Action proceed){float now=Time.realtimeSinceStartup;if(CampaignProgress.State.highestUnlocked<FirstInterstitialLevel||!CozyAdRules.Interstitial(CampaignProgress.State.noAds,Busy,completed,now,now-lastAd,now-lastReward)||interstitial==null||!interstitial.CanShowAd()){proceed();return;}var ad=interstitial;interstitial=null;Begin(()=>{ad.Destroy();LoadInterstitial();proceed();});ad.OnAdFullScreenContentOpened+=()=>{lastAd=Time.realtimeSinceStartup;completed=0;};ad.OnAdFullScreenContentClosed+=Finish;ad.OnAdFullScreenContentFailed+=error=>Finish();try{ad.Show();}catch(Exception){Finish();}}
  public void Privacy(){if(Busy)return;ConsentForm.ShowPrivacyOptionsForm(error=>{Status=error==null?"Gizlilik seçimi güncellendi.":"Gizlilik seçenekleri şu anda kullanılamıyor.";});}
  void OnDestroy(){rewarded?.Destroy();interstitial?.Destroy();if(live==this)live=null;}
 }
