@@ -24,7 +24,8 @@ public static class CozyOffers {
  new CozyOffer(Cfg.productPowerupSmall,"KÜÇÜK GÜÇ PAKETİ","Her güçlendiriciden "+Cfg.powerupSmallEach+" adet\nAtış · Bomba · Sallama · Değiştir",false,0,Cfg.powerupSmallEach,Cfg.powerupSmallEach,Cfg.powerupSmallEach,false){bombs=Cfg.powerupSmallEach},
  new CozyOffer(Cfg.productPowerupLarge,"BÜYÜK GÜÇ PAKETİ","Her güçlendiriciden "+Cfg.powerupLargeEach+" adet\nAtış · Bomba · Sallama · Değiştir",false,0,Cfg.powerupLargeEach,Cfg.powerupLargeEach,Cfg.powerupLargeEach,false){bombs=Cfg.powerupLargeEach}};
  static MonetizationConfig Cfg=>MonetizationConfig.Current;
- public static IEnumerable<CozyOffer> ShopOffers=>All.Where(o=>!o.legacy);
+ // Shop order: starter pack, remove ads and powerup packs first (highest conversion), then cosmetic sets.
+ public static IEnumerable<CozyOffer> ShopOffers=>All.Where(o=>!o.legacy).OrderBy(o=>o.id==Cfg.productStarterPack?0:o.id==Cfg.productRemoveAds?1:o.id==Cfg.productPowerupSmall?2:o.id==Cfg.productPowerupLarge?3:4);
  public static CozyOffer Find(string product)=>Array.Find(All,o=>o.id==product);
  public static bool Owned(CozyOffer o)=>o!=null&&o.permanent&&(o.id=="catmerge.no_ads"||o.id==Cfg.productRemoveAds?CampaignProgress.State.noAds:Array.IndexOf(CampaignProgress.State.ownedOffers??Array.Empty<string>(),o.id)>=0);
  public static IEnumerable<string> ProductIds=>CozyCatalog.Bundles.Select(b=>b.id).Concat(All.Select(o=>o.id)).Concat(CozyCosmetics.Items.Select(i=>i.ProductId));
