@@ -18,7 +18,7 @@ public class LevelManager:MonoBehaviour {
  public int Count=>campaign?campaign.levels.Length:levels.Length;
  public LevelData Get(int index)=>campaign?campaign.levels[index]:levels[index];
  public bool Unlocked(int index)=>!campaign||unlockAllForDebug||CampaignProgress.Unlocked(index+1);
- public void Load(int index){if(Count<1)throw new System.InvalidOperationException("Campaign has no levels");index=Mathf.Clamp(index,0,Count-1);if(!Unlocked(index))index=CampaignProgress.State.highestUnlocked-1;GameManager.SelectedLevel=index;baseIndex=index;baseLevel=Get(index);StageIndex=0;scoreBase=0;Current=baseLevel;Objective=Current.usePhysics&&Current.useProgression?CampaignMission(Current):Current.objective;
+ public void Load(int index){if(Count<1)throw new System.InvalidOperationException("Campaign has no levels");index=Mathf.Clamp(index,0,Count-1);if(!Unlocked(index)&&!CozyTournament.Active)index=CampaignProgress.State.highestUnlocked-1;GameManager.SelectedLevel=index;baseIndex=index;baseLevel=Get(index);StageIndex=0;scoreBase=0;Current=baseLevel;Objective=Current.usePhysics&&Current.useProgression?CampaignMission(Current):Current.objective;
  Created=0;Progress=new GoalProgress();}
  static LevelGoal CampaignMission(LevelData level){
   var goal=level.objective;

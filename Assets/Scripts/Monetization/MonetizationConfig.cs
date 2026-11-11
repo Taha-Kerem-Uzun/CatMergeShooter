@@ -48,6 +48,12 @@ namespace CatMerge {
  public int powerupSmallEach=3;
  public int powerupLargeEach=10;
  public string receiptValidationUrl="";  // HTTPS server that verifies store receipts.
+ // ---- Weekly tournament ----
+ public bool tournamentEnabled=true;
+ public int tournamentUnlockLevel=8;          // Highest unlocked level needed to enter.
+ public int tournamentFreeAttemptsPerDay=3;
+ public int tournamentAdAttemptsPerDay=2;     // Extra entries from rewarded videos per day.
+ public string tournamentServerUrl="";        // Empty = offline mock leaderboard.
 
  static MonetizationConfig current;
  public static MonetizationConfig Current{get{if(current==null)current=Load();return current;}}

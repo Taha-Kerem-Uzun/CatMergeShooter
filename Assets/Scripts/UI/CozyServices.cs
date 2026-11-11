@@ -43,7 +43,7 @@ namespace CatMerge {
   public static int Count(CozyHelper kind){var s=CampaignProgress.State;return kind==CozyHelper.ExtraShots?s.extraShots:kind==CozyHelper.Bomb?s.bombs:kind==CozyHelper.Shake?s.aimHelpers:s.rerolls;}
   public static void Grant(CozyHelper kind,int amount){var s=CampaignProgress.State;if(kind==CozyHelper.ExtraShots)s.extraShots+=amount;else if(kind==CozyHelper.Bomb)s.bombs+=amount;else if(kind==CozyHelper.Shake)s.aimHelpers+=amount;else s.rerolls+=amount;}
   public static void GrantAll(int amount){foreach(var k in All)Grant(k,amount);}
-  static bool CanAct(GameManager game)=>game&&game.physicsGame&&game.physicsGame.Initialized&&game.State==GameState.ReadyToAim&&!CozySceneTransition.Busy&&!CozyAds.Live.Busy;
+  static bool CanAct(GameManager game)=>!CozyTournament.Active&&game&&game.physicsGame&&game.physicsGame.Initialized&&game.State==GameState.ReadyToAim&&!CozySceneTransition.Busy&&!CozyAds.Live.Busy;
   // Inventory use. Bomb only arms here; the charge is spent when a cat is actually destroyed.
   public static bool Use(GameManager game,CozyHelper kind){
    if(!CanAct(game)||Count(kind)<1)return false;
