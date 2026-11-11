@@ -29,7 +29,6 @@ public static class CozyOffers {
  }
 }
 public static class CozyAdRules {
- public static bool Interstitial(bool noAds,bool busy,int completions,float age,float sinceAd,float sinceReward)=>!noAds&&!busy&&completions>=3&&age>=120&&sinceAd>=180&&sinceReward>=90;
  public static bool Grant(string token,int coins){var state=CampaignProgress.State;if(string.IsNullOrEmpty(token)||Array.IndexOf(state.rewardedReceipts??Array.Empty<string>(),token)>=0)return false;string before=JsonUtility.ToJson(state);var tokens=new List<string>(state.rewardedReceipts??Array.Empty<string>());tokens.Add(token);if(tokens.Count>256)tokens.RemoveAt(0);state.rewardedReceipts=tokens.ToArray();state.coins+=Mathf.Max(0,coins);if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}
  public static bool CanDaily=>CampaignProgress.State.rewardDay!=DateTime.UtcNow.ToString("yyyy-MM-dd");
  // Seven-day return streak (retention lever). Missing a UTC day restarts at day 1; day 7 adds a helper and loops.

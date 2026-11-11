@@ -21,9 +21,9 @@ public class CozyContinueHUD:MonoBehaviour {
   root.gameObject.SetActive(false);}
  Button MakeButton(string name,Sprite sprite,Rect pos,UnityEngine.Events.UnityAction action,out Text label){var b=CozyUI.Button(root,name,sprite,pos,action);var img=b.GetComponent<Image>();img.preserveAspect=false;if(!sprite)img.color=new Color(1,.86f,.74f);label=CozyUI.Text(b.transform,"Label","",new Rect(10,0,pos.width-20,pos.height),25,true);label.resizeTextForBestFit=true;label.resizeTextMinSize=15;label.resizeTextMaxSize=26;return b;}
  void OnCoins(){if(Time.unscaledTime<shownAt+.35f)return;if(game.physicsGame.ContinueWithCoins())CozyAudio.Live.Reward(false,6);else Message("Biraz daha altın biriktir.");}
- void OnVideo(){if(Time.unscaledTime<shownAt+.35f)return;var pg=game.physicsGame;if(pg.ContinueVideoUsed)return;if(!CozyAds.Live.ShowReward(()=>{if(!game||game.State!=GameState.LastChance)return;if(!CozyAdRules.Grant(token+"-continue",0))return;if(pg.ContinueWithVideo())CozyAudio.Live.Reward(false,6);}))Message("Reklam şu anda hazır değil.");}
+ void OnVideo(){if(Time.unscaledTime<shownAt+.35f)return;var pg=game.physicsGame;if(pg.ContinueVideoUsed)return;if(!CozyAds.Live.ShowRewarded("continue",()=>{if(!game||game.State!=GameState.LastChance)return;if(!CozyAdRules.Grant(token+"-continue",0))return;if(pg.ContinueWithVideo())CozyAudio.Live.Reward(false,6);}))Message("Reklam şu anda hazır değil.");}
  void Message(string text){status.SetLocalized(text);messageUntil=Time.unscaledTime+3;}
- void Update(){if(!canvas||!game)return;bool show=game.State==GameState.LastChance;if(show&&!wasShown){shownAt=Time.unscaledTime;messageUntil=0;}wasShown=show;if(root.gameObject.activeSelf!=show)root.gameObject.SetActive(show);if(!show)return;
+ void Update(){if(!canvas||!game)return;bool show=game.State==GameState.LastChance;if(show&&!wasShown){shownAt=Time.unscaledTime;messageUntil=0;CozyAds.Live.Offer("continue");}wasShown=show;if(root.gameObject.activeSelf!=show)root.gameObject.SetActive(show);if(!show)return;
   // Gentle pop-in so the offer reads as a moment, not an error.
   float t=Mathf.Clamp01((Time.unscaledTime-shownAt)/.22f);root.localScale=Vector3.one*Mathf.Lerp(.9f,1f,1-(1-t)*(1-t));
   if(Time.unscaledTime<nextRefresh)return;nextRefresh=Time.unscaledTime+.2f;var pg=game.physicsGame;int coins=CampaignProgress.State.coins,price=pg.ContinueCoinPrice;
