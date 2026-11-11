@@ -12,9 +12,11 @@ public class CozyRewardHUD:MonoBehaviour {
  void OnDestroy(){if(canvas)Destroy(canvas.gameObject);}
 }
 public class CozyDailyVideo:MonoBehaviour {
- Button button;Action refreshed;Text label;float next;
- public void Initialize(Action onRefresh){button=GetComponent<Button>();label=GetComponentInChildren<Text>();label.resizeTextForBestFit=true;label.resizeTextMinSize=12;label.resizeTextMaxSize=20;refreshed=onRefresh;button.onClick.AddListener(()=>{if(!CozyAdRules.CanDaily)return;CozyAds.Live.ShowRewarded("daily_bonus",()=>{if(CozyAdRules.GrantDaily()){CozyAudio.Live.Reward(false,5);refreshed?.Invoke();}});});}
- void Update(){if(!button||Time.unscaledTime<next)return;next=Time.unscaledTime+.3f;button.interactable=CozyAdRules.CanDaily&&CozyAds.Live.RewardReady;label.SetLocalized(CozyAdRules.CanDaily?CozyLocalization.Format("GÜN {0}/7 · VİDEO · {1} ALTIN",CozyAdRules.NextDailyDay,CozyAdRules.NextDailyCoins):CozyLocalization.Format("GÜN {0}/7 ALINDI · YARIN TEKRAR",CampaignProgress.State.dailyStreak));}
+ Button button;Action refreshed;Text label;float next;bool offered;
+ public void Initialize(Action onRefresh){button=GetComponent<Button>();label=GetComponentInChildren<Text>();label.resizeTextForBestFit=true;label.resizeTextMinSize=12;label.resizeTextMaxSize=20;refreshed=onRefresh;button.onClick.AddListener(Press);}
+ // Free daily gift first; afterwards one optional video doubles today's reward.
+ void Press(){if(CozyAdRules.CanDaily){if(CozyAdRules.GrantDaily()){CozyAudio.Live.Reward(false,5);refreshed?.Invoke();}return;}if(!CozyAdRules.CanDailyAdBonus)return;CozyAds.Live.ShowRewarded("daily_bonus",()=>{if(CozyAdRules.GrantDailyAdBonus()){CozyAudio.Live.Reward(false,5);refreshed?.Invoke();}});}
+ void Update(){if(!button||Time.unscaledTime<next)return;next=Time.unscaledTime+.3f;bool bonus=CozyAdRules.CanDailyAdBonus;if(bonus&&!offered){offered=true;CozyAds.Live.Offer("daily_bonus");}button.interactable=CozyAdRules.CanDaily||(bonus&&CozyAds.Live.RewardReady);label.SetLocalized(CozyAdRules.CanDaily?CozyLocalization.Format("GÜN {0}/7 · {1} ALTIN AL",CozyAdRules.NextDailyDay,CozyAdRules.NextDailyCoins):bonus?CozyLocalization.Format("VİDEO · +{0} EKSTRA ALTIN",CozyAdRules.DailyAdBonusCoins):CozyLocalization.Format("GÜN {0}/7 ALINDI · YARIN TEKRAR",CampaignProgress.State.dailyStreak));}
 }
 public partial class CozyFrontEnd {
  void BuildMonetizationShop(){ShopCategories();if(cosmeticShop){BuildCosmeticShop();return;}

@@ -36,5 +36,9 @@ public static class CozyAdRules {
  public static int NextDailyDay{get{var s=CampaignProgress.State;string yesterday=DateTime.UtcNow.AddDays(-1).ToString("yyyy-MM-dd");int streak=s.rewardDay==yesterday?s.dailyStreak:0;return streak%DailyCoins.Length+1;}}
  public static int NextDailyCoins=>DailyCoins[NextDailyDay-1];
  public static bool GrantDaily(){if(!CanDaily)return false;var state=CampaignProgress.State;string before=JsonUtility.ToJson(state);int day=NextDailyDay;state.dailyStreak=day;state.rewardDay=DateTime.UtcNow.ToString("yyyy-MM-dd");state.coins+=DailyCoins[day-1];if(day==DailyCoins.Length)state.extraShots++;if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}
+ // Optional video after the free daily claim: extra coins = today's reward x dailyAdBonusMultiplier, once per UTC day.
+ public static bool CanDailyAdBonus{get{var s=CampaignProgress.State;string today=DateTime.UtcNow.ToString("yyyy-MM-dd");return s.rewardDay==today&&s.dailyAdDay!=today;}}
+ public static int DailyAdBonusCoins=>DailyCoins[Mathf.Clamp(CampaignProgress.State.dailyStreak,1,DailyCoins.Length)-1]*Mathf.Max(1,MonetizationConfig.Current.dailyAdBonusMultiplier);
+ public static bool GrantDailyAdBonus(){if(!CanDailyAdBonus)return false;var s=CampaignProgress.State;int coins=DailyAdBonusCoins;s.dailyAdDay=DateTime.UtcNow.ToString("yyyy-MM-dd");s.coins+=coins;if(CampaignProgress.Save())return true;s.dailyAdDay="";s.coins-=coins;return false;}
 }
 }
