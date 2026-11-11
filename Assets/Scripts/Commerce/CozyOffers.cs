@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 namespace CatMerge {
-[Serializable]public class CozyCommerceSettings {public bool testAds=true,enableLiveStore=false;public string rewardedAndroid="ca-app-pub-3940256099942544/5224354917",interstitialAndroid="ca-app-pub-3940256099942544/1033173712",receiptValidationUrl="";public static CozyCommerceSettings Load(){var json=Resources.Load<TextAsset>("Commerce/MonetizationSettings");return json?JsonUtility.FromJson<CozyCommerceSettings>(json.text):new CozyCommerceSettings();}}
+[Serializable]public class CozyCommerceSettings {public bool testAds=true,enableLiveStore=false;public string rewardedAndroid="ca-app-pub-3940256099942544/5224354917",interstitialAndroid="ca-app-pub-3940256099942544/1033173712",receiptValidationUrl="";public static CozyCommerceSettings Load(){var json=Resources.Load<TextAsset>("Commerce/MonetizationSettings");var s=json?JsonUtility.FromJson<CozyCommerceSettings>(json.text):new CozyCommerceSettings();var url=MonetizationConfig.Current.receiptValidationUrl;if(!string.IsNullOrWhiteSpace(url))s.receiptValidationUrl=url;return s;}}
+// Store switch and receipt server for CozyGooglePlayStore. Ad unit IDs here are no longer used: see MonetizationConfig.json.
 public sealed class CozyOffer {
  public string id,title,description;public bool permanent,noAds;public int coins,shots,aim,swap;public string[] cosmetics;
  // bombs: Bomb powerups granted. legacy: still fulfillable and restorable, but hidden from the shop.
