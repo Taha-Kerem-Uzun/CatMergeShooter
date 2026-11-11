@@ -23,16 +23,16 @@ public partial class CozyFrontEnd {
  void BuildShop(){ShopCategories();if(cosmeticShop){BuildCosmeticShop();return;}
  for(int i=0;i<CozyCatalog.Bundles.Length;i++){var b=CozyCatalog.Bundles[i];var root=CozyUI.Rect(hub,"Bundle Card "+i);CozyUI.Place(root,new Rect(30,280+i*245,660,260));var card=Paint(root,"Card Art",i==0?"MiniCard":i==1?"CozyCard":"BigCard",new Rect(0,0,660,260));card.pixelsPerUnitMultiplier=1.5f;
  CozyUI.Text(root,"Bundle Title",b.title,new Rect(35,78,400,44),30,true);
- ShopSlot(root,"Coins",25,b.coins.ToString("N0",CozyLocalization.Culture),"Altın");ShopSlot(root,"ExtraShot",138,"+"+b.shots,"Atış");ShopSlot(root,"AimIcon",250,b.aim.ToString(),"Nişan");if(b.rerolls>0)ShopSlot(root,"SwapIcon",362,b.rerolls.ToString(),"Değişim");
+ ShopSlot(root,"Coins",25,b.coins.ToString("N0",CozyLocalization.Culture),"Altın");ShopSlot(root,"ExtraShot",138,"+"+b.shots,"Atış");ShopSlot(root,"AimIcon",250,b.aim.ToString(),"Sallama");if(b.rerolls>0)ShopSlot(root,"SwapIcon",362,b.rerolls.ToString(),"Değişim");
  var purchase=PaintedButton(root,"","Price",new Rect(485,157,150,70),()=>Purchase(b.id));purchase.name="Purchase";var caption=purchase.GetComponentInChildren<Text>();CozyUI.Place(caption.rectTransform,new Rect(12,0,126,70));caption.fontSize=28;caption.resizeTextForBestFit=true;caption.resizeTextMinSize=18;caption.resizeTextMaxSize=28;caption.horizontalOverflow=HorizontalWrapMode.Wrap;var colors=purchase.colors;colors.disabledColor=Color.white;purchase.colors=colors;purchase.gameObject.AddComponent<CozyCashPriceButton>().Initialize(b.id,()=>purchasePending);
  }
- hubStatus=CozyUI.Text(hub,"Store Status","",new Rect(45,1048,630,32),18);var provider=UnityEngine.Object.FindAnyObjectByType<CozyStoreProvider>();hubStatus.SetLocalized(provider&&provider.Ready?"Satın almadan önce mağaza onayı gösterilir.":"Örnek fiyatlar • Satın alma henüz açık değil");
+ hubStatus=CozyUI.Text(hub,"Store Status","",new Rect(45,1048,630,32),18);var provider=CozyStoreProvider.Current;hubStatus.SetLocalized(provider&&provider.Ready?"Satın almadan önce mağaza onayı gösterilir.":"Örnek fiyatlar • Satın alma henüz açık değil");
  hubStatus.gameObject.AddComponent<CozyStoreStatus>().Initialize(System.Array.ConvertAll(CozyCatalog.Bundles,b=>b.id));
- var state=CampaignProgress.State;CozyUI.Text(hub,"Inventory",$"Çantam: {state.extraShots} Atış · {state.aimHelpers} Nişan · {state.rerolls} Değişim",new Rect(35,1090,650,40),21,true);
+ var state=CampaignProgress.State;CozyUI.Text(hub,"Inventory",$"Çantam: {state.extraShots} Atış · {state.bombs} Bomba · {state.aimHelpers} Sallama · {state.rerolls} Değişim",new Rect(35,1090,650,40),21,true);
  }
  bool purchasePending;
  void Purchase(string id){
-  var store=UnityEngine.Object.FindAnyObjectByType<CozyStoreProvider>();var item=CozyCosmetics.FindProduct(id);
+  var store=CozyStoreProvider.Current;var item=CozyCosmetics.FindProduct(id);
   if(purchasePending||!store||!CozyStorePrices.Get(id,store).CanPurchase||(item!=null&&CozyCosmetics.Owned(item.id)))return;
   purchasePending=true;CloseCosmeticPreview();ShowHub(1);int version=requestVersion;bool completed=false;
   try{store.Purchase(id,message=>{if(completed)return;completed=true;purchasePending=false;if(item!=null&&CozyCosmetics.Owned(item.id))CozyCosmetics.Select(item.kind,item.id);if(this&&hubTab==1&&requestVersion==version){ShowHub(1);hubStatus.SetLocalized(message);}});}

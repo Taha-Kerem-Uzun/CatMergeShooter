@@ -19,6 +19,7 @@ public class CozyGooglePlayStore:CozyStoreProvider {
  public override bool CanPurchaseProduct(string product){var offer=CozyOffers.Find(product);var cosmetic=CozyCosmetics.FindProduct(product);return Ready&&!busy&&controller.GetProductById(product)?.availableToPurchase==true&&!string.IsNullOrWhiteSpace(LocalizedPrice(product))&&!(offer!=null&&CozyOffers.Owned(offer))&&!(cosmetic!=null&&CozyCosmetics.Owned(cosmetic.id));}
  public override void Purchase(string product,Action<string> completed){if(!CanPurchaseProduct(product)){completed?.Invoke("Bu ürün şu anda satın alınamıyor.");return;}busy=true;pending=completed;controller.PurchaseProduct(product);}
  public void Restore(){if(!Ready){Status="Google Play bağlantısı henüz hazır değil.";return;}controller.FetchPurchases();Status="Satın alımlar kontrol ediliyor…";}
+ public override void Restore(Action<string> completed){Restore();completed?.Invoke(Status);}
  void Finish(string message){Status=message;busy=false;var callback=pending;pending=null;callback?.Invoke(message);}
  [Serializable]class VerifyRequest {public string packageName,productId,transactionId,receipt;public bool restore;}
  [Serializable]class VerifyResponse {public bool verified;public string productId,transactionId;}
