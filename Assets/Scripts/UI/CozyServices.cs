@@ -30,34 +30,45 @@ namespace CatMerge {
   public abstract bool Ready{get;}
   public abstract void Fetch(bool friends,Action<CozyRank[],string> complete);
  }
- public enum CozyHelper {ExtraShots,Aim,Swap}
+ // Powerups. Shake reuses the old aim-helper save field so existing "aim" purchases become shakes.
+ public enum CozyHelper {ExtraShots,Bomb,Shake,Swap}
  public static class CozyHelpers {
-  public static int Count(CozyHelper kind){var s=CampaignProgress.State;return kind==CozyHelper.ExtraShots?s.extraShots:kind==CozyHelper.Aim?s.aimHelpers:s.rerolls;}
+  public static readonly CozyHelper[] All={CozyHelper.ExtraShots,CozyHelper.Bomb,CozyHelper.Shake,CozyHelper.Swap};
+  public static string Id(CozyHelper kind)=>kind==CozyHelper.ExtraShots?"extra_shot":kind==CozyHelper.Bomb?"bomb":kind==CozyHelper.Shake?"shake":"swap";
+  public static int Count(CozyHelper kind){var s=CampaignProgress.State;return kind==CozyHelper.ExtraShots?s.extraShots:kind==CozyHelper.Bomb?s.bombs:kind==CozyHelper.Shake?s.aimHelpers:s.rerolls;}
+  public static void Grant(CozyHelper kind,int amount){var s=CampaignProgress.State;if(kind==CozyHelper.ExtraShots)s.extraShots+=amount;else if(kind==CozyHelper.Bomb)s.bombs+=amount;else if(kind==CozyHelper.Shake)s.aimHelpers+=amount;else s.rerolls+=amount;}
+  public static void GrantAll(int amount){foreach(var k in All)Grant(k,amount);}
+  static bool CanAct(GameManager game)=>game&&game.physicsGame&&game.physicsGame.Initialized&&game.State==GameState.ReadyToAim&&!CozySceneTransition.Busy&&!CozyAds.Live.Busy;
+  // Inventory use. Bomb only arms here; the charge is spent when a cat is actually destroyed.
   public static bool Use(GameManager game,CozyHelper kind){
-   if(!game||!game.physicsGame||!game.physicsGame.Initialized||game.State!=GameState.ReadyToAim||CozySceneTransition.Busy||Count(kind)<1)return false;
-   var s=CampaignProgress.State;
-   if(kind==CozyHelper.Aim&&game.physicsGame.aim.HelperUntil>Time.time)return false;
-   if(kind==CozyHelper.ExtraShots)s.extraShots--;else if(kind==CozyHelper.Aim)s.aimHelpers--;else s.rerolls--;
-   if(!CampaignProgress.Save()){if(kind==CozyHelper.ExtraShots)s.extraShots++;else if(kind==CozyHelper.Aim)s.aimHelpers++;else s.rerolls++;return false;}
-   if(kind==CozyHelper.ExtraShots)game.AddHelperShots(1);
-   else if(kind==CozyHelper.Aim)game.physicsGame.aim.HelperUntil=Time.time+30;
-   else{game.launcher.SwapQueue();game.physicsGame.RefreshHelperPreviews();}
-   return true;
+   if(!CanAct(game)||Count(kind)<1)return false;
+   if(kind==CozyHelper.Bomb){if(game.physicsGame.BombArmed)return false;game.physicsGame.ArmBomb("inventory");return true;}
+   Grant(kind,-1);if(!CampaignProgress.Save()){Grant(kind,1);return false;}
+   Apply(game,kind,"inventory");return true;
   }
-  // Soft-currency sink: earned coins can buy one helper of any kind when the bag is empty.
-  // Keeps coins meaningful after every cosmetic is owned and gives paid coin bundles a purpose.
-  public static int CoinPrice(CozyHelper kind)=>kind==CozyHelper.ExtraShots?150:kind==CozyHelper.Aim?90:60;
+  public static void Apply(GameManager game,CozyHelper kind,string source){
+   var pg=game.physicsGame;
+   if(kind==CozyHelper.ExtraShots){game.AddHelperShots(1);AnalyticsService.PowerupUsed(Id(kind),source);}
+   else if(kind==CozyHelper.Swap){game.launcher.SwapQueue();pg.RefreshHelperPreviews();AnalyticsService.PowerupUsed(Id(kind),source);}
+   else if(kind==CozyHelper.Shake)pg.Shake(source);
+   else pg.ArmBomb(source);
+  }
+  // Rewarded path: one ad = one use, capped per game by MonetizationConfig.powerupAdUsesPerGame.
+  public static bool CanUseWithAd(GameManager game,CozyHelper kind)=>CanAct(game)&&game.physicsGame.PowerupAdUses(kind)<MonetizationConfig.Current.powerupAdUsesPerGame&&!(kind==CozyHelper.Bomb&&game.physicsGame.BombArmed)&&CozyAds.Live.IsRewardedReady();
+  public static bool UseWithAd(GameManager game,CozyHelper kind,Action<bool> done){
+   if(!CanUseWithAd(game,kind)){done?.Invoke(false);return false;}
+   return CozyAds.Live.ShowRewarded("powerup_"+Id(kind),()=>{if(!game||game.State!=GameState.ReadyToAim){done?.Invoke(false);return;}game.physicsGame.CountPowerupAd(kind);Apply(game,kind,"ad");done?.Invoke(true);},()=>done?.Invoke(false));
+  }
+  // Soft-currency sink: earned coins buy one powerup when the bag is empty.
+  public static int CoinPrice(CozyHelper kind)=>kind==CozyHelper.ExtraShots?150:kind==CozyHelper.Bomb?120:kind==CozyHelper.Shake?90:60;
   public static bool CanBuyWithCoins(CozyHelper kind)=>Count(kind)<1&&CampaignProgress.State.coins>=CoinPrice(kind);
   public static bool BuyAndUse(GameManager game,CozyHelper kind){
    if(Count(kind)>0)return Use(game,kind);
-   if(!game||!game.physicsGame||!game.physicsGame.Initialized||game.State!=GameState.ReadyToAim||CozySceneTransition.Busy)return false;
-   if(kind==CozyHelper.Aim&&game.physicsGame.aim.HelperUntil>Time.time)return false;
+   if(!CanAct(game)||(kind==CozyHelper.Bomb&&game.physicsGame.BombArmed))return false;
    var s=CampaignProgress.State;int price=CoinPrice(kind);if(s.coins<price)return false;
    s.coins-=price;Grant(kind,1);
    if(Use(game,kind))return true;
    s.coins+=price;Grant(kind,-1);CampaignProgress.Save();return false;
   }
-  static void Grant(CozyHelper kind,int amount){var s=CampaignProgress.State;if(kind==CozyHelper.ExtraShots)s.extraShots+=amount;else if(kind==CozyHelper.Aim)s.aimHelpers+=amount;else s.rerolls+=amount;}
  }
 }
-

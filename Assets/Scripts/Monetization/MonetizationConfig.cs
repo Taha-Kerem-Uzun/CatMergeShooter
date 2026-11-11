@@ -35,6 +35,8 @@ namespace CatMerge {
  public int continueClearCats=6;        // Danger/board-full continue removes this many lowest cats.
  public int continueAdShots=3;          // Out-of-shots continue grants this many shots.
  public int dailyAdBonusMultiplier=1;   // Extra daily reward from a video = base reward x this.
+ public int powerupAdUsesPerGame=1;     // Each powerup type can be unlocked by video this many times per game.
+ public float shakeImpulse=3f;          // Shake powerup push strength (velocity, world units/s).
  // ---- In-app purchases ----
  public bool useMockIapInEditor=true;
  public string productRemoveAds="remove_ads";

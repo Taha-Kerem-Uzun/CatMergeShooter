@@ -23,6 +23,8 @@
   "continueClearCats": 6,
   "continueAdShots": 3,
   "dailyAdBonusMultiplier": 1,
+  "powerupAdUsesPerGame": 1,
+  "shakeImpulse": 3,
   "useMockIapInEditor": true,
   "productRemoveAds": "remove_ads",
   "productStarterPack": "starter_pack",

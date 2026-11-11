@@ -10,11 +10,11 @@ public sealed class CozyOffer {
 }
 public static class CozyOffers {
  public static readonly CozyOffer[] All={
- new CozyOffer("catmerge.starter","HOŞ GELDİN PATİ","1.000 altın · 8 atış · 3 nişan · 3 değişim\nÇilek Balonu + Fincan Patisi",true,1000,8,3,3,false,"bubble_strawberry","figure_teacup"),
+ new CozyOffer("catmerge.starter","HOŞ GELDİN PATİ","1.000 altın · 8 atış · 3 sallama · 3 değişim\nÇilek Balonu + Fincan Patisi",true,1000,8,3,3,false,"bubble_strawberry","figure_teacup"),
  new CozyOffer("catmerge.no_ads","HUZURLU OYUN","Bölüm arası reklamlarını kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true),
  new CozyOffer("catmerge.blossom_set","SAKURA BAHÇESİ","Çiçekli arka plan + Çilek Balonu + Fincan Patisi\n1.200 altın + 5 atış",true,1200,5,0,0,false,"background_blossom","bubble_strawberry","figure_teacup"),
  new CozyOffer("catmerge.moon_set","LUNA'NIN RÜYASI","Ay arka planı + Ay Köpüğü + Bulut Uykusu\n2.000 altın + 8 atış",true,2000,8,0,0,false,"background_moon","bubble_moon","figure_cloud"),
- new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 nişan · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.Items.Select(i=>i.id).ToArray())};
+ new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 sallama · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.Items.Select(i=>i.id).ToArray())};
  public static CozyOffer Find(string product)=>Array.Find(All,o=>o.id==product);
  public static bool Owned(CozyOffer o)=>o!=null&&(o.id=="catmerge.no_ads"?CampaignProgress.State.noAds:Array.IndexOf(CampaignProgress.State.ownedOffers??Array.Empty<string>(),o.id)>=0);
  public static IEnumerable<string> ProductIds=>CozyCatalog.Bundles.Select(b=>b.id).Concat(All.Select(o=>o.id)).Concat(CozyCosmetics.Items.Select(i=>i.ProductId));
