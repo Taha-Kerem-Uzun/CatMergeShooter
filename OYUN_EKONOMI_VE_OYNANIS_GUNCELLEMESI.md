@@ -91,3 +91,18 @@ Teknik notlar:
 - Kayıt dosyasına yeni alanlar eklendi. Eski kayıtlarla uyumlu.
 - Kod: `Progression/CozyDaily.cs` (görev ve Günün Bölümü mantığı), `UI/CozyDailyHub.cs` (Kedi Yolu'ndaki görev ve Günün Bölümü butonları, görev paneli, mağaza işareti).
 - Ekran görüntüleri: `Documentation/VisualRefresh/05-HomeDaily.png` ve `06-DailyQuests.png`. Yakalama betiği ödül alma işlemini de doğruluyor: görev ödülü bir kez veriliyor, ikinci deneme reddediliyor ve altın doğru artıyor.
+
+## Görsel canlılık güncellemesi (11 Kasım 2026)
+
+Önceki görsel düzeltmeler oynarken pek fark edilmiyordu. Bu turda oyuncunun ilk bakışta göreceği değişiklikler yapıldı:
+
+- **Tahta kontrastı:** Kedilerin arkasına yukarıdan aşağıya soluklaşan gül rengi bir panel eklendi. Krem rengi kediler eskiden aynı renkteki oda zemininde kayboluyordu.
+- **Kedi gölgeleri:** Tahtadaki her kedinin altında yumuşak bir gölge var, kediler artık ağırlığı olan nesneler gibi duruyor.
+- **Sıcak vinyet:** Ekran kenarları hafifçe koyulaşıyor, göz tahtanın ortasına odaklanıyor.
+- **Uçuşan yapraklar:** Oyun ekranında kedilerin arkasında, menüde arayüzün üzerinde pembe ve lila yapraklar dönerek süzülüyor. Dokunmayı engellemiyorlar.
+- **Yeni nişan çizgisi:** Düz çizginin yerine ileri doğru akan pembe noktalar var. Atış bir kediye değecekse, kedinin ineceği yerde yarı saydam bir "hayalet" kedi ve parıltı görünüyor.
+- **Sayaç animasyonları:** Puan sayarak artıyor ve hafifçe büyüyor. Atış sayacı her atışta zıplıyor. Hedef çubuğu birden değil, yumuşakça doluyor.
+- **Menü:** OYNA butonu nefes alır gibi büyüyüp küçülüyor, maskot hafifçe aşağı yukarı sallanıyor.
+- **Atışa hazır kedi:** Fırlatma yuvasında hafifçe zıplıyor.
+
+Bu efektler için ek görsel dosyası gerekmiyor; yumuşak daire, nokta, yaprak, vinyet ve panel şekilleri kodla üretiliyor (`UI/CozyAmbience.cs`). Önce/sonra karşılaştırması: `Documentation/VisualRefresh/00-Before-Ready.png` ile `07-Aim.png`, `00-Before-Home.png` ile `05-HomeDaily.png`.
