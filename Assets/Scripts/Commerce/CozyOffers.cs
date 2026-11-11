@@ -6,27 +6,39 @@ namespace CatMerge {
 [Serializable]public class CozyCommerceSettings {public bool testAds=true,enableLiveStore=false;public string rewardedAndroid="ca-app-pub-3940256099942544/5224354917",interstitialAndroid="ca-app-pub-3940256099942544/1033173712",receiptValidationUrl="";public static CozyCommerceSettings Load(){var json=Resources.Load<TextAsset>("Commerce/MonetizationSettings");return json?JsonUtility.FromJson<CozyCommerceSettings>(json.text):new CozyCommerceSettings();}}
 public sealed class CozyOffer {
  public string id,title,description;public bool permanent,noAds;public int coins,shots,aim,swap;public string[] cosmetics;
+ // bombs: Bomb powerups granted. legacy: still fulfillable and restorable, but hidden from the shop.
+ public int bombs;public bool legacy;
  public CozyOffer(string id,string title,string description,bool permanent,int coins,int shots,int aim,int swap,bool noAds,params string[] cosmetics){this.id=id;this.title=title;this.description=description;this.permanent=permanent;this.coins=coins;this.shots=shots;this.aim=aim;this.swap=swap;this.noAds=noAds;this.cosmetics=cosmetics;}
 }
 public static class CozyOffers {
  public static readonly CozyOffer[] All={
- new CozyOffer("catmerge.starter","HOŞ GELDİN PATİ","1.000 altın · 8 atış · 3 sallama · 3 değişim\nÇilek Balonu + Fincan Patisi",true,1000,8,3,3,false,"bubble_strawberry","figure_teacup"),
- new CozyOffer("catmerge.no_ads","HUZURLU OYUN","Bölüm arası reklamlarını kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true),
+ new CozyOffer("catmerge.starter","HOŞ GELDİN PATİ","1.000 altın · 8 atış · 3 sallama · 3 değişim\nÇilek Balonu + Fincan Patisi",true,1000,8,3,3,false,"bubble_strawberry","figure_teacup"){legacy=true},
+ new CozyOffer("catmerge.no_ads","HUZURLU OYUN","Bölüm arası reklamlarını kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true){legacy=true},
  new CozyOffer("catmerge.blossom_set","SAKURA BAHÇESİ","Çiçekli arka plan + Çilek Balonu + Fincan Patisi\n1.200 altın + 5 atış",true,1200,5,0,0,false,"background_blossom","bubble_strawberry","figure_teacup"),
  new CozyOffer("catmerge.moon_set","LUNA'NIN RÜYASI","Ay arka planı + Ay Köpüğü + Bulut Uykusu\n2.000 altın + 8 atış",true,2000,8,0,0,false,"background_moon","bubble_moon","figure_cloud"),
- new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 sallama · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.Items.Select(i=>i.id).ToArray())};
+ new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 sallama · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.Items.Select(i=>i.id).ToArray()),
+ // Hybrid-monetization products; IDs come from MonetizationConfig so they can be changed without code.
+ new CozyOffer(Cfg.productRemoveAds,"REKLAMLARI KALDIR","Bölüm arası reklamları kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true),
+ new CozyOffer(Cfg.productStarterPack,"BAŞLANGIÇ PAKETİ","Reklamsız oyun + her güçlendiriciden "+Cfg.starterPowerupsEach+" adet\n+ özel görünüm",true,0,Cfg.starterPowerupsEach,Cfg.starterPowerupsEach,Cfg.starterPowerupsEach,true,Cfg.starterSkinCosmetic){bombs=Cfg.starterPowerupsEach},
+ new CozyOffer(Cfg.productPowerupSmall,"KÜÇÜK GÜÇ PAKETİ","Her güçlendiriciden "+Cfg.powerupSmallEach+" adet\nAtış · Bomba · Sallama · Değiştir",false,0,Cfg.powerupSmallEach,Cfg.powerupSmallEach,Cfg.powerupSmallEach,false){bombs=Cfg.powerupSmallEach},
+ new CozyOffer(Cfg.productPowerupLarge,"BÜYÜK GÜÇ PAKETİ","Her güçlendiriciden "+Cfg.powerupLargeEach+" adet\nAtış · Bomba · Sallama · Değiştir",false,0,Cfg.powerupLargeEach,Cfg.powerupLargeEach,Cfg.powerupLargeEach,false){bombs=Cfg.powerupLargeEach}};
+ static MonetizationConfig Cfg=>MonetizationConfig.Current;
+ public static IEnumerable<CozyOffer> ShopOffers=>All.Where(o=>!o.legacy);
  public static CozyOffer Find(string product)=>Array.Find(All,o=>o.id==product);
- public static bool Owned(CozyOffer o)=>o!=null&&(o.id=="catmerge.no_ads"?CampaignProgress.State.noAds:Array.IndexOf(CampaignProgress.State.ownedOffers??Array.Empty<string>(),o.id)>=0);
+ public static bool Owned(CozyOffer o)=>o!=null&&o.permanent&&(o.id=="catmerge.no_ads"||o.id==Cfg.productRemoveAds?CampaignProgress.State.noAds:Array.IndexOf(CampaignProgress.State.ownedOffers??Array.Empty<string>(),o.id)>=0);
  public static IEnumerable<string> ProductIds=>CozyCatalog.Bundles.Select(b=>b.id).Concat(All.Select(o=>o.id)).Concat(CozyCosmetics.Items.Select(i=>i.ProductId));
  public static bool Fulfill(string product,string transaction,bool restore=false){
   if(string.IsNullOrWhiteSpace(transaction))return false;var state=CampaignProgress.State;
   if(Array.IndexOf(state.fulfilledOrders??Array.Empty<string>(),transaction)>=0)return true;
   var offer=Find(product);if(offer==null){if(restore&&Array.Exists(CozyCatalog.Bundles,b=>b.id==product))return true;return CozyCatalog.FulfillVerifiedOrder(product,transaction);}
   string before=JsonUtility.ToJson(state);var orders=new List<string>(state.fulfilledOrders??Array.Empty<string>());orders.Add(transaction);state.fulfilledOrders=orders.ToArray();
-  if(!Owned(offer)){var owned=new List<string>(state.ownedOffers??Array.Empty<string>());owned.Add(product);state.ownedOffers=owned.ToArray();if(!restore){state.coins+=offer.coins;state.extraShots+=offer.shots;state.aimHelpers+=offer.aim;state.rerolls+=offer.swap;}}
+  // Consumables grant every verified order; permanent offers grant contents once and are restorable.
+  if(!offer.permanent){if(!restore)Grant(state,offer);}
+  else if(!Owned(offer)){var owned=new List<string>(state.ownedOffers??Array.Empty<string>());owned.Add(product);state.ownedOffers=owned.ToArray();if(!restore)Grant(state,offer);}
   if(offer.noAds)state.noAds=true;var cosmetics=new HashSet<string>(state.ownedCosmetics??Array.Empty<string>());foreach(string id in offer.cosmetics)cosmetics.Add(id);state.ownedCosmetics=cosmetics.ToArray();
-  if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;
+  if(CampaignProgress.Save()){if(!restore)AnalyticsService.IapPurchase(product);return true;}JsonUtility.FromJsonOverwrite(before,state);return false;
  }
+ static void Grant(CampaignSave state,CozyOffer offer){state.coins+=offer.coins;state.extraShots+=offer.shots;state.aimHelpers+=offer.aim;state.rerolls+=offer.swap;state.bombs+=offer.bombs;}
 }
 public static class CozyAdRules {
  public static bool Grant(string token,int coins){var state=CampaignProgress.State;if(string.IsNullOrEmpty(token)||Array.IndexOf(state.rewardedReceipts??Array.Empty<string>(),token)>=0)return false;string before=JsonUtility.ToJson(state);var tokens=new List<string>(state.rewardedReceipts??Array.Empty<string>());tokens.Add(token);if(tokens.Count>256)tokens.RemoveAt(0);state.rewardedReceipts=tokens.ToArray();state.coins+=Mathf.Max(0,coins);if(CampaignProgress.Save())return true;JsonUtility.FromJsonOverwrite(before,state);return false;}

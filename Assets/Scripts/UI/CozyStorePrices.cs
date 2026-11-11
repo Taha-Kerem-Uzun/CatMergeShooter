@@ -36,7 +36,7 @@ public static class CozyStorePrices {
   return new CozyPriceQuote((market.amounts[index]/divisor).ToString("C",culture),market.currency,CozyPriceSource.Preview);
  }
  public static CozyPriceQuote Get(string product,CozyStoreProvider store=null){
-  if(!store)store=UnityEngine.Object.FindAnyObjectByType<CozyStoreProvider>();
+  if(!store)store=CozyStoreProvider.Current;
   if(store&&store.Ready){
    string price=store.LocalizedPrice(product);
    // An initialized store may still be missing this product. Never substitute

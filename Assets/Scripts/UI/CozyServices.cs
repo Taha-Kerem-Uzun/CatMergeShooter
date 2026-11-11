@@ -13,17 +13,22 @@ namespace CatMerge {
    var bundle=Array.Find(Bundles,b=>b.id==product);if(bundle==null)return CozyCosmetics.FulfillVerifiedOrder(product,transaction);if(string.IsNullOrWhiteSpace(transaction))return false;
    var s=CampaignProgress.State;if(Array.IndexOf(s.fulfilledOrders,transaction)>=0)return false;
    int n=s.fulfilledOrders.Length;Array.Resize(ref s.fulfilledOrders,n+1);s.fulfilledOrders[n]=transaction;
-   s.coins+=bundle.coins;s.extraShots+=bundle.shots;s.aimHelpers+=bundle.aim;s.rerolls+=bundle.rerolls;if(CampaignProgress.Save())return true;
+   s.coins+=bundle.coins;s.extraShots+=bundle.shots;s.aimHelpers+=bundle.aim;s.rerolls+=bundle.rerolls;if(CampaignProgress.Save()){AnalyticsService.IapPurchase(product);return true;}
    s.coins-=bundle.coins;s.extraShots-=bundle.shots;s.aimHelpers-=bundle.aim;s.rerolls-=bundle.rerolls;Array.Resize(ref s.fulfilledOrders,n);return false;
   }
  }
  // Supply an Android/iOS store adapter with verified receipts and localized prices.
  // No Editor fake purchase or client-side unverified grants.
- public abstract class CozyStoreProvider:MonoBehaviour {
+ // IAP abstraction. Implementations: CozyGooglePlayStore (Unity IAP, receipt-verified) and MockStoreProvider (Editor).
+ public interface IIAPService {bool Ready{get;}string LocalizedPrice(string product);bool CanPurchaseProduct(string product);void Purchase(string product,Action<string> completed);void Restore(Action<string> completed);}
+ public abstract class CozyStoreProvider:MonoBehaviour,IIAPService {
+  // Real providers win over the Editor mock (tests and production adapters can register their own).
+  public static CozyStoreProvider Current{get{CozyStoreProvider fallback=null;foreach(var p in FindObjectsByType<CozyStoreProvider>(FindObjectsSortMode.None)){if(!(p is MockStoreProvider))return p;fallback=p;}return fallback;}}
   public abstract bool Ready{get;}public abstract string LocalizedPrice(string product);
   // A product can be unavailable even after the store has initialized.
   public virtual bool CanPurchaseProduct(string product)=>Ready&&!string.IsNullOrWhiteSpace(LocalizedPrice(product));
   public abstract void Purchase(string product,Action<string> completed);
+  public abstract void Restore(Action<string> completed);
  }
  [Serializable]public class CozyRank {public int rank,score;public string name;public bool isSelf;}
  public abstract class CozyLeaderboardProvider:MonoBehaviour {
