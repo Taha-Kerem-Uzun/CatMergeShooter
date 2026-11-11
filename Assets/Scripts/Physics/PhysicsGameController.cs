@@ -11,17 +11,26 @@ public class PhysicsGameController:MonoBehaviour {
  public int PressureThreshold => Insertion.MissesUntilRow;
  public int HighestCatLevel {get;private set;}
  // "Last chance" continue: when shots run out the board is held instead of failing at once.
- // Soft-currency price escalates per use; one optional rewarded video per attempt.
- public const int MaxContinues=2,CoinContinueShots=5,VideoContinueShots=3;
- public int ContinuesUsed {get;private set;}public bool ContinueVideoUsed {get;private set;}
+ // Continue offer for every loss reason. Out of shots: add shots. Danger line / board full: clear the
+ // lowest cats. Rewarded video: config.continueAdUsesPerGame per attempt. Coins: escalating price.
+ public const int MaxContinues=2,CoinContinueShots=5;
+ public static int VideoContinueShots=>MonetizationConfig.Current.continueAdShots;
+ public int ContinuesUsed {get;private set;}public int AdContinuesUsed {get;private set;}
+ public bool ContinueVideoUsed=>AdContinuesUsed>=MonetizationConfig.Current.continueAdUsesPerGame;
  public int ContinueCoinPrice=>300*(ContinuesUsed+1);
  public bool CanContinue=>ContinuesUsed<MaxContinues;
+ public string LastChanceReason {get;private set;}="OutOfShots";
+ public bool LastChanceClearsCats=>LastChanceReason!="OutOfShots";
  System.Action lastChanceResume;
- void OfferLastChance(System.Action resume){if(!CanContinue){Complete(false,"OutOfShots");return;}game.input.CancelGesture();lastChanceResume=resume;game.SetPhysicsState(GameState.LastChance);}
- public bool ContinueWithCoins(){if(game.State!=GameState.LastChance||!CanContinue)return false;var s=CampaignProgress.State;int price=ContinueCoinPrice;if(s.coins<price)return false;s.coins-=price;if(!CampaignProgress.Save()){s.coins+=price;return false;}ResumeAfterContinue(CoinContinueShots);return true;}
- public bool ContinueWithVideo(){if(game.State!=GameState.LastChance||!CanContinue||ContinueVideoUsed)return false;ContinueVideoUsed=true;ResumeAfterContinue(VideoContinueShots);return true;}
- public void DeclineContinue(){if(game.State!=GameState.LastChance)return;lastChanceResume=null;Complete(false,"OutOfShots");}
- void ResumeAfterContinue(int shots){ContinuesUsed++;game.AddHelperShots(shots);var resume=lastChanceResume;lastChanceResume=null;comboFeedback.Charged(game.launcher.origin);resume?.Invoke();}
+ void OfferLastChance(System.Action resume,string reason="OutOfShots"){LastChanceReason=reason;if(!CanContinue){Complete(false,reason);return;}game.input.CancelGesture();lastChanceResume=resume;game.SetPhysicsState(GameState.LastChance);}
+ public bool ContinueWithCoins(){if(game.State!=GameState.LastChance||!CanContinue)return false;var s=CampaignProgress.State;int price=ContinueCoinPrice;if(s.coins<price)return false;s.coins-=price;if(!CampaignProgress.Save()){s.coins+=price;return false;}ResumeAfterContinue(CoinContinueShots,"coins");return true;}
+ public bool ContinueWithVideo(){if(game.State!=GameState.LastChance||!CanContinue||ContinueVideoUsed)return false;AdContinuesUsed++;ResumeAfterContinue(VideoContinueShots,"ad");return true;}
+ public void DeclineContinue(){if(game.State!=GameState.LastChance)return;lastChanceResume=null;Complete(false,LastChanceReason);}
+ void ResumeAfterContinue(int shots,string source){ContinuesUsed++;AnalyticsService.ContinueUsed(source,LastChanceReason);if(LastChanceClearsCats)ClearLowestCats(MonetizationConfig.Current.continueClearCats);else game.AddHelperShots(shots);var resume=lastChanceResume;lastChanceResume=null;comboFeedback.Charged(game.launcher.origin);resume?.Invoke();}
+ // Removes the N lowest settled board cats (closest to the danger line) with a soft pop.
+ public int ClearLowestCats(int count){var lowest=World.Cats.FindAll(c=>c&&c.Role==PhysicsCatRole.BoardActive&&!c.merging);lowest.Sort((a,b)=>a.Body.position.y.CompareTo(b.Body.position.y));int removed=0;foreach(var c in lowest){if(removed>=count)break;comboFeedback.Contact(c.Body.position,6);World.Despawn(c);removed++;}World.ResetDangerConfirmation();return removed;}
+ // After clearing, let the board settle again and re-run the normal end-of-turn checks.
+ void ResettleAfterClear(){quietTime=0;game.SetPhysicsState(GameState.ResolvingPhysics);}
  public bool TryBrush(PhysicsCat chosen){if(!Initialized||BrushUsed||game.State!=GameState.ReadyToAim||!chosen||chosen.World!=World||chosen.Role!=PhysicsCatRole.BoardActive)return false;comboFeedback.Contact(chosen.Body.position,6);World.Despawn(chosen);BrushUsed=true;BrushArmed=false;return true;}
  public void ToggleTurbo(){
   if(TurboAvailable && game.State == GameState.ReadyToAim) TurboArmed = !TurboArmed;
@@ -40,12 +49,12 @@ public class PhysicsGameController:MonoBehaviour {
  if(!pressureApplied){pressureApplied=true;if(World.MergeCount==0&&Insertion.Enabled){Pressure++;if(Pressure>=PressureThreshold){Pressure=0;if(Insertion.Begin()){comboFeedback.PressureWarning();quietTime=0;return;}}}}
  // The complete chain and any miss insertion settle before win/fail evaluation.
  game.SetPhysicsState(GameState.CheckingGoal);
- if(World.Danger()){if(World.ConfirmDanger(Time.fixedDeltaTime))Complete(false,"SETTLED_BOARD_CROSSED_DANGER_LINE");return;}
+ if(World.Danger()){if(World.ConfirmDanger(Time.fixedDeltaTime))OfferLastChance(ResettleAfterClear,"SETTLED_BOARD_CROSSED_DANGER_LINE");return;}
  World.ConfirmDanger(Time.fixedDeltaTime);
  if(ObjectiveSatisfied){
  if(game.levels.StageIndex+1<game.levels.StageCount){bool stageMerged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>AdvanceToNextStage(stageMerged));return;}AdvanceToNextStage(stageMerged);return;}
  Complete(true);return;}
- if(World.Cats.Count>=World.config.maximumCats){Complete(false,"BoardFull");return;}bool merged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>NextTurn(merged));return;}NextTurn(merged);
+ if(World.Cats.Count>=World.config.maximumCats){OfferLastChance(ResettleAfterClear,"BoardFull");return;}bool merged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>NextTurn(merged));return;}NextTurn(merged);
  }
  void AdvanceToNextStage(bool merged){if(PawStreak.Resolve(merged))TurboAvailable=true;game.levels.AdvanceStage(game.score.Score);World.ResetPuzzle(game.levels.Current);Insertion=new PressureInsertion(World,game.levels.Current);Pressure=0;quietTime=0;game.launcher.Configure(game.levels.Current);game.launcher.ResetQueue();Previews();foreach(var row in game.GetComponentsInChildren<CozyGoalRow>(true))row.Rebuild();StageNoticeUntil=Time.unscaledTime+1.8f;stageReadyAt=Time.time+.5f;comboFeedback.Charged(game.launcher.origin);game.SetPhysicsState(GameState.ResolvingPhysics);}
  void NextTurn(bool merged){World.EndTurn();if(PawStreak.Resolve(merged)){TurboAvailable=true;comboFeedback.Charged(game.launcher.origin);}game.launcher.Advance();Previews();game.SetPhysicsState(GameState.ReadyToAim);}
