@@ -30,7 +30,7 @@ public class CozyHelperHUD:MonoBehaviour {
   bool ready=visible&&game.State==GameState.ReadyToAim&&!waitingForAd;
   for(int i=0;i<4;i++){var kind=CozyHelpers.All[i];int count=CozyHelpers.Count(kind);bool armed=kind==CozyHelper.Bomb&&physics.BombArmed;bool ad=count<1&&CozyHelpers.CanUseWithAd(game,kind);bool coins=count<1&&!ad&&CozyHelpers.CanBuyWithCoins(kind);
    labels[i].SetLocalized(armed?"BOMBA\nHAZIR":count>0?Names[i]+"\n×"+count:ad?Names[i]+"\nREKLAM":Names[i]+"\n"+CozyHelpers.CoinPrice(kind)+" altın");
-   buttons[i].interactable=ready&&(armed||count>0||ad||coins);buttons[i].transform.localScale=Vector3.one*(armed?1f+.06f*Mathf.Sin(Time.unscaledTime*8f):1f);
+   buttons[i].gameObject.SetActive(!CozyTournament.Active);buttons[i].interactable=ready&&(armed||count>0||ad||coins);buttons[i].transform.localScale=Vector3.one*(armed?1f+.06f*Mathf.Sin(Time.unscaledTime*8f):1f);
    if(ad&&ready&&!offered[i]){offered[i]=true;CozyAds.Live.Offer("powerup_"+CozyHelpers.Id(kind));}}}
  void OnDestroy(){if(canvas)Destroy(canvas.gameObject);}
 }

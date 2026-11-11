@@ -34,5 +34,10 @@
   "starterSkinCosmetic": "bubble_strawberry",
   "powerupSmallEach": 3,
   "powerupLargeEach": 10,
-  "receiptValidationUrl": ""
+  "receiptValidationUrl": "",
+  "tournamentEnabled": true,
+  "tournamentUnlockLevel": 8,
+  "tournamentFreeAttemptsPerDay": 3,
+  "tournamentAdAttemptsPerDay": 2,
+  "tournamentServerUrl": ""
 }

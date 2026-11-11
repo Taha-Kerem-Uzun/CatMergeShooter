@@ -25,7 +25,7 @@ public class PhysicsGameController:MonoBehaviour {
  public int ContinuesUsed {get;private set;}public int AdContinuesUsed {get;private set;}
  public bool ContinueVideoUsed=>AdContinuesUsed>=MonetizationConfig.Current.continueAdUsesPerGame;
  public int ContinueCoinPrice=>300*(ContinuesUsed+1);
- public bool CanContinue=>ContinuesUsed<MaxContinues;
+ public bool CanContinue=>!CozyTournament.Active&&ContinuesUsed<MaxContinues;
  public string LastChanceReason {get;private set;}="OutOfShots";
  public bool LastChanceClearsCats=>LastChanceReason!="OutOfShots";
  System.Action lastChanceResume;
