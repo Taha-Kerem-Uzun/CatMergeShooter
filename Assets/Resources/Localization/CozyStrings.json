@@ -4134,7 +4134,7 @@
     {
       "source": "COMBO x{0}!",
       "values": [
-        "COMBO x{0}!",
+        "KOMBO x{0}!",
         "COMBO x{0}!",
         "连击x{0}！",
         "¡COMBO x{0}!",
@@ -4185,7 +4185,7 @@
     {
       "source": "GREAT COMBO x{0}!",
       "values": [
-        "GREAT COMBO x{0}!",
+        "SÜPER KOMBO x{0}!",
         "GREAT COMBO x{0}!",
         "精彩连击x{0}！",
         "¡GRAN COMBO x{0}!",
@@ -4236,7 +4236,7 @@
     {
       "source": "AMAZING x{0}!",
       "values": [
-        "AMAZING x{0}!",
+        "MUHTEŞEM x{0}!",
         "AMAZING x{0}!",
         "太厉害了x{0}！",
         "¡INCREÍBLE x{0}!",
@@ -4287,7 +4287,7 @@
     {
       "source": "BIG COMBO x{0}!",
       "values": [
-        "BIG COMBO x{0}!",
+        "DEV KOMBO x{0}!",
         "BIG COMBO x{0}!",
         "超大连击x{0}！",
         "¡MEGACOMBO x{0}!",

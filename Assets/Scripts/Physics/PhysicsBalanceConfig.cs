@@ -14,6 +14,8 @@ public class PhysicsBalanceConfig:ScriptableObject {
  public GameObject comboTextPrefab,mergeSparklePrefab,comboFireworkPrefab,bigComboBurstPrefab;
  [Header("Combo rewards") ]public float[] comboScoreMultipliers={1,1.5f,2,2.5f,3};public int comboVfxThreshold=2,fireworkComboThreshold=4;public float comboShakeStrength=.025f,comboShakeDuration=.14f;public string[] comboLabels={"COMBO", "GREAT COMBO", "AMAZING", "BIG COMBO"};
  [Header("Pacing targets: 1 / 2-5 / 6-10 / 11-30 / 31+") ]public int[] minimumActionsByLevelRange={1,3,5,6,6};
+ // Hard cap on cats in play. Kept above maximumCats so the visible danger line, not a hidden counter, ends most runs.
+ public int BoardCapacity=>maximumCats+12;
  public int PressureCount(int number)=>number<=30?earlyPressureSpawnCount:number<=120?4:number<=220?midPressureSpawnCount:latePressureSpawnCount;
  public float ComboMultiplier(int combo)=>comboScoreMultipliers[Mathf.Clamp(combo-1,0,comboScoreMultipliers.Length-1)];
  public float Mass(int level)=>masses[Mathf.Clamp(level-1,0,masses.Length-1)];
