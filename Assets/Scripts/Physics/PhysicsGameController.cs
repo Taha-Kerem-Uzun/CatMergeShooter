@@ -61,7 +61,7 @@ public class PhysicsGameController:MonoBehaviour {
  if(game.levels.StageIndex+1<game.levels.StageCount){bool stageMerged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>AdvanceToNextStage(stageMerged));return;}AdvanceToNextStage(stageMerged);return;}
  Complete(true);return;}
  if(shakeTurn){shakeTurn=false;World.EndTurn();game.SetPhysicsState(GameState.ReadyToAim);return;}
- if(World.Cats.Count>=World.config.maximumCats){OfferLastChance(ResettleAfterClear,"BoardFull");return;}bool merged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>NextTurn(merged));return;}NextTurn(merged);
+ if(World.Cats.Count>=World.config.BoardCapacity){OfferLastChance(ResettleAfterClear,"BoardFull");return;}bool merged=World.MergeCount>0;if(game.Shots<=0&&!game.infiniteShots){OfferLastChance(()=>NextTurn(merged));return;}NextTurn(merged);
  }
  void AdvanceToNextStage(bool merged){if(PawStreak.Resolve(merged))TurboAvailable=true;game.levels.AdvanceStage(game.score.Score);World.ResetPuzzle(game.levels.Current);Insertion=new PressureInsertion(World,game.levels.Current);Pressure=0;quietTime=0;game.launcher.Configure(game.levels.Current);game.launcher.ResetQueue();Previews();foreach(var row in game.GetComponentsInChildren<CozyGoalRow>(true))row.Rebuild();StageNoticeUntil=Time.unscaledTime+1.8f;stageReadyAt=Time.time+.5f;comboFeedback.Charged(game.launcher.origin);game.SetPhysicsState(GameState.ResolvingPhysics);}
  void NextTurn(bool merged){World.EndTurn();if(PawStreak.Resolve(merged)){TurboAvailable=true;comboFeedback.Charged(game.launcher.origin);}game.launcher.Advance();Previews();game.SetPhysicsState(GameState.ReadyToAim);}
