@@ -15,8 +15,10 @@ public class CozyPlayStage:MonoBehaviour {
    glints[i]=Nest("Pastel light",sparkle,new Vector2(x,5.5f-i/2*2.5f),i%3==0?.34f:.23f);
   }
  }
+ // The launcher nest dips and springs back on every shot.
+ float recoilAt=-1;Vector3 nestScale;public void Recoil(){if(!LaunchNest)return;if(recoilAt<0)nestScale=LaunchNest.transform.localScale;recoilAt=Time.time;}
  void Update(){
-  UpdateDangerLine();
+  UpdateDangerLine();if(recoilAt>=0&&LaunchNest){float p=(Time.time-recoilAt)/.42f;if(p>=1){LaunchNest.transform.localScale=nestScale;recoilAt=-1;}else{float k=Mathf.Exp(-5f*p)*Mathf.Sin(p*Mathf.PI*3.2f);LaunchNest.transform.localScale=Vector3.Scale(nestScale,new Vector3(1+.14f*k,1-.18f*k,1));}}
   for(int i=0;i<glints.Length;i++)if(glints[i]){
    float pulse=.5f+.5f*Mathf.Sin(Time.time*1.8f+i*2.2f);
    glints[i].color=new Color(1,.95f,.81f,.18f+pulse*.70f);

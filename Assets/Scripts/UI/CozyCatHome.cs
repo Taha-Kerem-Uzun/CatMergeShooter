@@ -4,12 +4,12 @@ using UnityEngine.UI;
 namespace CatMerge {
 public static class CozyCatHome {
  public static bool Discovered(int rank)=>rank==1||(CampaignProgress.State.discoveredCats&(1<<(rank-1)))!=0;
- public static void Discover(int rank){int bit=1<<(rank-1);if((CampaignProgress.State.discoveredCats&bit)!=0)return;CampaignProgress.State.discoveredCats|=bit;CampaignProgress.Save();}
+ public static bool Discover(int rank){int bit=1<<(rank-1);if((CampaignProgress.State.discoveredCats&bit)!=0)return false;CampaignProgress.State.discoveredCats|=bit;CampaignProgress.Save();return true;}
  public static bool Buy(int index,int cost){var state=CampaignProgress.State;int bit=1<<index;if((state.roomFurniture&bit)!=0)return true;if(state.coins<cost)return false;state.coins-=cost;state.roomFurniture|=bit;if(CampaignProgress.Save())return true;state.coins+=cost;state.roomFurniture&=~bit;return false;}
 }
 public partial class CozyFrontEnd {
  Button catHomeLauncher;int roomCat=1;RectTransform catHome;bool homeRoom;Text homeMessage;
- static readonly string[] CatNames={"Pamuk","Şeftali","Lavanta","Nane","Lokum","Kral Tombik","Sakura","Luna"};
+ public static readonly string[] CatNames={"Pamuk","Şeftali","Lavanta","Nane","Lokum","Kral Tombik","Sakura","Luna"};
  static readonly string[] CatTraits={"Uykucu • Minderleri sahiplenir.","Meraklı • Her kutuya sığacağını sanır.","Hayalperest • Güneş lekelerini kovalar.","Sakin • Saksılarla sohbet eder.","Sevecen • Herkese kafa sürter.","Gururlu • Mama saatini asla kaçırmaz.","Neşeli • Çiçekleri koklayıp hapşırır.","Hayalci • Yıldızları sayarken uyur."};
  void BuildCatHome(){
   catHomeLauncher=PaintedButton(design,"ALBÜM / ODA","Tab",new Rect(34,213,205,48),()=>OpenCatHome(false));
