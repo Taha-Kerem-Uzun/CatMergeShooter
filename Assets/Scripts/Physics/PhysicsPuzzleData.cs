@@ -11,5 +11,5 @@ public enum PhysicsPuzzleTemplate {DirectMerge,PushMerge,BankShot,GapShot,Domino
  public PhysicsSolutionCertificate certificate=new PhysicsSolutionCertificate();
 }
 [Serializable]public class PhysicsSolutionCertificate {public int version=1;public bool verified;public string fingerprint;public Vector2[] directions=Array.Empty<Vector2>();public int shotsUsed,score,highestCombo;}
-public struct PhysicsMergeEvent {public CatData source,result;public Vector2 position;public int count,combo,turnId;}
+public struct PhysicsMergeEvent {public CatData source,result;public Vector2 position;public int count,combo,turnId;public Transform born;}
 }

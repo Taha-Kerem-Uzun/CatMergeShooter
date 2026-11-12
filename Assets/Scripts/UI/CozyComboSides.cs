@@ -6,8 +6,15 @@ public class CozyComboSides:MonoBehaviour {
  readonly Piece[] pieces=new Piece[Capacity];readonly System.Random random=new System.Random(72491);Canvas canvas;RectTransform safe,design;GameManager game;Sprite sparkle,paw,heart;int cursor,lastFamily=-1;public int LastFamily{get;private set;}
  public int LastCount{get;private set;}public int LastCombo{get;private set;}public float LastSize{get;private set;}public float LastLifetime{get;private set;}public int CapacityCount=>Capacity;public int ActiveCount{get{int n=0;foreach(var p in pieces)if(p!=null&&p.image.enabled)n++;return n;}}
  static readonly Color[] Colors={new Color(1,.65f,.77f,.9f),new Color(.75f,.66f,.98f,.9f),new Color(1,.83f,.48f,.9f),new Color(.64f,.87f,.73f,.9f),new Color(1,.86f,.74f,.9f)};
- public void Initialize(GameManager owner){game=owner;heart=CreatePlainHeart();sparkle=CozyPlayArt.Live.Get("Sparkle");paw=CozyHubArt.Live.Get("NavPaw");canvas=CozyUI.Canvas(transform,"Cozy Side Combo Effects",130);safe=CozyUI.Rect(canvas.transform,"Effects Safe Area");CozyUI.Stretch(safe);design=CozyUI.Rect(safe,"Effects Design");design.anchorMin=design.anchorMax=Vector2.one*.5f;design.sizeDelta=new Vector2(720,1280);for(int i=0;i<Capacity;i++){var im=CozyUI.Image(design,"Pastel Side Spark "+i,i%4==0?paw:sparkle,new Rect(0,0,20,20));im.enabled=false;pieces[i]=new Piece{image=im};}Fit();}
+ public void Initialize(GameManager owner){game=owner;heart=CreatePlainHeart();sparkle=CozyPlayArt.Live.Get("Sparkle");paw=CreatePlainPaw();canvas=CozyUI.Canvas(transform,"Cozy Side Combo Effects",130);safe=CozyUI.Rect(canvas.transform,"Effects Safe Area");CozyUI.Stretch(safe);design=CozyUI.Rect(safe,"Effects Design");design.anchorMin=design.anchorMax=Vector2.one*.5f;design.sizeDelta=new Vector2(720,1280);for(int i=0;i<Capacity;i++){var im=CozyUI.Image(design,"Pastel Side Spark "+i,i%4==0?paw:sparkle,new Rect(0,0,20,20));im.enabled=false;pieces[i]=new Piece{image=im};}Fit();}
  // A plain antialiased silhouette, with transparent pixels outside the heart.
+ // White paw silhouette (pad + four toes) so pastel tints stay clean instead of muddying a brown icon.
+ static Sprite CreatePlainPaw(){
+  const int size=64,samples=4;var texture=new Texture2D(size,size,TextureFormat.RGBA32,false);texture.name="Plain transparent paw";texture.wrapMode=TextureWrapMode.Clamp;texture.filterMode=FilterMode.Bilinear;
+  Vector3[] blobs={new Vector3(0,-.22f,.36f),new Vector3(-.42f,.2f,.15f),new Vector3(-.15f,.42f,.15f),new Vector3(.15f,.42f,.15f),new Vector3(.42f,.2f,.15f)};
+  for(int y=0;y<size;y++)for(int x=0;x<size;x++){int inside=0;for(int sy=0;sy<samples;sy++)for(int sx=0;sx<samples;sx++){float px=((x+(sx+.5f)/samples)/size-.5f)*2,py=((y+(sy+.5f)/samples)/size-.5f)*2;bool hit=false;for(int b=0;b<blobs.Length&&!hit;b++){float dx=px-blobs[b].x,dy=(py-blobs[b].y)*(b==0?1.25f:.95f);hit=dx*dx+dy*dy<=blobs[b].z;}if(hit)inside++;}texture.SetPixel(x,y,new Color(1,1,1,inside/(float)(samples*samples)));}
+  texture.Apply();var sprite=Sprite.Create(texture,new Rect(0,0,size,size),Vector2.one*.5f,64);sprite.name=texture.name;return sprite;
+ }
  static Sprite CreatePlainHeart(){
   const int size=64,samples=4;var texture=new Texture2D(size,size,TextureFormat.RGBA32,false);texture.name="Plain transparent floating heart";texture.wrapMode=TextureWrapMode.Clamp;texture.filterMode=FilterMode.Bilinear;
   for(int y=0;y<size;y++)for(int x=0;x<size;x++){int inside=0;for(int sy=0;sy<samples;sy++)for(int sx=0;sx<samples;sx++){float px=((x+(sx+.5f)/samples)/size-.5f)*2.7f,py=((y+(sy+.5f)/samples)/size-.47f)*2.7f;float a=px*px+py*py-1; if(a*a*a-px*px*py*py*py<=0)inside++;}texture.SetPixel(x,y,new Color(1,1,1,inside/(float)(samples*samples)));}
@@ -15,6 +22,10 @@ public class CozyComboSides:MonoBehaviour {
  }
  float Range(float min,float max)=>Mathf.Lerp(min,max,(float)random.NextDouble());
  public void Play(int combo){PlayAt(combo,Vector2.zero);}
+ // Every merge sends a few golden motes in an arc to the score counter, so points visibly travel to where they are counted.
+ public void Collect(Vector2 world,int count){if(!canvas||!Camera.main)return;Fit();Vector2 local;RectTransformUtility.ScreenPointToLocalPointInRectangle(design,Camera.main.WorldToScreenPoint(world),null,out local);Vector2 center=local+new Vector2(360,-640);center.x=Mathf.Clamp(center.x,40,680);center.y=Mathf.Clamp(center.y,-1180,-120);
+  for(int i=0;i<count;i++){var p=pieces[cursor++%Mathf.Min(Capacity,CozyEffectBudget.OverlayLimit)];p.motion=0;p.image.sprite=sparkle;p.age=-.08f-i*.045f;p.life=Range(.7f,.9f);p.phase=Range(0,Mathf.PI*2);p.size=Range(22,34);p.spin=Range(-200,200);p.color=i%2==0?new Color(1,.86f,.42f,.95f):new Color(1,.95f,.75f,.95f);p.start=center+new Vector2(Range(-30,30),Range(-30,30));p.target=new Vector2(357,-58);p.velocity=Vector2.zero;p.image.enabled=true;CozyUI.Place(p.image.rectTransform,new Rect(p.start.x-p.size*.5f,-p.start.y-p.size*.5f,p.size,p.size));p.image.color=Color.clear;}
+ }
  public void PlayAt(int combo,Vector2 world){
   if(!canvas||combo<1)return;
   Fit();int family=random.Next(5);if(family==lastFamily)family=(family+1+random.Next(4))%5;lastFamily=LastFamily=family;
@@ -41,7 +52,7 @@ public class CozyComboSides:MonoBehaviour {
  else if(p.motion==3)pos+=new Vector2(Mathf.Sin(p.age*4+p.phase)*30,0);
  else pos+=new Vector2(0,-85*p.age*p.age);
  r.anchoredPosition=pos;r.localRotation=Quaternion.Euler(0,0,p.spin*p.age);r.localScale=Vector3.one*(.85f+.25f*Mathf.Sin(t*Mathf.PI));var color=p.color;color.a*=Mathf.Min(1,t*10)*Mathf.Pow(1-t,.8f);p.image.color=color;}}
- void OnDestroy(){if(heart){Destroy(heart.texture);Destroy(heart);}if(canvas)Destroy(canvas.gameObject);}
+ void OnDestroy(){if(heart){Destroy(heart.texture);Destroy(heart);}if(paw){Destroy(paw.texture);Destroy(paw);}if(canvas)Destroy(canvas.gameObject);}
 }
 }
 

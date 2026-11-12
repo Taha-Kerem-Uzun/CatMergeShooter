@@ -8,7 +8,7 @@ public class PhysicsCatWorld:MonoBehaviour {
  const float FastSlideSpeed = 13.5f;
  public PhysicsBalanceConfig config;public PhysicsCat catPrefab;public Sprite fallbackSprite;public int catLayer=8,arenaLayer=9;public bool manualSimulation;
  public readonly List<PhysicsCat> Cats=new List<PhysicsCat>();public PhysicsMaterial2D CatMaterial {get;private set;}public PhysicsMaterial2D WallMaterial {get;private set;}
- public event Action<PhysicsMergeEvent> Merged;public event Action<Vector2,float> Impacted;public event Action CrateCleared;public event Action Bounced;
+ public event Action<PhysicsMergeEvent> Merged;public event Action<Vector2,float> Impacted;public event Action CrateCleared;public event Action<Vector2> CrateBurst;public event Action<Vector2,float,int> MergeStarted;public event Action Bounced;
  public int TurnId {get;private set;}int reservedMerges;
  public bool SuppressMerges;public bool ActiveTurn;public float TurnAge {get;private set;}public int MergeCount {get;private set;}public int HighestCombo {get;private set;}public int BounceCount {get;private set;}public bool IsMerging=>transactions.Count>0;
  readonly HashSet<PhysicsCat> seenCats=new HashSet<PhysicsCat>();
@@ -41,7 +41,7 @@ public class PhysicsCatWorld:MonoBehaviour {
    cat.Body.WakeUp();
   }
  }
- public void ClearCrate(PhysicsCat cat){if(!Cats.Remove(cat))return;cat.Body.simulated=false;Destroy(cat.gameObject);CrateCleared?.Invoke();}
+ public void ClearCrate(PhysicsCat cat){if(!Cats.Remove(cat))return;cat.Body.simulated=false;CrateBurst?.Invoke(cat.Body.position);Destroy(cat.gameObject);CrateCleared?.Invoke();}
  public void Tick(float dt){Cats.RemoveAll(c=>!c);if(!ActiveTurn)return;TurnAge+=dt;
  for(int index=0;index<Cats.Count;index++){var cat=Cats[index];if(cat.merging)continue;
  if(cat.Role==PhysicsCatRole.Projectile&&cat.Body.position.y<config.projectileBottomExitY){Despawn(cat);index--;continue;}
@@ -96,9 +96,9 @@ public class PhysicsCatWorld:MonoBehaviour {
   }
   return value;
  }
- void Reserve(PhysicsCat[] cats){var transaction=new MergeTransaction{cats=cats,start=cats.Select(c=>c.Body.position).ToArray(),source=cats[0].Node.Data,combo=++reservedMerges};transaction.duration=config.mergeAnimationDuration*(transaction.combo>1?.62f:.85f);float total=0;foreach(var cat in cats){float mass=cat.Body.mass;total+=mass;transaction.center+=cat.Body.position*mass;transaction.velocity+=cat.Body.linearVelocity*mass;cat.GetComponent<CatVisualController>()?.Play(CatReaction.Happy,transaction.duration);cat.merging=true;cat.Role=PhysicsCatRole.Merging;cat.Body.simulated=false;}transaction.center/=total;transaction.velocity=transaction.velocity/total*config.inheritedVelocity;transactions.Add(transaction);}
+ void Reserve(PhysicsCat[] cats){var transaction=new MergeTransaction{cats=cats,start=cats.Select(c=>c.Body.position).ToArray(),source=cats[0].Node.Data,combo=++reservedMerges};transaction.duration=config.mergeAnimationDuration*(transaction.combo>1?.62f:.85f);float total=0;foreach(var cat in cats){float mass=cat.Body.mass;total+=mass;transaction.center+=cat.Body.position*mass;transaction.velocity+=cat.Body.linearVelocity*mass;cat.GetComponent<CatVisualController>()?.Play(CatReaction.Happy,transaction.duration);cat.merging=true;cat.Role=PhysicsCatRole.Merging;cat.Body.simulated=false;}transaction.center/=total;transaction.velocity=transaction.velocity/total*config.inheritedVelocity;transactions.Add(transaction);MergeStarted?.Invoke(transaction.center,transaction.duration,transaction.combo);}
  void AnimateMerges(float dt){for(int transactionIndex=0;transactionIndex<transactions.Count;){var t=transactions[transactionIndex];t.age+=dt;float p=Mathf.Clamp01(t.age/t.duration);for(int i=0;i<t.cats.Length;i++){t.cats[i].transform.position=Vector2.Lerp(t.start[i],t.center,p);t.cats[i].transform.localScale=Vector3.one*config.catDiameter*(1-p*.9f);}if(p<1){transactionIndex++;continue;}
- float damageRadius=config.catDiameter*1.8f;for(int i=Cats.Count-1;i>=0;i--){var nearby=Cats[i];if(!nearby.merging&&(nearby.Body.position-t.center).sqrMagnitude<damageRadius*damageRadius)nearby.Damage();}foreach(var cat in t.cats){Cats.Remove(cat);Destroy(cat.gameObject);}var upgraded=Spawn(t.source.level+1,t.center);if(upgraded){var look=upgraded.GetComponent<CatVisualController>();if(look){look.Play(t.combo>=2?CatReaction.Combo:CatReaction.Happy);look.PopIn();}upgraded.lineage=t.combo;upgraded.Body.linearVelocity=t.velocity;}transactions.RemoveAt(transactionIndex);MergeCount++;HighestCombo=Math.Max(HighestCombo,t.combo);Merged?.Invoke(new PhysicsMergeEvent{source=t.source,result=t.source.nextLevelCat,position=t.center,count=t.cats.Length,combo=t.combo,turnId=TurnId});}
+ float damageRadius=config.catDiameter*1.8f;for(int i=Cats.Count-1;i>=0;i--){var nearby=Cats[i];if(!nearby.merging&&(nearby.Body.position-t.center).sqrMagnitude<damageRadius*damageRadius)nearby.Damage();}foreach(var cat in t.cats){Cats.Remove(cat);Destroy(cat.gameObject);}var upgraded=Spawn(t.source.level+1,t.center);if(upgraded){var look=upgraded.GetComponent<CatVisualController>();if(look){look.Play(t.combo>=2?CatReaction.Combo:CatReaction.Happy);look.PopIn();}upgraded.lineage=t.combo;upgraded.Body.linearVelocity=t.velocity;}transactions.RemoveAt(transactionIndex);MergeCount++;HighestCombo=Math.Max(HighestCombo,t.combo);Merged?.Invoke(new PhysicsMergeEvent{source=t.source,result=t.source.nextLevelCat,position=t.center,count=t.cats.Length,combo=t.combo,turnId=TurnId,born=upgraded?upgraded.transform:null});}
  }
  public bool Settled(){
   if(TurnAge<1.6f)for(int i=0;i<Cats.Count;i++)for(int j=i+1;j<Cats.Count;j++){

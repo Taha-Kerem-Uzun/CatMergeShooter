@@ -6,6 +6,7 @@ public class ComboTextUI:MonoBehaviour {
  GameManager manager;void Start(){manager=GetComponentInParent<GameManager>();}
  readonly List<Floating> floats=new List<Floating>();string pressureCaption,caption;float age=9,warningUntil;int captionTier=2;static readonly Color[] TierFill={new Color(.86f,.33f,.55f),new Color(.6f,.34f,.86f),new Color(.95f,.47f,.18f)};static bool pressureExplained;GUIStyle style,small;
  public void ResetCombo(){age=9;}
+ public void Banner(string value,int tier){caption=value;captionTier=tier;age=0;}
  public void Pressure(){pressureCaption=pressureExplained?"YENİ KEDİLER GELİYOR":"BİRLEŞTİREREK BASKIYI DURDUR";warningUntil=Time.time+(pressureExplained?1.2f:2.5f);pressureExplained=true;}
  public void Show(PhysicsMergeEvent merge,int points,PhysicsBalanceConfig config,Camera camera){if(merge.combo>=config.comboVfxThreshold){caption=config.comboLabels[Mathf.Clamp(merge.combo-2,0,config.comboLabels.Length-1)]+" x"+merge.combo+"!";captionTier=merge.combo;age=0;}if(camera){var screen=camera.WorldToViewportPoint(merge.position);var point=new Vector2(Mathf.Clamp(screen.x,.23f,.77f),Mathf.Clamp(1-screen.y,.25f,.83f));int nearby=0;foreach(var f in floats)if(Mathf.Abs(f.point.x-point.x)<.12f&&Mathf.Abs(f.point.y-point.y)<.12f)nearby++;point.y=Mathf.Max(.25f,point.y-nearby*.035f);if(floats.Count>=6)floats.RemoveAt(0);floats.Add(new Floating{point=point,text="+"+points,until=Time.time+1.1f});}}
  void Update(){age+=Time.deltaTime;floats.RemoveAll(f=>f.until<Time.time);}
