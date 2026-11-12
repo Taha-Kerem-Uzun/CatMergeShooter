@@ -17,7 +17,7 @@ public static class CozyOffers {
  new CozyOffer("catmerge.no_ads","HUZURLU OYUN","Bölüm arası reklamlarını kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true){legacy=true},
  new CozyOffer("catmerge.blossom_set","SAKURA BAHÇESİ","Çiçekli arka plan + Çilek Balonu + Fincan Patisi\n1.200 altın + 5 atış",true,1200,5,0,0,false,"background_blossom","bubble_strawberry","figure_teacup"),
  new CozyOffer("catmerge.moon_set","LUNA'NIN RÜYASI","Ay arka planı + Ay Köpüğü + Bulut Uykusu\n2.000 altın + 8 atış",true,2000,8,0,0,false,"background_moon","bubble_moon","figure_cloud"),
- new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 sallama · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.Items.Select(i=>i.id).ToArray()),
+ new CozyOffer("catmerge.home_collection","TAM PATİ KOLEKSİYONU","6 kozmetik + bölüm arası reklamsız oyun\n3.000 altın · 15 atış · 5 sallama · 5 değişim",true,3000,15,5,5,true,CozyCosmetics.OriginalSix),
  // Hybrid-monetization products; IDs come from MonetizationConfig so they can be changed without code.
  new CozyOffer(Cfg.productRemoveAds,"REKLAMLARI KALDIR","Bölüm arası reklamları kalıcı kaldırır.\nÖdüllü videolar isteğe bağlı kalır.",true,0,0,0,0,true),
  new CozyOffer(Cfg.productStarterPack,"BAŞLANGIÇ PAKETİ","Reklamsız oyun + her güçlendiriciden "+Cfg.starterPowerupsEach+" adet\n+ özel görünüm",true,0,Cfg.starterPowerupsEach,Cfg.starterPowerupsEach,Cfg.starterPowerupsEach,true,Cfg.starterSkinCosmetic){bombs=Cfg.starterPowerupsEach},
